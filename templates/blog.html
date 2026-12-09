@@ -158,6 +158,9 @@
 <!-- <div class="blogpage overflow-hidden" style="margin-bottom:4em;"> -->
 <div class="blogpage overflow-hidden" style="max-width:50em; margin-bottom:4em; margin-left:auto; margin-right:auto;">
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">{{ p.title }}</h1>
+    {%- if p.meta.subtitle %}
+    <p style="font-size:1.2em; margin-top:0.5em;">{{ p.meta.subtitle }}</p>
+    {%- endif %}
             <p style="font-size:0.8em;"> Published {{ dateconvert(p.meta.date) }}</p>
 <hr>
             {{ p.html|safe }}

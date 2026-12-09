@@ -7,7 +7,145 @@
     <atom:link href="https://andykong.org/rss.xml" rel="self"/>
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
-    <lastBuildDate>Thu, 08 Oct 2026 01:44:18 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 03:22:21 +0000</lastBuildDate>
+    <item>
+      <title>hacking the shopify split flap display</title>
+      <link>https://andykong.org/blog/stripeflap/</link>
+      <description>Hacking a Smiirl-made Shopify Counter with an ESP32 to display Stripe purchases over I2C.</description>
+      <content:encoded><![CDATA[<html><body><p>Hello! Today we're hacking a Shopify split-flap counter so it can display our own numbers. In my case, that's the number of Chargerless purchases on Stripe. A little board inside the counter fetches the purchases over Wi-Fi and tells the flaps where to go.</p>
+<p><strong>Note:</strong> I still need to add the teardown photos, exact internal wiring and power connections, and a public copy of the complete firmware. The display-test sketch is included below, but this isn't a complete start-to-finish tutorial yet.</p>
+<h1 id="motivation">Motivation</h1>
+<p>I wanted a sale to do something in the room, instead of just changing a number on a webpage. A mechanical counter seemed like a fun way to do that. The only problem was getting one to show our numbers!</p>
+<p>We got ours from <a href="https://shopify.supply/products/shopify-counter">Shopify Supply</a>. It's a Shopify Counter made by <a href="https://www.smiirl.com/en/home">Smiirl</a>, the company behind those mechanical social-media counters. Shopify's <a href="https://shopify.supply/counter/faqs">FAQ</a> points to Smiirl for account settings and warranty support. Out of the box, the counter shows Shopify sales or orders. Our payments go through Stripe, so I wanted to take over the display myself.</p>
+<p>Shopify lists <a href="https://shopify.supply/counter">five- and seven-digit versions</a> at $99 and $149 respectively, as checked on October 11, 2026. Our counter has five digits. I haven't tested the seven-digit one, so all the addresses and wiring below refer to our five-digit unit.</p>
+<p><a href="https://shopify.supply/products/shopify-counter?Size=5+Digits"><img alt="Five-digit Shopify Counter, with a wooden front panel and Shopify logo. Product photo from Shopify Supply." src="/static/stripeflap/shopify-counter-5.jpg"/></a></p>
+<p class="caption">Five-digit Shopify Counter. Photo: <a href="https://shopify.supply/counter">Shopify Supply</a> (<a href="https://cdn.shopify.com/oxygen-v2/25850/10228/21102/4659804/assets/counter-5-min-C8Cvj1db.jpg">original image</a>).</p>
+<p><a href="https://shopify.supply/products/shopify-counter?Size=7+Digits"><img alt="Seven-digit Shopify Counter, showing the wider enclosure. Product photo from Shopify Supply." src="/static/stripeflap/shopify-counter-7.jpg"/></a></p>
+<p class="caption">Seven-digit Shopify Counter, for comparison. Photo: <a href="https://shopify.supply/counter">Shopify Supply</a> (<a href="https://cdn.shopify.com/oxygen-v2/25850/10228/21102/4659804/assets/counter-7-min-B8j4vdmI.jpg">original image</a>).</p>
+<h1 id="how-we-did-it">How we did it</h1>
+<p>The first version used a Python script on a computer to watch Stripe and tell the display what to show. It worked, but keeping an entire computer on for five digits felt a bit silly. Surely a tiny microcontroller could handle this?</p>
+<p>The current version uses a Seeed Studio XIAO ESP32-C3. Each digit in the display listens on I2C, so the ESP can send it a target position. The ESP also has Wi-Fi, which means it can fetch the count from Stripe itself. The whole path is:</p>
+<pre><code>Stripe → Wi-Fi → ESP32 → I2C → five flap modules
+</code></pre>
+<p>Getting the display to listen had a couple of annoying surprises. First, connecting to the wrong place inside the counter cost us some time. Then an I2C scan reported no devices, even though sending an actual display command made the flaps move! An empty scan wasn't enough to tell us whether these modules were connected.</p>
+<p>The other quirk was speed. The driver notes NACKs at 100 kHz on this setup, so we slowed the bus to 50 kHz and left 50 ms between commands. That's plenty fast for a display whose entire job is turning little pieces of plastic.</p>
+<p>Once the flaps worked, the remaining jobs were fetching the right number and making it possible to change Wi-Fi without opening the box. Here's the setup, starting with the display on its own.</p>
+<h1 id="how-to-do-it">How to do it</h1>
+<h2 id="step-1-gather-the-parts-and-set-up-arduino">Step 1: Gather the parts and set up Arduino</h2>
+<p>You'll need:</p>
+<ul>
+<li>A five-digit Smiirl / Shopify Counter and its original power supply.</li>
+<li>A Seeed Studio XIAO ESP32-C3, with its Wi-Fi antenna connected.</li>
+<li>A USB-C data cable for programming and powering the XIAO during testing.</li>
+<li>Wire, a soldering iron, solder, and tools to open the enclosure.</li>
+<li>A multimeter to check the power and signal voltages.</li>
+<li>A computer with the Arduino IDE.</li>
+<li>A 2.4 GHz Wi-Fi network and a Stripe account, for the purchase-counting part.</li>
+</ul>
+<p>Follow <a href="https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/#software-preparation">Seeed's Arduino setup instructions</a> to install the ESP32 board package. Our firmware build used version <strong>3.3.11</strong>. Select <strong>XIAO_ESP32C3</strong> as the board and select the XIAO's USB serial port. The Arduino CLI board target is <code>esp32:esp32:XIAO_ESP32C3</code>.</p>
+<p>Start with the little display-test sketch below. It only needs <code>Wire</code>, which comes with the ESP32 board package. The complete Stripe sketch also uses ArduinoJson, plus the ESP32 core's networking, Preferences, web server, and DNS libraries.</p>
+<h2 id="step-2-open-the-counter-and-find-the-digit-bus">Step 2: Open the counter and find the digit bus</h2>
+<p>Unplug the counter before changing the wiring. We need access to the digit modules' SDA, SCL, and ground connections inside the enclosure.</p>
+<p><strong>This is the first missing bit of the tutorial.</strong> I need to show how the enclosure opens, which internal connector we used, its orientation and pinout, and which connections to the original controller were left in place or disconnected. The XIAO pin table in the next step doesn't tell you which wires those are inside the display.</p>
+<h2 id="step-3-connect-the-three-signal-wires">Step 3: Connect the three signal wires</h2>
+<p>Once you've identified the display-side connections and checked that the signal levels are compatible with the XIAO, the connections are:</p>
+<table>
+<thead><tr><th>Display signal</th><th>XIAO connection</th><th>GPIO used in code</th></tr></thead>
+<tbody>
+<tr><td>SDA / data</td><td>D4</td><td>GPIO6</td></tr>
+<tr><td>SCL / clock</td><td>D5</td><td>GPIO7</td></tr>
+<tr><td>Ground</td><td>GND</td><td>Common ground</td></tr>
+</tbody>
+</table>
+<p>The printed pin names and GPIO numbers are different, which is easy to miss. These assignments match <a href="https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/#pin-map">Seeed's pin map</a>. In the sketch, <code>Wire.begin(6, 7)</code> means SDA on D4 and SCL on D5.</p>
+<p>For now, power the XIAO through USB and the display through its own adapter. They still need the common ground connection. Leave the internal power tap for later, once the display commands work.</p>
+<h2 id="step-4-make-it-display-270">Step 4: Make it display 270</h2>
+<p>Each digit has its own 7-bit I2C address. Viewed from the front, our display's addresses run backwards:</p>
+<pre><code>Position:    leftmost                         rightmost
+Address:       0x14    0x13    0x12    0x11    0x10
+Showing 270:  blank   blank     2       7       0
+</code></pre>
+<p>The command is seven bytes long:</p>
+<pre><code>02  TARGET  FORCE  00  01  94  00
+</code></pre>
+<p><code>TARGET</code> is 0–9 for a numeral, <code>0x0A</code> for a blank, or <code>0x0B</code> for the striped/error position. <code>FORCE</code> is <code>0x01</code> to request a forced cycle, or <code>0x00</code> otherwise. The remaining bytes are the fixed values in the working driver. I don't have a meaning for each one yet.</p>
+<p>Copy this sketch into Arduino, or <a href="/static/stripeflap/flap_test.ino">download flap_test.ino</a>. If you download it, put it in a folder called <code>flap_test</code> and open it in the IDE. Upload it with the XIAO board and port selected:</p>
+<pre><code>#include &lt;Wire.h&gt;
+
+const uint8_t DIGIT_ADDR[5] = {0x14, 0x13, 0x12, 0x11, 0x10};
+
+uint8_t sendFlap(uint8_t address, uint8_t target, bool force) {
+  Wire.beginTransmission(address);
+  Wire.write(0x02);
+  Wire.write(target);
+  Wire.write(force ? 0x01 : 0x00);
+  Wire.write(0x00);
+  Wire.write(0x01);
+  Wire.write(0x94);
+  Wire.write(0x00);
+  uint8_t error = Wire.endTransmission();
+  delay(50);
+  return error;
+}
+
+void setup() {
+  Serial.begin(115200);
+  Wire.begin(6, 7);       // SDA = D4, SCL = D5
+  Wire.setClock(50000);  // 50 kHz
+  Wire.setTimeOut(25);
+
+  const uint8_t targets[5] = {0x0A, 0x0A, 2, 7, 0};
+  for (int i = 0; i &lt; 5; ++i) {
+    uint8_t error = sendFlap(DIGIT_ADDR[i], targets[i], true);
+    if (error) Serial.printf("Digit %d: I2C error %u\n", i, error);
+  }
+}
+
+void loop() {}
+</code></pre>
+<p>The sketch sends one command to each digit at startup, so you should end up with two blanks followed by <code>270</code>. Open Serial Monitor at <strong>115200 baud</strong> to see any I2C errors. Reset the XIAO to run the test again.</p>
+<p>If nothing moves, check the actual seven-byte write, the ground connection, and the display-side breakout. Remember that an address-only scan gave us no devices even when the commands worked. Also keep the bus at 50 kHz while debugging; speeding it up gave us NACKs.</p>
+<p>For another number, change the five entries in <code>targets</code>, keeping them in left-to-right order. For example, <code>{0x0A, 0x0A, 0x0A, 4, 2}</code> displays <code>42</code>. This sketch is enough to test custom numbers once the hardware is connected. It doesn't fetch anything from Stripe.</p>
+<p>The complete firmware right-aligns the count and blanks unused digits. A value outside 0–99999 gets five striped positions. It remembers targets that were successfully written, forces a cycle on the first update or when a digit changes, and retries failed display updates every ten seconds.</p>
+<h2 id="step-5-fetch-the-number-from-stripe">Step 5: Fetch the number from Stripe</h2>
+<p>This part lives in <code>stripe_display.ino</code>, the complete Arduino sketch. <strong>I still need to attach a public copy</strong>, remove the credentials, and document its configuration fields and ArduinoJson version. The display-test sketch above won't turn into a Stripe counter just by adding an API key.</p>
+<p>For that firmware, create a <a href="https://docs.stripe.com/keys">Stripe restricted API key</a> with read access to charges and refunds in the account and mode you want to count. A sandbox key reads sandbox data; use the live account's key for real purchases. Keep the key out of any code or compiled image you share.</p>
+<p>Here's what our sketch does. The ESP makes outbound HTTPS requests to Stripe, so there's no webhook server to run or port to forward. Changing the ESP's local IP address doesn't matter, since it's the one initiating the requests.</p>
+<p>It checks the newest charge with <code>/v1/charges?limit=1</code> every five seconds, and the newest refund with <code>/v1/refunds?limit=1</code> every sixty seconds. When either ID changes, it recounts the history. It also recounts after connecting to Wi-Fi and every thirty minutes.</p>
+<p>A recount requests 50 charges at a time, follows <code>has_more</code>, and uses the last charge ID as <code>starting_after</code> for the next page. Those are Stripe's <a href="https://docs.stripe.com/api/charges/list">pagination parameters</a>. Filtering the JSON stream and reusing the HTTPS connection keeps the ESP from needing the whole history in RAM.</p>
+<p>The number we're displaying is:</p>
+<pre><code>number of charges with status == "succeeded"
+  minus
+number of those charges with amount_refunded &gt; 0
+</code></pre>
+<p>That's our definition of a purchase for this counter. A partial refund removes one charge, just like a full refund. Several refunds on the same charge still remove only one. These fields are documented on Stripe's <a href="https://docs.stripe.com/api/charges/object">Charge object</a>. We aren't counting individual products or unique customers.</p>
+<p>The full history walk took about thirteen seconds in the latest device check. A new purchase therefore needs the five-second probe interval plus the recount time; a refund can take the sixty-second interval plus the recount. Changes to an existing charge can wait for the thirty-minute recount if neither newest ID changes.</p>
+<p>There are a couple of limits to this version. It stops after roughly 6,000 charges in one walk and keeps the last good count if the walk or API request fails. The current private sketch also uses <code>setInsecure()</code>, so it doesn't verify Stripe's TLS certificate. Certificate verification is still on my list of things to fix.</p>
+<h2 id="step-6-give-it-wifi">Step 6: Give it Wi-Fi</h2>
+<p>Once the complete firmware is uploaded, the XIAO tries to connect to Wi-Fi. If it can't connect for thirty seconds, it opens an unsecured network called <strong>Chargerless Split Flap Setup</strong>.</p>
+<ol>
+<li>Join that network from a phone or laptop.</li>
+<li>Open the captive-portal form. If it doesn't appear automatically, visit <code>http://192.168.4.1/wifi</code>.</li>
+<li>Enter your 2.4 GHz network's SSID and password, then submit.</li>
+<li>Wait for the ESP to test the connection. A successful attempt saves the settings, closes the setup network after fifteen seconds, and starts a fresh Stripe recount.</li>
+</ol>
+<p>If the new credentials don't work, the setup network stays available and the old saved credentials are preserved. During an outage, the display keeps its last count. Anyone nearby can configure it while the setup network is open; it closes after a successful setup.</p>
+<p>I wanted this because opening the enclosure every time the Wi-Fi changes would get old pretty quickly. Now the counter can move somewhere else without another firmware upload.</p>
+<h2 id="step-7-give-the-esp-a-permanent-power-source">Step 7: Give the ESP a permanent power source</h2>
+<p>The computer can go away once the ESP has its own power. You can keep the USB supply for now; the tidier version takes power from inside the counter so there's only one external cable.</p>
+<p><strong>The internal power connection is the other missing hardware detail.</strong> I need to add the exact supply and ground points, measured voltage, regulator if needed, and how USB programming power is handled. Don't pick a connection based on wire color. Seeed lists a 5 V VIN input and identifies 3V3 as a power output in its <a href="https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/">board documentation</a>, but that doesn't identify a suitable tap inside this counter.</p>
+<h2 id="step-8-check-it-before-closing-the-box">Step 8: Check it before closing the box</h2>
+<p>Check the display by itself first, then check the Stripe count against the successful, unrefunded charges in the selected account. Finally, check Wi-Fi recovery before sealing everything up.</p>
+<p>For our recovery test, we flashed a test build with a false SSID. After the timeout, the setup network appeared. The computer joined without a password, received an address, followed the captive redirect, and loaded the form. Submitting the real Wi-Fi credentials reconnected the ESP and saved them. We then restored the normal firmware without the false-SSID override.</p>
+<p>The September 7 status check reported Wi-Fi connected, saved credentials, setup AP off, a count of 270, one successful history walk, no failed walks, and zero I2C errors. That's the networking and display-command check. I still need a photo of our finished counter to go with it.</p>
+<h1 id="conclusion">Conclusion</h1>
+<p>A little ESP can do the job that originally needed a whole computer: fetch the Stripe count, tell five flap modules where to go, and let us change Wi-Fi without reopening the counter. Once the ESP and display have power, the computer can be turned off. Nice!</p>
+<p>The part I'm most pleased with is that the display doesn't have to care where the number came from. Once you can send a target to each digit, the Stripe bit is just one possible source of numbers.</p>
+<p>Before this is a complete tutorial, I still owe you the internal connector and power-tap photos, the wiring diagram, and the full firmware download with its setup instructions. The five-digit display commands are here; the seven-digit version is still untested.</p>
+<p>Alright, that's all for now. Cya next time!</p></body></html>]]></content:encoded>
+      <guid isPermaLink="true">https://andykong.org/blog/stripeflap/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 -0500</pubDate>
+    </item>
     <item>
       <title>Fast automated mobile E2E testing — the unwritten manual</title>
       <link>https://andykong.org/blog/fast_mobile_e2e/</link>

@@ -23,6 +23,20 @@
 
   
     <url>
+    <loc>https://andykong.org/blog/stripeflap/</loc>
+      <lastmod>2026-12-08</lastmod>
+      
+        <image:image>
+          <image:loc>https://andykong.org/static/stripeflap/shopify-counter-5.jpg</image:loc>
+        </image:image>
+      
+        <image:image>
+          <image:loc>https://andykong.org/static/stripeflap/shopify-counter-7.jpg</image:loc>
+        </image:image>
+      
+    </url>
+  
+    <url>
     <loc>https://andykong.org/blog/fast_mobile_e2e/</loc>
       <lastmod>2026-05-13</lastmod>
       
