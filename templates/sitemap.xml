@@ -27,9 +27,6 @@
   <url>
     <loc>{{ canonical_url(url_for('agentblog')) }}</loc>
   </url>
-  <url>
-    <loc>{{ canonical_url(url_for('maintag')) }}</loc>
-  </url>
 
   {% for post in posts %}
     <url>

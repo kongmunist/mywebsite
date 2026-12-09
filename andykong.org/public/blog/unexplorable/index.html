@@ -17,14 +17,14 @@
 <meta property="og:description" content="Any hard problem can be solved by randomly guessing — if you&#39;re good enough at guessing.">
 <meta property="og:url" content="https://andykong.org/blog/unexplorable/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/dreammagnet.png">
-<meta property="og:image:secure_url" content="https://andykong.org/static/dreammagnet.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://andykong.org/static/og/non-convex-loss-landscape-3d-3a4eedbe.jpg">
+<meta property="og:image:secure_url" content="https://andykong.org/static/og/non-convex-loss-landscape-3d-3a4eedbe.jpg">
+<meta property="og:image:type" content="image/jpeg">
 
-<meta property="og:image:width" content="320">
-<meta property="og:image:height" content="323">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
 
-<meta property="og:image:alt" content="Dream Magnet four-color dark charcoal and cyan palette from ColourLovers used on andykong.org">
+<meta property="og:image:alt" content="3D surface plot of a non-convex neural network loss landscape with many local minima">
 
 <meta property="article:published_time" content="2019-06-30">
 <meta property="article:author" content="https://andykong.org/">
@@ -36,8 +36,8 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="The exploration of unexplorable search spaces">
 <meta name="twitter:description" content="Any hard problem can be solved by randomly guessing — if you&#39;re good enough at guessing.">
-<meta name="twitter:image" content="https://andykong.org/static/dreammagnet.png">
-<meta name="twitter:image:alt" content="Dream Magnet four-color dark charcoal and cyan palette from ColourLovers used on andykong.org">
+<meta name="twitter:image" content="https://andykong.org/static/og/non-convex-loss-landscape-3d-3a4eedbe.jpg">
+<meta name="twitter:image:alt" content="3D surface plot of a non-convex neural network loss landscape with many local minima">
 
     
         <script type="application/ld+json">
@@ -49,7 +49,7 @@
           "datePublished": "2019-06-30",
           "url": "https://andykong.org/blog/unexplorable/",
           "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/unexplorable/"},
-          "image": [{"@type": "ImageObject", "caption": "Dream Magnet four-color dark charcoal and cyan palette from ColourLovers used on andykong.org", "height": 323, "url": "https://andykong.org/static/dreammagnet.png", "width": 320}],
+          "image": [{"@type": "ImageObject", "caption": "Dream Magnet four-color dark charcoal and cyan palette from ColourLovers used on andykong.org", "height": 323, "url": "https://andykong.org/static/dreammagnet.png", "width": 320}, {"@type": "ImageObject", "caption": "3D surface plot of a non-convex neural network loss landscape with many local minima", "height": 768, "url": "https://andykong.org/static/non-convex-loss-landscape-3d.png", "width": 1366}],
           "keywords": "thoughts0",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -411,7 +411,7 @@
 <p>In the field of personal finance, I could correctly guess 4 or 5 numbers and win the lottery. The solution space for this one isn't even that big, only 60<sup>5</sup>=777 million (I wonder if the lucky numbers are intentional), but the importance is several orders of magnitude higher than picking a color scheme for my website while only being 1 order of magnitude harder to find.  </p>
 <p>Or take machine learning for instance. Nowadays, modern research labs spent millions training neural networks with their fancy computers. With the invention of <a href="http://www.iro.umontreal.ca/~pift6266/A06/refs/backprop_old.pdf">backpropagation</a> by Geoffrey Hinton in 1986, every school and company dropped anything computationally challenging they were working on (re: not webdev or IT) to figure out the fastest way to do matrix math really, really fast. The faster your model could multiply huge matrices of floating-point numbers together, the better/faster/stronger it could tell a <a href="https://www.kaggle.com/c/dogs-vs-cats">dog from a cat</a> or <a href="http://www.image-net.org/challenges/LSVRC/">classify a 32x32 pixel image</a> as a airplane, bird, etc.</p>
 <p>Backpropagation left the machine learning community a method for tuning the matrices. As any high school/college kid interested in machine learning knows, the really hard part of machine learning that Geoffrey Hinton didn't solve is <del>automagically importing data</del> twiddling the matrix numbers to perfection sometime before the heat death of the universe. THAT'S why my neighbor at my first-year college dorm had multiple high-end graphics cards, not to play the Overwatch in 4K at 144Hz while their model is training. My jealousy of their dual 144Hz monitor gaming setup aside, finding the minimum in higher dimensions is HARD. </p>
-<p><img alt="3D surface plot of a non-convex neural network loss landscape with many local minima" class="mx-auto d-block" loading="lazy" src="https://cdn-images-1.medium.com/max/1600/1*f9a162GhpMbiTVTAua_lLQ.png" style="" width="300px"/></p>
+<p><img alt="3D surface plot of a non-convex neural network loss landscape with many local minima" class="mx-auto d-block" loading="lazy" src="/static/non-convex-loss-landscape-3d.png" style="aspect-ratio: auto 1366 / 768;" width="300px"/></p>
 <p class="caption">You think this is bad? Imagine how many bumps it has in the 500th dimension!!</p>
 <p>Confronted with all this complexity from today's approach, I could just give up. Like an Amazon warehouse stocking inventory, I could just begin to guess values and randomly shove them into the matrices anywhere they fit. And, in one world out of many I will achieve a miracle: I will find the global minimum by raw chance. Now, there's no academic clout to be gained this way, and I wouldn't know how my matrices worked. But neither does any other ML researcher. </p>
 <p>Then take a look at medical research. To find new medicines today, we just add random functional groups to an existing, working drug. To check if doing something random made the medicine more effective somehow, we give it to a bunch of rats, and if it works for them, a bunch of monkeys, and if it works for them, the humans that need it. The process takes millions of dollars and lots of time, and in the end we still don't know how the new drug works until some PhD student figures out the mechanism of action 20 years later. </p>

@@ -2,7 +2,7 @@ title: Laser Holograms
 date: 2024-10-20
 label: project
 timespan: Oct 2022 - now, on and off
-pic: holograms/hero.jpeg
+pic: holograms/laser-hologram-fragments.jpeg
 description: Trapping 3D objects in a 2D sheet of glass
 
 # Overview

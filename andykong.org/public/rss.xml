@@ -7,7 +7,7 @@
     <atom:link href="https://andykong.org/rss.xml" rel="self"/>
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
-    <lastBuildDate>Wed, 09 Dec 2026 11:48:30 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 12:38:06 +0000</lastBuildDate>
     <item>
       <title>hacking the shopify split flap display</title>
       <link>https://andykong.org/blog/stripeflap/</link>
@@ -2470,8 +2470,7 @@ If we look closely, we notice that two of the red wires go to the bottom of the 
       <link>https://andykong.org/blog/infoglobetutorial1/</link>
       <description>Hacking a new brain into the Infoglobe</description>
       <content:encoded><![CDATA[<p>Hello! I'm writing a tutorial on how to hack your own Olympia Infoglobe. This first part just tells you all the wires you'll need to cut or connect in order to make it display custom messages. </p>
-<figure class="addpic-figure"><figcaption class="caption"> caption </figcaption>
-<img alt="Olympia Infoglobe rotary LED persistence-of-vision display hacked to show custom messages" class="addpic" src="https://andykong.org/static/igt1_hero.jpeg"/></figure>
+<figure class="addpic-figure"><img alt="Olympia Infoglobe rotary LED persistence-of-vision display hacked to show custom messages" class="addpic" src="https://andykong.org/static/igt1_hero.jpeg"/></figure>
 <p>If you don't already know about the Infoglobe (surprising considering how I won't shut up about it), it's a caller ID system from the turn of the millenia which displayed who was calling your quaint little landline phone. It could also store messages that people left you, and display holiday messages. Overall, a cute little device!</p>
 <p>Today, the humble Infoglobe has been rendered obsolete by the modern smartphone. With no landline resurgence in sight, we're going to hack the Infoglobe to show custom messages and give it a second life as a weather station or some other mundane job.</p>
 <p>Let's start!</p>
@@ -4444,7 +4443,7 @@ data"</a>. This guy who used to be at Philips Research wrote it, he now works at
       <description>Making flat lenses using special surface ridging</description>
       <content:encoded><![CDATA[<p>Hi! Today I'm going to tell you a bit about these really cool lenses that use angled surfaces to achieve magnification and other lens effects in a flat form factor instead of a curved one. I also show you some big ones I bought, and what they're useful for. We're talking about <a href="https://en.wikipedia.org/wiki/Fresnel_lens">Fresnel Lenses</a>!</p>
 <p class="caption">Fresnel lens versus regular convex lens</p>
-<p><img alt="Diagram comparing a flat ridged Fresnel lens cross-section versus a conventional convex lens" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Fresnel_lens.svg/242px-Fresnel_lens.svg.png"/></p>
+<p><img alt="Diagram comparing a flat ridged Fresnel lens cross-section versus a conventional convex lens" src="https://andykong.org/static/fresnel-lens-vs-convex-lens.png"/></p>
 <h2 id="lighthouses-and-firemaking">Lighthouses and Firemaking</h2>
 <p>They were originally created for use in lighthouses, avoiding the bulky size required by normal lenses. My first experience of one was a credit card-sized one, which my friend kept in his wallet in case he was stranded and needed to start a fire. Even though the day was sunny and we found dry kindling, the low-powered lens had difficulty lighting our kindling. It burnt the loose fibers easily, but created no flame.</p>
 <p class="caption">Fresnel lens in the shape of a credit card, for easy carrying around in the wallet</p>
@@ -4696,7 +4695,7 @@ data"</a>. This guy who used to be at Philips Research wrote it, he now works at
 <p class="caption">Difference op amp, or subtractor op amp schematic</p>
 <h3>What they don't tell you</h3>
 <p>So most of the top Google results that show you how to implement a differential or subtractor op-amp configuration place some limitations on the problem to make it easier to solve. Maybe they say the resistors R1/R3 and R2/R4 have the same ratio, like the first result on Google, the <a href="https://www.electronics-tutorials.ws/opamp/opamp_5.html">electronics-tutorials</a> site.</p>
-<p><img alt="electronics-tutorials subtractor op-amp configuration" src="https://www.electronicshub.org/wp-content/uploads/2015/01/1.-Differential-amplifier-circuit.jpg"/></p>
+<p><img alt="electronics-tutorials subtractor op-amp configuration" src="https://andykong.org/static/differential-amplifier-circuit.jpg"/></p>
 <p class="caption">Electronics Tutorials subtractor op-amp configuration</p>
 <p>Or, they might assume that the signal is zero-centered when telling you the gain. Both the site I cited above and the 2nd result on Google <a href="https://www.electronicshub.org/differential-amplifier/">(this site)</a> assume both of these things. But this isn't necessarily what you're looking for. It doesn't matter if their example op amps solve for </p>
 <p><img alt="Shitty solution of the differential op-amp" src="https://andykong.org/static/analogscaling_shitsoln.png"/></p>
@@ -5506,7 +5505,7 @@ Becomes
 <p>In the field of personal finance, I could correctly guess 4 or 5 numbers and win the lottery. The solution space for this one isn't even that big, only 60<sup>5</sup>=777 million (I wonder if the lucky numbers are intentional), but the importance is several orders of magnitude higher than picking a color scheme for my website while only being 1 order of magnitude harder to find.  </p>
 <p>Or take machine learning for instance. Nowadays, modern research labs spent millions training neural networks with their fancy computers. With the invention of <a href="http://www.iro.umontreal.ca/~pift6266/A06/refs/backprop_old.pdf">backpropagation</a> by Geoffrey Hinton in 1986, every school and company dropped anything computationally challenging they were working on (re: not webdev or IT) to figure out the fastest way to do matrix math really, really fast. The faster your model could multiply huge matrices of floating-point numbers together, the better/faster/stronger it could tell a <a href="https://www.kaggle.com/c/dogs-vs-cats">dog from a cat</a> or <a href="http://www.image-net.org/challenges/LSVRC/">classify a 32x32 pixel image</a> as a airplane, bird, etc.</p>
 <p>Backpropagation left the machine learning community a method for tuning the matrices. As any high school/college kid interested in machine learning knows, the really hard part of machine learning that Geoffrey Hinton didn't solve is <del>automagically importing data</del> twiddling the matrix numbers to perfection sometime before the heat death of the universe. THAT'S why my neighbor at my first-year college dorm had multiple high-end graphics cards, not to play the Overwatch in 4K at 144Hz while their model is training. My jealousy of their dual 144Hz monitor gaming setup aside, finding the minimum in higher dimensions is HARD. </p>
-<p><img alt="3D surface plot of a non-convex neural network loss landscape with many local minima" class="mx-auto d-block" src="https://cdn-images-1.medium.com/max/1600/1*f9a162GhpMbiTVTAua_lLQ.png" style="" width="300px"/></p>
+<p><img alt="3D surface plot of a non-convex neural network loss landscape with many local minima" class="mx-auto d-block" src="https://andykong.org/static/non-convex-loss-landscape-3d.png" style="" width="300px"/></p>
 <p class="caption">You think this is bad? Imagine how many bumps it has in the 500th dimension!!</p>
 <p>Confronted with all this complexity from today's approach, I could just give up. Like an Amazon warehouse stocking inventory, I could just begin to guess values and randomly shove them into the matrices anywhere they fit. And, in one world out of many I will achieve a miracle: I will find the global minimum by raw chance. Now, there's no academic clout to be gained this way, and I wouldn't know how my matrices worked. But neither does any other ML researcher. </p>
 <p>Then take a look at medical research. To find new medicines today, we just add random functional groups to an existing, working drug. To check if doing something random made the medicine more effective somehow, we give it to a bunch of rats, and if it works for them, a bunch of monkeys, and if it works for them, the humans that need it. The process takes millions of dollars and lots of time, and in the end we still don't know how the new drug works until some PhD student figures out the mechanism of action 20 years later. </p>

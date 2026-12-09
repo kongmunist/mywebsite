@@ -2,7 +2,7 @@ title: Head Candle
 date: 2024-02-01
 label: project
 timespan: October 2021 - now
-pic: headcandle/hc_hero.jpeg
+pic: headcandle/3d-printed-head-candles.jpeg
 description: Candles shaped like my head
 
 # One day, a long long time ago...
@@ -55,4 +55,4 @@ There are also some big neural network models that claim to generate 3D models f
 
 I think head candles are a great gift, and I still believe that giving someone a candle in the shape of *their* head is much more memorable and novel than giving them a candle in the shape of *your* head. 
 
-{{ add_pic("headcandle/hc_hero.jpeg", "", alt="Four beeswax candles shaped like Andy's head on a wooden table, one stacked atop another") }}
+{{ add_pic("headcandle/3d-printed-head-candles.jpeg", "", alt="Four beeswax candles shaped like Andy's head on a wooden table, one stacked atop another") }}

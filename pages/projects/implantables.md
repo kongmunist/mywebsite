@@ -2,7 +2,7 @@ title: Implantables
 date: 2024-02-06
 label: project
 timespan: December 2023-now
-pic: implantables/implantables_hero.jpeg
+pic: implantables/body-powered-implantable-led.jpeg
 description: Advanced implantable technology for continuously powered sensors and actuators 
 
 Hi! I'm making passive implants that continuously monitor cognition and health. My main innovation is using the skin as a wire.

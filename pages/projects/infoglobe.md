@@ -2,10 +2,10 @@ title: Hacking The Olympia InfoGlobe
 date: 2023-11-05
 label: project
 timespan: June - August 2022
-pic: infoglobe_hero.png
+pic: olympia-infoglobe-pov-display.png
 description: Kinda-vintage internet-connected spinning-LED bulletin-board
 
-{{ add_pic("infoglobe_hero.png", "", True, alt="Olympia Infoglobe with a translucent blue dome displaying a message on its spinning LED arm") }} 
+{{ add_pic("olympia-infoglobe-pov-display.png", "", True, alt="Olympia Infoglobe with a translucent blue dome displaying a message on its spinning LED arm") }} 
 
 Last year I co-opted an Olympia InfoGlobe display with an ESP8266 and made the code public [here](https://gist.github.com/kongmunist/a8bdadbacda4bcb129cd183f2f0fffc5). 
 

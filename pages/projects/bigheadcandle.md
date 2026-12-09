@@ -2,12 +2,12 @@ title: Full-Size Head Candle
 date: 2024-06-23
 label: project
 timespan: March-April 2024, future-?
-pic: bigheadcandle/drama.jpg
+pic: bigheadcandle/full-size-head-candle.jpg
 description: What if Andy was made of wax?
 
 A while back, I told someone about my [head candles](../headcandles) and they were unimpressed — they claimed that they would only be interested if the candle was actually the same size as my head. Well, Serena, this one's for you.
 
-{{ add_pic("bigheadcandle/drama.jpg", "Big Head Candle") }}
+{{ add_pic("bigheadcandle/full-size-head-candle.jpg", "Big Head Candle") }}
 
 {{ tableofcontents("projects/bigheadcandle.md") }}
 

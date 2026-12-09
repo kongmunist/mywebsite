@@ -21,7 +21,7 @@ Or take machine learning for instance. Nowadays, modern research labs spent mill
  
 Backpropagation left the machine learning community a method for tuning the matrices. As any high school/college kid interested in machine learning knows, the really hard part of machine learning that Geoffrey Hinton didn't solve is <del>automagically importing data</del> twiddling the matrix numbers to perfection sometime before the heat death of the universe. THAT'S why my neighbor at my first-year college dorm had multiple high-end graphics cards, not to play the Overwatch in 4K at 144Hz while their model is training. My jealousy of their dual 144Hz monitor gaming setup aside, finding the minimum in higher dimensions is HARD. 
 
-<img src="https://cdn-images-1.medium.com/max/1600/1*f9a162GhpMbiTVTAua_lLQ.png" alt="3D surface plot of a non-convex neural network loss landscape with many local minima" class="mx-auto d-block" width = 300px style=""/>
+<img src="{{ url_for('static', filename='non-convex-loss-landscape-3d.png') }}" alt="3D surface plot of a non-convex neural network loss landscape with many local minima" class="mx-auto d-block" width = 300px style=""/>
 
 <p class="caption">You think this is bad? Imagine how many bumps it has in the 500th dimension!!</p>
 

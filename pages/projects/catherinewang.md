@@ -48,7 +48,7 @@ Available to Purchase (yes I know, academia paywalls are pain 🫠)
 - Here’s a plot of my sleep schedule during grant season: `function(your_sleep) = chaos(t)`
 - Here is a stock photo of a mouse that I pretend is my experimental subject:
 
-![mouse!](https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/House_mouse.jpg/320px-House_mouse.jpg)
+![House mouse photo]({{ url_for('static', filename='cwang/house-mouse.jpg') }})
 
 ---
 

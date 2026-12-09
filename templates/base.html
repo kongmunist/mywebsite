@@ -8,7 +8,7 @@
 <title>{{ preview.title }}{% if preview.title != 'Andy Kong' %} | Andy Kong{% endif %}</title>
 <meta name="description" content="{{ preview.description }}">
 <meta name="author" content="Andy Kong">
-<meta name="robots" content="max-image-preview:large">
+<meta name="robots" content="{% if noindex|default(false) %}noindex, follow, {% endif %}max-image-preview:large">
 {% if not error_page|default(false) %}<link rel="canonical" href="{{ preview.url }}">{% endif %}
 <link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="{{ BASE_URL }}{{ url_for('rss') }}">
 <meta property="og:site_name" content="Andy Kong">

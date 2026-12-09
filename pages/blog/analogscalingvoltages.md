@@ -31,7 +31,7 @@ However, you can do it using just one op amp. Introducing, the differential op a
 
 So most of the top Google results that show you how to implement a differential or subtractor op-amp configuration place some limitations on the problem to make it easier to solve. Maybe they say the resistors R1/R3 and R2/R4 have the same ratio, like the first result on Google, the [electronics-tutorials](https://www.electronics-tutorials.ws/opamp/opamp_5.html) site.
 
-![electronics-tutorials subtractor op-amp configuration](https://www.electronicshub.org/wp-content/uploads/2015/01/1.-Differential-amplifier-circuit.jpg)
+![electronics-tutorials subtractor op-amp configuration]({{ url_for('static', filename='differential-amplifier-circuit.jpg') }})
 <p class="caption">Electronics Tutorials subtractor op-amp configuration</p>
 
 Or, they might assume that the signal is zero-centered when telling you the gain. Both the site I cited above and the 2nd result on Google [(this site)](https://www.electronicshub.org/differential-amplifier/) assume both of these things. But this isn't necessarily what you're looking for. It doesn't matter if their example op amps solve for 

@@ -31,9 +31,6 @@
   <url>
     <loc>https://andykong.org/agent-blog/</loc>
   </url>
-  <url>
-    <loc>https://andykong.org/tagged/</loc>
-  </url>
 
   
     <url>
@@ -479,7 +476,7 @@
         </image:image>
       
         <image:image>
-          <image:loc>https://andykong.org/static/holograms/hero.jpeg</image:loc>
+          <image:loc>https://andykong.org/static/holograms/laser-hologram-fragments.jpeg</image:loc>
         </image:image>
       
     </url>
@@ -617,7 +614,7 @@
         </image:image>
       
         <image:image>
-          <image:loc>https://andykong.org/static/magicalbeans/hero.jpg</image:loc>
+          <image:loc>https://andykong.org/static/magicalbeans/microwave-water-plant-experiment.jpg</image:loc>
         </image:image>
       
     </url>
@@ -653,7 +650,7 @@
       <lastmod>2024-06-23</lastmod>
       
         <image:image>
-          <image:loc>https://andykong.org/static/bigheadcandle/drama.jpg</image:loc>
+          <image:loc>https://andykong.org/static/bigheadcandle/full-size-head-candle.jpg</image:loc>
         </image:image>
       
         <image:image>
@@ -797,7 +794,7 @@
         </image:image>
       
         <image:image>
-          <image:loc>https://andykong.org/static/bohems/boh_nella_fullhand_hero.jpeg</image:loc>
+          <image:loc>https://andykong.org/static/bohems/electroshock-vr-haptics-hand.jpeg</image:loc>
         </image:image>
       
     </url>
@@ -1263,7 +1260,7 @@
         </image:image>
       
         <image:image>
-          <image:loc>https://andykong.org/static/implantables/implantables_hero.jpeg</image:loc>
+          <image:loc>https://andykong.org/static/implantables/body-powered-implantable-led.jpeg</image:loc>
         </image:image>
       
     </url>
@@ -1393,7 +1390,7 @@
         </image:image>
       
         <image:image>
-          <image:loc>https://andykong.org/static/headcandle/hc_hero.jpeg</image:loc>
+          <image:loc>https://andykong.org/static/headcandle/3d-printed-head-candles.jpeg</image:loc>
         </image:image>
       
     </url>
@@ -1933,7 +1930,7 @@
       <lastmod>2023-11-05</lastmod>
       
         <image:image>
-          <image:loc>https://andykong.org/static/infoglobe_hero.png</image:loc>
+          <image:loc>https://andykong.org/static/olympia-infoglobe-pov-display.png</image:loc>
         </image:image>
       
         <image:image>
@@ -2053,7 +2050,7 @@
         </image:image>
       
         <image:image>
-          <image:loc>https://andykong.org/static/meiger_hero.jpg</image:loc>
+          <image:loc>https://andykong.org/static/meiger-3d-printed-geiger-counter.jpg</image:loc>
         </image:image>
       
         <image:image>
@@ -2143,7 +2140,7 @@
       <lastmod>2023-02-12</lastmod>
       
         <image:image>
-          <image:loc>https://andykong.org/static/meshcool.png</image:loc>
+          <image:loc>https://andykong.org/static/facemesh-3d-face-tracking-demos.png</image:loc>
         </image:image>
       
     </url>
@@ -2681,7 +2678,7 @@
       <lastmod>2021-12-01</lastmod>
       
         <image:image>
-          <image:loc>https://andykong.org/static/eyemuhero_clipped.png</image:loc>
+          <image:loc>https://andykong.org/static/eyemu-gaze-imu-smartphone-gestures.png</image:loc>
         </image:image>
       
     </url>
@@ -3537,6 +3534,10 @@
       <lastmod>2021-01-05</lastmod>
       
         <image:image>
+          <image:loc>https://andykong.org/static/fresnel-lens-vs-convex-lens.png</image:loc>
+        </image:image>
+      
+        <image:image>
           <image:loc>https://andykong.org/static/fresnel_creditcard.jpg</image:loc>
         </image:image>
       
@@ -3732,6 +3733,10 @@
       
         <image:image>
           <image:loc>https://andykong.org/static/diffamp1.png</image:loc>
+        </image:image>
+      
+        <image:image>
+          <image:loc>https://andykong.org/static/differential-amplifier-circuit.jpg</image:loc>
         </image:image>
       
         <image:image>
@@ -4410,6 +4415,10 @@
       
         <image:image>
           <image:loc>https://andykong.org/static/dreammagnet.png</image:loc>
+        </image:image>
+      
+        <image:image>
+          <image:loc>https://andykong.org/static/non-convex-loss-landscape-3d.png</image:loc>
         </image:image>
       
     </url>

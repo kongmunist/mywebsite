@@ -2,7 +2,7 @@ title: Meiger Counters
 date: 2023-05-30
 label: project
 timespan: October - November 2021
-pic: meiger_hero.jpg
+pic: meiger-3d-printed-geiger-counter.jpg
 description: Geiger's 2nd most famous counter, the electromagnetic radiation detector
 
 <p style="text-align: center;"><i>
@@ -18,7 +18,7 @@ Living in developed countries means constant exposure to all kinds of dirty elec
 
 In the presence of electromagnetic (EM) fields, these signals and pathways can become muddled and interfere with maintenance and development of new neural pathways. 
 
-{{ add_pic("meiger_hero.jpg", "", True, alt="Hand holding the Meiger Counter with its Magnetic Field analog meter up toward a bright ceiling light bulb") }}
+{{ add_pic("meiger-3d-printed-geiger-counter.jpg", "", True, alt="Hand holding the Meiger Counter with its Magnetic Field analog meter up toward a bright ceiling light bulb") }}
 
 That's why I invented the __Meiger Counter__, the first handheld device used by reasonable, cautious people all over the world to detect and isolate dangerous sources of electromagnetic noise that could be putting you or your loved ones at a higher risk for cancer [[1]](https://www.sciencedirect.com/science/article/abs/pii/S0013935121012883). 
 

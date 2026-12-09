@@ -53,6 +53,30 @@ LEGACY_BLOG_COPIES = ('alfredworth', 'cgmteardown1', 'highcurrentsource',
                      'infoglobetutorial1', 'infoglobetutorial3', 'pqsda1',
                      'urbanista-teardown')
 
+# Permanent redirects for renamed project hero images so Google Images / external links stay valid.
+RENAMED_HERO_IMAGES = (
+    ('bigheadcandle/drama.jpg', 'bigheadcandle/full-size-head-candle.jpg'),
+    ('bohems/boh_nella_fullhand_hero.jpeg', 'bohems/electroshock-vr-haptics-hand.jpeg'),
+    ('eyemuhero_clipped.png', 'eyemu-gaze-imu-smartphone-gestures.png'),
+    ('meshcool.png', 'facemesh-3d-face-tracking-demos.png'),
+    ('headcandle/hc_hero.jpeg', 'headcandle/3d-printed-head-candles.jpeg'),
+    ('holograms/hero.jpeg', 'holograms/laser-hologram-fragments.jpeg'),
+    ('implantables/implantables_hero.jpeg', 'implantables/body-powered-implantable-led.jpeg'),
+    ('infoglobe_hero.png', 'olympia-infoglobe-pov-display.png'),
+    ('magicalbeans/hero.jpg', 'magicalbeans/microwave-water-plant-experiment.jpg'),
+    ('meiger_hero.jpg', 'meiger-3d-printed-geiger-counter.jpg'),
+)
+
+INDEXNOW_KEY = '7c9e4b2a8f104d65b3e1a9d7c5f0284e'
+
+
+@app.route(f'/{INDEXNOW_KEY}.txt')
+def indexnow_key():
+    """Serve the IndexNow verification key file at the site root."""
+    response = make_response(INDEXNOW_KEY)
+    response.mimetype = 'text/plain'
+    return response
+
 
 @app.route('/_redirects')
 def redirects_manifest():
@@ -63,6 +87,8 @@ def redirects_manifest():
         source = '/blog/' + quote(title + ' 2', safe='') + '/'
         destination = url_for('blog', title=title)
         rules.extend(f'{path} {destination} 301' for path in (source, source.rstrip('/')))
+    for old_img, new_img in RENAMED_HERO_IMAGES:
+        rules.append(f'/static/{old_img} /static/{new_img} 301')
     response = make_response('\n'.join(rules) + '\n')
     response.mimetype = 'text/plain'
     return response
@@ -157,7 +183,7 @@ def social_preview(page=None, title=None, description=None):
         'vday2020': ("Happy Valentine's Day", 'A Valentine\'s Day page by Andy Kong.'),
     }
     route_title, route_description = route_metadata.get(request.endpoint, ('Andy Kong', default_description))
-    default_filename = 'holograms/hero.jpeg'
+    default_filename = 'holograms/laser-hologram-fragments.jpeg'
     default_og = ensure_og_thumbnail(app.static_folder, default_filename)
     og_rel, og_mime, og_w, og_h = default_og if default_og else (default_filename, 'image/jpeg', 959, 959)
     preview = {
@@ -639,7 +665,7 @@ def maintag():
 
     listPages = sorted(list(listPages))
     numPages = [numPages[x] for x in listPages]
-    return render_template('tagmain.html', pages=listPages, num_per_tag=numPages)
+    return render_template('tagmain.html', pages=listPages, num_per_tag=numPages, noindex=True)
 
 @app.route('/tagged/<string:tag>/')
 def tag(tag):
@@ -652,7 +678,7 @@ def tag(tag):
 
     if len(tagged) == 0:
         abort(404)
-    return render_template('tag.html', pages=tagged, tag=tl)
+    return render_template('tag.html', pages=tagged, tag=tl, noindex=True)
 
 
 @app.route('/projects/')
