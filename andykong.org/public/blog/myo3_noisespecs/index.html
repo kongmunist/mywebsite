@@ -8,7 +8,9 @@
 <title>Myo3 Noise Specs | Andy Kong</title>
 <meta name="description" content="1.24µV of noise at 500,000x gain on a DIY electromyography sensor">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/myo3_noisespecs/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Myo3 Noise Specs">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/myo3_board.png">
 <meta property="og:image:secure_url" content="https://andykong.org/static/myo3_board.png">
 <meta property="og:image:type" content="image/png">
+
+<meta property="og:image:width" content="446">
+<meta property="og:image:height" content="235">
 
 <meta property="og:image:alt" content="Fresh myo3 boards from the oven">
 
@@ -44,8 +49,8 @@
           "description": "1.24\u00b5V of noise at 500,000x gain on a DIY electromyography sensor",
           "datePublished": "2020-11-29",
           "url": "https://andykong.org/blog/myo3_noisespecs/",
-          "mainEntityOfPage": "https://andykong.org/blog/myo3_noisespecs/",
-          "image": "https://andykong.org/static/myo3_board.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/myo3_noisespecs/"},
+          "image": [{"@type": "ImageObject", "caption": "Fresh myo3 boards from the oven", "height": 235, "url": "https://andykong.org/static/myo3_board.png", "width": 446}, {"@type": "ImageObject", "caption": "A choppy 2V sine wave, produced from a 4\u00b5V signal", "height": 756, "url": "https://andykong.org/static/myo3_100hz.JPG", "width": 1008}, {"@type": "ImageObject", "caption": "Noise testing setup for myo3", "height": 605, "url": "https://andykong.org/static/myo3_noiseboardsetup.JPG", "width": 806}, {"@type": "ImageObject", "caption": "Output signal of the myo3 after shorting its inputs. Peak to peak noise is 620 mV", "height": 756, "url": "https://andykong.org/static/myo3_out3noise.JPG", "width": 1008}],
           "keywords": "myo3, projectlog",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -320,6 +325,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -395,8 +404,8 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Myo3 Noise Specs</h1>
             <p style="font-size:0.8em;"> Published November 29, 2020</p>
 <hr>
-            <html><body><p>Today I tested the third iteration of my DIY EMG sensor. </p>
-<p><img alt="Fresh myo3 boards from the oven" height="235" loading="lazy" src="/static/myo3_board.png" style="aspect-ratio: auto 446 / 235;" width="446"/></p>
+            <p>Today I tested the third iteration of my DIY EMG sensor. </p>
+<p><img alt="Fresh myo3 boards from the oven" fetchpriority="high" height="235" loading="eager" src="/static/myo3_board.png" style="aspect-ratio: auto 446 / 235;" width="446"/></p>
 <p class="caption">Fresh myo3 boards from the oven</p>
 <h3>Measuring the total gain</h3>
 <p>My function generator only goes down to 20 mV p-p, I'm using a 50kΩ and 10Ω resistor to make a voltage divier to divide my input signal by 5000.</p>
@@ -415,7 +424,7 @@
 <p>Looks bad right? Well, let's do the calculation. </p>
 <p>After 500,000x gain, the output noise has a peak-to-peak voltage of 600-900mV. 0.62V/500000 = 0.00000124, or <em>1.24 µV</em>. </p>
 <p>The total noise on the inputs is under 2 µV, before any digital filtering or averaging. Wow! And that's across 50kΩ of resistance, meaning its got low current noise AND voltage noise. For reference, that's less than the thermal noise on a 100kΩ resistor at 20C and 1000Hz bandwidth. </p>
-<p>I think this circuit definitely achieves my original goal of making a biosensing board that doesn't have awful noise dwarfing the measurements. We'll see how it fares in a real test when my USB isolator arrives.</p></body></html>
+<p>I think this circuit definitely achieves my original goal of making a biosensing board that doesn't have awful noise dwarfing the measurements. We'll see how it fares in a real test when my USB isolator arrives.</p>
 
 
 

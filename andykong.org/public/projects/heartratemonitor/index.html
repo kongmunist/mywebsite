@@ -8,7 +8,9 @@
 <title>Webcam Heartrate Monitor | Andy Kong</title>
 <meta name="description" content="Website that can determine your heartrate using ambient lighting and a camera.">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/projects/heartratemonitor/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Webcam Heartrate Monitor">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/heartratemainpage.png">
 <meta property="og:image:secure_url" content="https://andykong.org/static/heartratemainpage.png">
 <meta property="og:image:type" content="image/png">
+
+<meta property="og:image:width" content="1187">
+<meta property="og:image:height" content="616">
 
 <meta property="og:image:alt" content="Webcam Heartrate Monitor">
 
@@ -41,8 +46,8 @@
       "description": "Website that can determine your heartrate using ambient lighting and a camera.",
       "datePublished": "2020-08-05",
       "url": "https://andykong.org/projects/heartratemonitor/",
-      "mainEntityOfPage": "https://andykong.org/projects/heartratemonitor/",
-      "image": "https://andykong.org/static/heartratemainpage.png",
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/projects/heartratemonitor/"},
+      "image": [{"@type": "ImageObject", "caption": "Webcam Heartrate Monitor: Website that can determine your heartrate using ambient lighting and a camera.", "height": 186, "url": "https://andykong.org/static/heartratefromcamera.jpg", "width": 206}, {"@type": "ImageObject", "caption": "Website main page, pre-graphic designer stage", "height": 616, "url": "https://andykong.org/static/heartratemainpage.png", "width": 1187}, {"@type": "ImageObject", "caption": "Color comparison between bright red oxygenated blood and darker red deoxygenated blood used for camera PPG sensing", "height": 389, "url": "https://andykong.org/static/heartratebloodcolor.jpeg", "width": 602}],
       "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
       "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
     }
@@ -205,6 +210,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -276,16 +285,16 @@
                 <p style="margin-bottom: 5px; margin-top: 0px">Published: 2020-08-05</p>
 
                 <hr>
-            <html><body><p>Hey! This is Andy. Here's the link to the <a href="http://heartrateleaderboard.netlify.app/">website that can find your heartrate</a>.</p>
-<p class="caption"> Website main page, pre-graphic designer stage </p>
-<p><img alt="Website main page, pre-graphic designer stage" class="addpic" height="616" loading="lazy" src="/static/heartratemainpage.png" style="aspect-ratio: auto 1187 / 616;" width="1187"/></p>
+            <p>Hey! This is Andy. Here's the link to the <a href="http://heartrateleaderboard.netlify.app/">website that can find your heartrate</a>.</p>
+<figure class="addpic-figure"><figcaption class="caption"> Website main page, pre-graphic designer stage </figcaption>
+<img alt="Website main page, pre-graphic designer stage" class="addpic" fetchpriority="high" height="616" loading="eager" src="/static/heartratemainpage.png" style="aspect-ratio: auto 1187 / 616;" width="1187"/></figure>
 <p>I recently came across this app that used a smartphone camera and flashlight to calculate your heartrate. This relies on the fact that oxygenated blood and deoxygenated blood have different colors, and it's noticeable on a smartphone camera. In fact, one of my favorite party tricks is to start recording a video on my phone while pressing my finger on the camera, and show people how you can <i>see</i> my pulse as the color on the video pulses a darker color occasionally. Try it yourself!</p>
-<p><img class="d-block mx-auto img-thumbnail" height="389" loading="lazy" src="/static/heartratebloodcolor.jpeg" style="aspect-ratio: auto 602 / 389;" width="602"/></p>
+<p><img alt="Color comparison between bright red oxygenated blood and darker red deoxygenated blood used for camera PPG sensing" class="d-block mx-auto img-thumbnail" height="389" loading="lazy" src="/static/heartratebloodcolor.jpeg" style="aspect-ratio: auto 602 / 389;" width="602"/></p>
 <p class="caption">And no, it's not blue when deoxygenated.</p>
 <p>Anyway, I thought to myself that it must be a simple matter to move this app's functionality onto a website. So I did. Using HTML webcam access, I even found out that ambient light is often enough to see the pulse against (especially if you have the help of a computer). </p>
-<p><a href="http://heartrateleaderboard.netlify.app/" target="_blank"><img class="d-block mx-auto img-thumbnail" height="616" loading="lazy" src="/static/heartratemainpage.png" style="aspect-ratio: auto 1187 / 616;" width="1187"/></a></p>
+<p><a href="http://heartrateleaderboard.netlify.app/" target="_blank"><img alt="Webcam Heartrate Monitor web app showing live ambient-light photoplethysmography FFT frequency spectrum" class="d-block mx-auto img-thumbnail" height="616" loading="lazy" src="/static/heartratemainpage.png" style="aspect-ratio: auto 1187 / 616;" width="1187"/></a></p>
 <p>Once I had the array of webcam brightnesses, I just had to take the FFT of it in order to find the actual frequency I wanted. This is easier said than done, since there are no native Javascript FFT libraries. I converted one using browserify, and had to figure out how to turn the FFT output into frequency bins. Overall, an enjoyable experience. I had never made sense of the FFT output myself before, libraries usually give the frequency bins for you. </p>
-<p>After that, it was pretty much done! Just added some instructions and graph for the FFT to help me do the bin-to-frequency conversion. </p></body></html>
+<p>After that, it was pretty much done! Just added some instructions and graph for the FFT to help me do the bin-to-frequency conversion. </p>
         </div>
         <p style="line-height:300%;">&nbsp;</p>
 </div>

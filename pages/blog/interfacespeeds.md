@@ -283,7 +283,7 @@ I'll do the same for the third page, which also has 20 keys (5 are shared with p
 
 ## Mouse/trackpad + Screen
 <p class="caption">Macbook Air</p>
-![Macbook Air]({{ url_for('static', filename = 'bpmmacbookair.png')}})
+![MacBook Air 1440x900 screen and trackpad used as reference for human-computer input bandwidth calculations]({{ url_for('static', filename = 'bpmmacbookair.png')}})
 
 I'll be using my Macbook Air screen and touchpad as the reference for this one. With a screen resolution of 1440x900, it's worse than the smartphones we just saw, but I think the finger has a broader input area than the mouse pointer. For inputs, I'm counting clicks, double clicks, right clicks, drags, and swipes (scrolling included). 
 

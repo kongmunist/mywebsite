@@ -51,4 +51,4 @@ You can clearly see which image was first (top left), and which ones were warped
 ## Bonus
 In the course of messing with `cv2.warpPerspective`, I also made some cool glitch art. Enjoy! Until next time ~
 
-![Glitch art]({{ url_for('static', filename = 'panorama1_glitchart.jpg')}})
+![Perspective-warped glitch art accidentally produced with OpenCV cv2.warpPerspective while building a panorama stitcher]({{ url_for('static', filename = 'panorama1_glitchart.jpg')}})

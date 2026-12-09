@@ -8,7 +8,9 @@
 <title>Exploring USB-A breakout cables | Andy Kong</title>
 <meta name="description" content="The normal USB cable">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/USBA_exploration/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Exploring USB-A breakout cables">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/ThanksIBM.jpg">
 <meta property="og:image:secure_url" content="https://andykong.org/static/ThanksIBM.jpg">
 <meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="805">
+<meta property="og:image:height" content="657">
 
 <meta property="og:image:alt" content="Career fairs are good for something">
 
@@ -43,8 +48,8 @@
           "description": "The normal USB cable",
           "datePublished": "2020-12-04",
           "url": "https://andykong.org/blog/USBA_exploration/",
-          "mainEntityOfPage": "https://andykong.org/blog/USBA_exploration/",
-          "image": "https://andykong.org/static/ThanksIBM.jpg",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/USBA_exploration/"},
+          "image": [{"@type": "ImageObject", "caption": "Career fairs are good for something", "height": 657, "url": "https://andykong.org/static/ThanksIBM.jpg", "width": 805}, {"@type": "ImageObject", "caption": "A multimeter measuring my portable phone battery\u0027s voltage", "height": 1008, "url": "https://andykong.org/static/USBA_realvoltage.jpg", "width": 756}],
           "keywords": "electronics",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -319,6 +324,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -394,16 +403,16 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Exploring USB-A breakout cables</h1>
             <p style="font-size:0.8em;"> Published December 4, 2020</p>
 <hr>
-            <html><body><p>Recently I had the need for a 5V battery to power a circuit. </p>
+            <p>Recently I had the need for a 5V battery to power a circuit. </p>
 <p>Lithium polymer/ion batteries are powerful and cheap because of the hobbyist drone market, but come in multiples of 3.7V-4.2V. NiMH (AA and AAA) batteries are plentiful and expensive, but only come in intervals of 1.5V (9V is also composed of 6 similar batteries wrapping together. Who knew?!). These would be fine, except I didn't want to deal with a voltage regulator since this was just a quick test. What to do?</p>
 <p>The wall outputs 5V through a phone charger, but I (1) needed it to be wearable and (2) incapable of killing you if all the op amps and resistors shorted in just the right way. </p>
 <p>I had an extra portable phone charger battery I had gotten from a career fair, which output 5V at a capacity of 2200 mAh. Most importantly, I already had it. </p>
-<p><img alt="Career fairs are good for something" height="657" loading="lazy" src="/static/ThanksIBM.jpg" style="aspect-ratio: auto 805 / 657;" width="805"/></p>
+<p><img alt="Career fairs are good for something" fetchpriority="high" height="657" loading="eager" src="/static/ThanksIBM.jpg" style="aspect-ratio: auto 805 / 657;" width="805"/></p>
 <p class="caption">Career fairs are good for something</p>
 <p>I destroyed a USB cable (the other end was this weird flat thing) and plugged it in after charging the battery. Voltmeter confirms, &gt;5V. </p>
 <p><img alt="A multimeter measuring my portable phone battery's voltage" height="1008" loading="lazy" src="/static/USBA_realvoltage.jpg" style="aspect-ratio: auto 756 / 1008;" width="756"/></p>
 <p class="caption">A multimeter measuring my portable phone battery's voltage</p>
-<p>I expected these batteries to be more regulated, though I suppose there aren't many electronics parts that work at 5V that don't work also at 5.2V. </p></body></html>
+<p>I expected these batteries to be more regulated, though I suppose there aren't many electronics parts that work at 5V that don't work also at 5.2V. </p>
 
 
 

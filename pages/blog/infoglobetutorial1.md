@@ -12,7 +12,7 @@ snippet: Hacking a new brain into the Infoglobe
 
 Hello! I'm writing a tutorial on how to hack your own Olympia Infoglobe. This first part just tells you all the wires you'll need to cut or connect in order to make it display custom messages. 
 
-{{ add_pic("igt1_hero.jpeg", "caption") }}
+{{ add_pic("igt1_hero.jpeg", "caption", alt="Olympia Infoglobe rotary LED persistence-of-vision display hacked to show custom messages") }}
 
 
 If you don't already know about the Infoglobe (surprising considering how I won't shut up about it), it's a caller ID system from the turn of the millenia which displayed who was calling your quaint little landline phone. It could also store messages that people left you, and display holiday messages. Overall, a cute little device!

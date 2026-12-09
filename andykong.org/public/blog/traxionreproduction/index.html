@@ -8,7 +8,9 @@
 <title>Recreating the Traxion psychophysics effect | Andy Kong</title>
 <meta name="description" content="Only 8 years late!">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/traxionreproduction/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Recreating the Traxion psychophysics effect">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/traxion_setup.jpg">
 <meta property="og:image:secure_url" content="https://andykong.org/static/traxion_setup.jpg">
 <meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="584">
+<meta property="og:image:height" content="843">
 
 <meta property="og:image:alt" content="Traxion setup">
 
@@ -44,8 +49,8 @@
           "description": "Only 8 years late!",
           "datePublished": "2021-06-02",
           "url": "https://andykong.org/blog/traxionreproduction/",
-          "mainEntityOfPage": "https://andykong.org/blog/traxionreproduction/",
-          "image": "https://andykong.org/static/traxion_setup.jpg",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/traxionreproduction/"},
+          "image": [{"@type": "ImageObject", "caption": "Traxion setup", "height": 843, "url": "https://andykong.org/static/traxion_setup.jpg", "width": 584}, {"@type": "ImageObject", "caption": "Linear actuator I used. The little white pin is the weight, and it creates the force sensation in the length-wise axis", "height": 813, "url": "https://andykong.org/static/traxion_linearact.jpg", "width": 775}],
           "keywords": "electronics, haptics",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -320,6 +325,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -395,10 +404,10 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Recreating the Traxion psychophysics effect</h1>
             <p style="font-size:0.8em;"> Published June 2, 2021</p>
 <hr>
-            <html><body><p>Hello! I recently learned of this paper called <a href="https://lab.rekimoto.org/projects/traxion/">Traxion</a>, wherein a genius visionary named Rekimoto discovered that asymmetrical vibration with a linear vibration motor caused a "pulling sensation" on a user's finger. A fake force that feels 32 grams of real force! Amazing!</p>
+            <p>Hello! I recently learned of this paper called <a href="https://lab.rekimoto.org/projects/traxion/">Traxion</a>, wherein a genius visionary named Rekimoto discovered that asymmetrical vibration with a linear vibration motor caused a "pulling sensation" on a user's finger. A fake force that feels 32 grams of real force! Amazing!</p>
 <p>To tell the truth, I straight-up couldn't believe it until I tried it. With my limited setup, I produced 3V using an LM317 (powered by a 9V I acquired), then drove a transistor with an Arduino to generate the ramp/square wave I needed. </p>
 <p class="caption">Traxion setup</p>
-<p><img alt="Traxion setup" height="843" loading="lazy" src="/static/traxion_setup.jpg" style="aspect-ratio: auto 584 / 843;" width="584"/></p>
+<p><img alt="Traxion setup" fetchpriority="high" height="843" loading="eager" src="/static/traxion_setup.jpg" style="aspect-ratio: auto 584 / 843;" width="584"/></p>
 <p>Inside the linear actuator, there's a little weight anchored by spring to the center position of the body. This weight is what moves forward when we give the device a HIGH voltage, and it jerks back when we leave it unpowered. This "asymmetry" is what creates the sensation of a force. </p>
 <p>According to this more recent <a href="https://sci-hub.st/10.1109/HAPTICS.2016.7463151">paper</a>, the effect is caused by the skin dragging more in ON direction than when it turns OFF. This is due to the forward ON happening faster than the spring can pull it OFF. Something about detectable vs. unnoticeable acceleration. </p>
 <p>The authors drive their device with a high plateau, followed by a slow ramp down. This eases the spring-back while keeping the ON switch waaay fast. They claim the effect is strongest at 40Hz, but I found that just a simple duty cycled square wave (100Hz, 20% duty cycle) does the effect too, just less. </p>
@@ -407,7 +416,7 @@
 <h2 id="note">Note</h2>
 <p>This may sound silly, but I was surprised to feel vibration. Yea, yea, the thing is turning on and off really fast, but the paper only ever mentioned the force that it produced! I can't be blamed for wanting the vibration to go away to leave us with a free, fake force produced by a tiny vibrating motor. Maybe that's too easy though.</p>
 <p>I want to see if this can be done on a larger scale, maybe from a handheld object? (VR controller would be cool). Though vibrating things are hard to hold onto. </p>
-<p>That's all for now, cya later!</p></body></html>
+<p>That's all for now, cya later!</p>
 
 
 

@@ -8,7 +8,9 @@
 <title>MacGyvering Electronics From Merch | Andy Kong</title>
 <meta name="description" content="TFW no batteries :(">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/macgyver1/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="MacGyvering Electronics From Merch">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/mcg1_ringlight.jpg">
 <meta property="og:image:secure_url" content="https://andykong.org/static/mcg1_ringlight.jpg">
 <meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="582">
+<meta property="og:image:height" content="618">
 
 <meta property="og:image:alt" content="Ring light on">
 
@@ -44,8 +49,8 @@
           "description": "TFW no batteries :(",
           "datePublished": "2021-05-31",
           "url": "https://andykong.org/blog/macgyver1/",
-          "mainEntityOfPage": "https://andykong.org/blog/macgyver1/",
-          "image": "https://andykong.org/static/mcg1_ringlight.jpg",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/macgyver1/"},
+          "image": [{"@type": "ImageObject", "caption": "Ring light on", "height": 618, "url": "https://andykong.org/static/mcg1_ringlight.jpg", "width": 582}, {"@type": "ImageObject", "caption": "Cute little LiPo in the ring light", "height": 424, "url": "https://andykong.org/static/mcg1_battery.jpg", "width": 424}, {"@type": "ImageObject", "caption": "Cheapest way to charge the cheapest LiPo", "height": 781, "url": "https://andykong.org/static/mcg1_circuit.jpg", "width": 797}, {"@type": "ImageObject", "caption": "Alligator clips dangerously close to each other", "height": 411, "url": "https://andykong.org/static/mcg1_alligator.jpg", "width": 407}],
           "keywords": "electronics, macgyver",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -320,6 +325,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -395,11 +404,11 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">MacGyvering Electronics From Merch</h1>
             <p style="font-size:0.8em;"> Published May 31, 2021</p>
 <hr>
-            <html><body><p>Hello! I moved into Chicago yesterday and needed to do some electronics. Specifically, I needed a battery. But I had left my LiPo bag at home, and my 9Vs with it! What to do?</p>
+            <p>Hello! I moved into Chicago yesterday and needed to do some electronics. Specifically, I needed a battery. But I had left my LiPo bag at home, and my 9Vs with it! What to do?</p>
 <h2 id="merch-to-the-rescue">Merch to the rescue!</h2>
 <p>My friend had received a small, rechargeable ring light from a CMU thing. Since it had been made this year and not in 2008, I had figured it probably had a charging circuit and LiPo in it, which would be useful in the future. Today was that day!</p>
 <p class="caption">Ring light on, courtesy of CMU</p>
-<p><img alt="Ring light on" height="618" loading="lazy" src="/static/mcg1_ringlight.jpg" style="aspect-ratio: auto 582 / 618;" width="582"/></p>
+<p><img alt="Ring light on" fetchpriority="high" height="618" loading="eager" src="/static/mcg1_ringlight.jpg" style="aspect-ratio: auto 582 / 618;" width="582"/></p>
 <p>Sam, if you're reading this, sorry for what you're about to witness. </p>
 <p class="caption">Cute little LiPo powering the ring light</p>
 <p><img alt="Cute little LiPo in the ring light" height="424" loading="lazy" src="/static/mcg1_battery.jpg" style="aspect-ratio: auto 424 / 424;" width="424"/></p>
@@ -415,7 +424,7 @@
 <p>In the end, this worked for my purposes, except that it also let in current the other way. I had to add an LED to the path since I didn't have a real diode -.- but that's the last of my electronics adventure today.</p>
 <h2 id="did-you-learn-anything">Did you learn anything?</h2>
 <p>In the middle of doing this whole janky process, I went to CVS to buy scissors to cut some wire and didn't think to just buy a 9V. Serves me right for trying to be clever, next time I'm going for pragmatic.</p>
-<p>Cya next time!</p></body></html>
+<p>Cya next time!</p>
 
 
 

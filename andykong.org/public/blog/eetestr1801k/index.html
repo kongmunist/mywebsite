@@ -8,18 +8,23 @@
 <title>Solar energy harvesting | Andy Kong</title>
 <meta name="description" content="Testing out the R1801K">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/eetestr1801k/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Solar energy harvesting">
 <meta property="og:description" content="Testing out the R1801K">
 <meta property="og:url" content="https://andykong.org/blog/eetestr1801k/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/eetestr1801k/0.png">
-<meta property="og:image:secure_url" content="https://andykong.org/static/eetestr1801k/0.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://andykong.org/static/og/eetestr1801k-0-b5256af7.jpg">
+<meta property="og:image:secure_url" content="https://andykong.org/static/og/eetestr1801k-0-b5256af7.jpg">
+<meta property="og:image:type" content="image/jpeg">
 
-<meta property="og:image:alt" content="source">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="643">
+
+<meta property="og:image:alt" content="Solar PV cell IV and power curve illustrating the maximum power point around 80 percent of open-circuit voltage">
 
 <meta property="article:published_time" content="2024-08-25">
 <meta property="article:author" content="https://andykong.org/">
@@ -33,8 +38,8 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="Solar energy harvesting">
 <meta name="twitter:description" content="Testing out the R1801K">
-<meta name="twitter:image" content="https://andykong.org/static/eetestr1801k/0.png">
-<meta name="twitter:image:alt" content="source">
+<meta name="twitter:image" content="https://andykong.org/static/og/eetestr1801k-0-b5256af7.jpg">
+<meta name="twitter:image:alt" content="Solar PV cell IV and power curve illustrating the maximum power point around 80 percent of open-circuit voltage">
 
     
         <script type="application/ld+json">
@@ -45,8 +50,8 @@
           "description": "Testing out the R1801K",
           "datePublished": "2024-08-25",
           "url": "https://andykong.org/blog/eetestr1801k/",
-          "mainEntityOfPage": "https://andykong.org/blog/eetestr1801k/",
-          "image": "https://andykong.org/static/eetestr1801k/0.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/eetestr1801k/"},
+          "image": [{"@type": "ImageObject", "caption": "Solar PV cell IV and power curve illustrating the maximum power point around 80 percent of open-circuit voltage", "height": 1092, "url": "https://andykong.org/static/eetestr1801k/0.png", "width": 2038}, {"@type": "ImageObject", "caption": "Datasheet excerpt for the Nisshinbo R1801K energy harvesting chip in a 3.0 by 2.7 mm DFN package", "height": 592, "url": "https://andykong.org/static/eetestr1801k/1.png", "width": 910}, {"@type": "ImageObject", "caption": "Front and back of a small milled copper breakout board for the R1801K, laid on a ruler for scale", "height": 573, "url": "https://andykong.org/static/eetestr1801k/2.jpg", "width": 942}, {"@type": "ImageObject", "caption": "Bench power supply feeding the breakout board through an in-line resistor, with a scope probe attached", "height": 438, "url": "https://andykong.org/static/eetestr1801k/3.jpeg", "width": 505}, {"@type": "ImageObject", "caption": "Oscilloscope screen showing the storage capacitor voltage flatlining at an average of 1.31 V", "height": 309, "url": "https://andykong.org/static/eetestr1801k/4.jpeg", "width": 431}, {"@type": "ImageObject", "caption": "Capacitor datasheet ratings table with the 100 uF 6.3 V part highlighted, showing 12.6 uA leakage current", "height": 1194, "url": "https://andykong.org/static/eetestr1801k/5.png", "width": 2632}],
           "keywords": "electronics, solar, energyharvesting",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -321,6 +326,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -396,25 +405,25 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Solar energy harvesting</h1>
             <p style="font-size:0.8em;"> Published August 25, 2024</p>
 <hr>
-            <html><body><p>Hello!</p>
+            <p>Hello!</p>
 <p>I want to build devices which can charge themselves using energy sources present in the environment. Currently I'm trying out solar.</p>
 <h1 id="background-on-solar">Background on solar</h1>
 <p>Even though a solar cell generates its max voltage in the presence of almost any light, they are high-resistance sources i.e. you can't just connect them directly into your battery. For maximum power, you need to pull just enough current to reduce the solar cell's output to ~80% of its peak voltage, as shown in the chart below. Chips that intelligently track this peak call it MPPT (maximum power point tracking). </p>
-<p class="caption"> [source](https://www.atonometrics.com/applications/what-is-a-pv-module-iv-curve/) </p>
-<p><img alt="source" class="addpic" height="1092" loading="lazy" src="/static/eetestr1801k/0.png" style="aspect-ratio: auto 2038 / 1092;" width="2038"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> <a href="https://www.atonometrics.com/applications/what-is-a-pv-module-iv-curve/">source</a> </figcaption>
+<img alt="Solar PV cell IV and power curve illustrating the maximum power point around 80 percent of open-circuit voltage" class="addpic" fetchpriority="high" height="1092" loading="eager" src="/static/eetestr1801k/0.png" style="aspect-ratio: auto 2038 / 1092;" width="2038"/></figure>
 <p>For my device, the TI BQ25570 is nearly perfect — it offers MPPT and starts from only 600 mV. However, it requires a certain amount of power to start up, around 15 uW. Since I'm expecting almost no light on my device, I wanted to find a chip which starts from even less power. This is where the R1801K comes in — this is a chip made by Nisshinbo that claims to begin harvesting at only 1 uW!</p>
-<p><img alt="Datasheet excerpt for the Nisshinbo R1801K energy harvesting chip in a 3.0 by 2.7 mm DFN package" class="addpic" height="592" loading="lazy" src="/static/eetestr1801k/1.png" style="aspect-ratio: auto 910 / 592;" width="910"/></p>
+<figure class="addpic-figure"><img alt="Datasheet excerpt for the Nisshinbo R1801K energy harvesting chip in a 3.0 by 2.7 mm DFN package" class="addpic" height="592" loading="lazy" src="/static/eetestr1801k/1.png" style="aspect-ratio: auto 910 / 592;" width="910"/></figure>
 <p>The only catch is that it requires 4 V, but I think the voltage will be easier to get than the power. So I bought the chip, and my friend Injoo made a little breakout board for me which pulls charge from solar cell into a storage capacitor. </p>
-<p><img alt="Front and back of a small milled copper breakout board for the R1801K, laid on a ruler for scale" class="addpic" height="573" loading="lazy" src="/static/eetestr1801k/2.jpg" style="aspect-ratio: auto 942 / 573;" width="942"/></p>
+<figure class="addpic-figure"><img alt="Front and back of a small milled copper breakout board for the R1801K, laid on a ruler for scale" class="addpic" height="573" loading="lazy" src="/static/eetestr1801k/2.jpg" style="aspect-ratio: auto 942 / 573;" width="942"/></figure>
 <p>To simulate a constrained power source, I'm passing 4 V across a 1 MΩ resistor, resulting in an output power of 16 uW. Then I connected my board.</p>
-<p><img alt="Bench power supply feeding the breakout board through an in-line resistor, with a scope probe attached" class="addpic" height="438" loading="lazy" src="/static/eetestr1801k/3.jpeg" style="aspect-ratio: auto 505 / 438;" width="505"/></p>
+<figure class="addpic-figure"><img alt="Bench power supply feeding the breakout board through an in-line resistor, with a scope probe attached" class="addpic" height="438" loading="lazy" src="/static/eetestr1801k/3.jpeg" style="aspect-ratio: auto 505 / 438;" width="505"/></figure>
 <p>Initially, the storage capacitor filled up steadily, but at some point my capacitor voltage was just holding still. To compensate, I increased my power supply voltage and the charging started again. Again, after a bit the charging would stop. </p>
-<p><img alt="Oscilloscope screen showing the storage capacitor voltage flatlining at an average of 1.31 V" class="addpic" height="309" loading="lazy" src="/static/eetestr1801k/4.jpeg" style="aspect-ratio: auto 431 / 309;" width="431"/></p>
+<figure class="addpic-figure"><img alt="Oscilloscope screen showing the storage capacitor voltage flatlining at an average of 1.31 V" class="addpic" height="309" loading="lazy" src="/static/eetestr1801k/4.jpeg" style="aspect-ratio: auto 431 / 309;" width="431"/></figure>
 <p>I was powering the device on 4.8V, and the output voltage could go no further than 1.5V. I realized at this point that my capacitor was probably leaking, and checked out the datasheet. Lo and behold, a leakage current of 12.6 uA! Assuming this happens at the rated voltage (6.3 V), then the capacitor's resistance is 500kΩ. This meant the R1801K was desperately pumping in charge which was being leaked out at the same rate by the capacitor, and at 1.5V, that rate was 3uA. </p>
-<p><img alt="Capacitor datasheet ratings table with the 100 uF 6.3 V part highlighted, showing 12.6 uA leakage current" class="addpic" height="1194" loading="lazy" src="/static/eetestr1801k/5.png" style="aspect-ratio: auto 2632 / 1194;" width="2632"/></p>
+<figure class="addpic-figure"><img alt="Capacitor datasheet ratings table with the 100 uF 6.3 V part highlighted, showing 12.6 uA leakage current" class="addpic" height="1194" loading="lazy" src="/static/eetestr1801k/5.png" style="aspect-ratio: auto 2632 / 1194;" width="2632"/></figure>
 <p>Because this is pretty close to the max current that the R1801K has access to (4.8V/1MΩ = 4.8uA), I'm pretty happy with the performance of this chip even though it couldn't overcome the leakiness of my capacitor. I now also have to think about alternative energy storage methods like SMD solid-state batteries, which are a lot less straightforward to buy. But hey, limitation breeds creativity. </p>
 <h1 id="big-picture">Big picture</h1>
-<p>I'm currently working on an energy harvesting device for my Hackaday talk coming up in November, and in the process I need to evaluate a bunch of the elements of an energy harvesting device (solar/RF/thermal, harvesting chips, storage methods, low-powered microcontrollers, communication methods). I don't think it'll be worth it to try out everything from every category, but I still love testing out chips just to make sure they do what they say on the tin. Anyway, cya later!</p></body></html>
+<p>I'm currently working on an energy harvesting device for my Hackaday talk coming up in November, and in the process I need to evaluate a bunch of the elements of an energy harvesting device (solar/RF/thermal, harvesting chips, storage methods, low-powered microcontrollers, communication methods). I don't think it'll be worth it to try out everything from every category, but I still love testing out chips just to make sure they do what they say on the tin. Anyway, cya later!</p>
 
 
 

@@ -8,7 +8,9 @@
 <title>Speed checking Python built-in functions | Andy Kong</title>
 <meta name="description" content="Calling str, type, etc. is free... right?">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/speedcheckpybuiltins/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Speed checking Python built-in functions">
@@ -19,7 +21,10 @@
 <meta property="og:image:secure_url" content="https://andykong.org/static/speedcheckpybuiltinscode.png">
 <meta property="og:image:type" content="image/png">
 
-<meta property="og:image:alt" content="Speed checking Python built-in functions">
+<meta property="og:image:width" content="675">
+<meta property="og:image:height" content="314">
+
+<meta property="og:image:alt" content="Python benchmark code comparing repeated str() built-in calls against binding str to a local variable">
 
 <meta property="article:published_time" content="2020-05-25">
 <meta property="article:author" content="https://andykong.org/">
@@ -32,7 +37,7 @@
 <meta name="twitter:title" content="Speed checking Python built-in functions">
 <meta name="twitter:description" content="Calling str, type, etc. is free... right?">
 <meta name="twitter:image" content="https://andykong.org/static/speedcheckpybuiltinscode.png">
-<meta name="twitter:image:alt" content="Speed checking Python built-in functions">
+<meta name="twitter:image:alt" content="Python benchmark code comparing repeated str() built-in calls against binding str to a local variable">
 
     
         <script type="application/ld+json">
@@ -43,8 +48,8 @@
           "description": "Calling str, type, etc. is free... right?",
           "datePublished": "2020-05-25",
           "url": "https://andykong.org/blog/speedcheckpybuiltins/",
-          "mainEntityOfPage": "https://andykong.org/blog/speedcheckpybuiltins/",
-          "image": "https://andykong.org/static/speedcheckpybuiltinscode.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/speedcheckpybuiltins/"},
+          "image": [{"@type": "ImageObject", "caption": "Python benchmark code comparing repeated str() built-in calls against binding str to a local variable", "height": 314, "url": "https://andykong.org/static/speedcheckpybuiltinscode.png", "width": 675}, {"@type": "ImageObject", "caption": "Python built-in benchmark timings showing a 20 to 30 percent speedup from aliasing str() as a local variable", "height": 50, "url": "https://andykong.org/static/speedcheckpybuiltinstimings.png", "width": 577}],
           "keywords": "speedcheck",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -319,6 +324,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -394,13 +403,13 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Speed checking Python built-in functions</h1>
             <p style="font-size:0.8em;"> Published May 25, 2020</p>
 <hr>
-            <html><body><p>I found this cool <a href="http://blog.kevmod.com/2020/05/python-performance-its-not-just-the-interpreter">blog post</a> that was trying to show Python's slower execution time does not just come from its interpreter, and instead was more interested in the benchmark that they ran converting ints to strings as a toy example.</p>
+            <p>I found this cool <a href="http://blog.kevmod.com/2020/05/python-performance-its-not-just-the-interpreter">blog post</a> that was trying to show Python's slower execution time does not just come from its interpreter, and instead was more interested in the benchmark that they ran converting ints to strings as a toy example.</p>
 <p>They mentioned off-hand that built-in function calls in Python must be traced back to the built-in library by the interpreter, which takes a decent amount of time if most of your code just calls built-in functions. Here's the code: </p>
-<p><img class="d-block mx-auto" loading="lazy" src="/static/speedcheckpybuiltinscode.png" style="aspect-ratio: auto 675 / 314;" width="400"/></p>
+<p><img alt="Python benchmark code comparing repeated str() built-in calls against binding str to a local variable" class="d-block mx-auto" fetchpriority="high" loading="eager" src="/static/speedcheckpybuiltinscode.png" style="aspect-ratio: auto 675 / 314;" width="400"/></p>
 <h3>Results</h3>
 <p>All we do is move the str() function into a local variable (allowed since Python is a functional language), but we gain 20-30% speed boost in the total execution times. </p>
-<p><img class="d-block mx-auto" loading="lazy" src="/static/speedcheckpybuiltinstimings.png" style="aspect-ratio: auto 577 / 50;" width="400"/></p>
-<p>Of course, this is a toy example since we're only calling one function, but it might be worthwhile to precompile code like this if you're not uing Pypi or something. </p></body></html>
+<p><img alt="Python built-in benchmark timings showing a 20 to 30 percent speedup from aliasing str() as a local variable" class="d-block mx-auto" loading="lazy" src="/static/speedcheckpybuiltinstimings.png" style="aspect-ratio: auto 577 / 50;" width="400"/></p>
+<p>Of course, this is a toy example since we're only calling one function, but it might be worthwhile to precompile code like this if you're not uing Pypi or something. </p>
 
 
 

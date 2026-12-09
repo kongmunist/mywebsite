@@ -8,15 +8,17 @@
 <title>Why are Javascript libraries so annoying | Andy Kong</title>
 <meta name="description" content="What do you mean everything is a global???">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/jslibraries/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Why are Javascript libraries so annoying">
 <meta property="og:description" content="What do you mean everything is a global???">
 <meta property="og:url" content="https://andykong.org/blog/jslibraries/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/holograms/hero.jpeg">
-<meta property="og:image:secure_url" content="https://andykong.org/static/holograms/hero.jpeg">
+<meta property="og:image" content="https://andykong.org/static/og/holograms-hero-e727a610.jpg">
+<meta property="og:image:secure_url" content="https://andykong.org/static/og/holograms-hero-e727a610.jpg">
 <meta property="og:image:type" content="image/jpeg">
 
 <meta property="og:image:width" content="959">
@@ -35,7 +37,7 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="Why are Javascript libraries so annoying">
 <meta name="twitter:description" content="What do you mean everything is a global???">
-<meta name="twitter:image" content="https://andykong.org/static/holograms/hero.jpeg">
+<meta name="twitter:image" content="https://andykong.org/static/og/holograms-hero-e727a610.jpg">
 <meta name="twitter:image:alt" content="Green and yellow laser hologram fragments held in Andy Kong&#39;s hand">
 
     
@@ -47,8 +49,8 @@
           "description": "What do you mean everything is a global???",
           "datePublished": "2020-11-28",
           "url": "https://andykong.org/blog/jslibraries/",
-          "mainEntityOfPage": "https://andykong.org/blog/jslibraries/",
-          "image": "https://andykong.org/static/holograms/hero.jpeg",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/jslibraries/"},
+          "image": "https://andykong.org/static/og/holograms-hero-e727a610.jpg",
           "keywords": "webdev, javascript",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -323,6 +325,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -398,7 +404,7 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Why are Javascript libraries so annoying</h1>
             <p style="font-size:0.8em;"> Published November 28, 2020</p>
 <hr>
-            <html><body><p>I am writing a rather complex Javascript project at the moment, and needed to include two different Javascript libraries. One is <a href="https://p5js.org/">p5.js</a>, which is just Processing ported to HTML and used for drawing and a lot of visual display stuff. The other is <a href="https://mlweb.loria.fr/">mlweb</a>, which is a machine learning library written in pure Javascript. </p>
+            <p>I am writing a rather complex Javascript project at the moment, and needed to include two different Javascript libraries. One is <a href="https://p5js.org/">p5.js</a>, which is just Processing ported to HTML and used for drawing and a lot of visual display stuff. The other is <a href="https://mlweb.loria.fr/">mlweb</a>, which is a machine learning library written in pure Javascript. </p>
 <p><u><strong>One of the cursed things about using Javascript is that most libraries are written exclusively as a global import</strong></u>, so importing two large libraries is a nightmare if any of their functions overlap. While the ES6 standard (2015 major update to Javascript) recommends libraries encapsulate their functions into their own namespace, older ones or lazy ones still don't do it.</p>
 <p>This is annoying in Javascript, but isn't a problem at all in Python. Importing a library by default forces you to use their import name before any function or variable from that library (think <code>cv2.imread()</code> from <code>import cv2</code>, or <code>os.walk</code> from <code>import os</code>). </p>
 <p>In my case, <code>sin</code> and <code>tan</code> and a few other math functions overlapped. Though both functions do the same thing, the problem arises because of the format that they each return. If the p5.js function returns their own P5 class of int or Array, then the mlweb function calling it wouldn't be able to parse its output and crash. </p>
@@ -415,7 +421,7 @@
 <p>Now that I think about it, I did something like this for my <a href="https://andykong.org/projects/heartratemonitor/">Webcam Heartrate</a> project. I ported a C++ package to Node.js using Emscripten, then used Browserify to port that to a script that I could just include. Then to call it, I added some lines around the library to expose it as a variable, and had to reference that variable to call its functions. May be useful for me to go back through and see if I can't throw together a quick solution...</p>
 <h3>Final fix</h3>
 <p>In the end, it turns out p5.js DOES conform to ES6, and can be wrapped in a big function wherever you call its functions and variables to not leak into the global namespace. With this solution, I stopped looking further into it. You can also invoke p5.js whenever you want in your javascript, if the problem is just the order in which the functions overlap (lazier, but easier).</p>
-<p>A Javascript encapsulator script would be really useful if Javascript continues being the norm for web stuff and people push more and more code into Javascript. It doesn't seem super hard, but for now there's not much of a fix and I'm busy. Summer project, anyone?</p></body></html>
+<p>A Javascript encapsulator script would be really useful if Javascript continues being the norm for web stuff and people push more and more code into Javascript. It doesn't seem super hard, but for now there's not much of a fix and I'm busy. Summer project, anyone?</p>
 
 
 

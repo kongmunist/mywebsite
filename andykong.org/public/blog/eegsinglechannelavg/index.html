@@ -8,16 +8,21 @@
 <title>Improving noisy EEG data through single channel averaging | Andy Kong</title>
 <meta name="description" content="How to get rid of Gaussian noise using a single electrode&#39;s measurements">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/eegsinglechannelavg/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Improving noisy EEG data through single channel averaging">
 <meta property="og:description" content="How to get rid of Gaussian noise using a single electrode&#39;s measurements">
 <meta property="og:url" content="https://andykong.org/blog/eegsinglechannelavg/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/tradeeg.png">
-<meta property="og:image:secure_url" content="https://andykong.org/static/tradeeg.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://andykong.org/static/og/tradeeg-9a1dcd20.jpg">
+<meta property="og:image:secure_url" content="https://andykong.org/static/og/tradeeg-9a1dcd20.jpg">
+<meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="590">
+<meta property="og:image:height" content="331">
 
 <meta property="og:image:alt" content="Traditional EEG cap">
 
@@ -32,7 +37,7 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="Improving noisy EEG data through single channel averaging">
 <meta name="twitter:description" content="How to get rid of Gaussian noise using a single electrode&#39;s measurements">
-<meta name="twitter:image" content="https://andykong.org/static/tradeeg.png">
+<meta name="twitter:image" content="https://andykong.org/static/og/tradeeg-9a1dcd20.jpg">
 <meta name="twitter:image:alt" content="Traditional EEG cap">
 
     
@@ -44,8 +49,8 @@
           "description": "How to get rid of Gaussian noise using a single electrode\u0027s measurements",
           "datePublished": "2020-12-18",
           "url": "https://andykong.org/blog/eegsinglechannelavg/",
-          "mainEntityOfPage": "https://andykong.org/blog/eegsinglechannelavg/",
-          "image": "https://andykong.org/static/tradeeg.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/eegsinglechannelavg/"},
+          "image": [{"@type": "ImageObject", "caption": "Traditional EEG cap", "height": 331, "url": "https://andykong.org/static/tradeeg.png", "width": 590}, {"@type": "ImageObject", "caption": "35Hz signal from EEG DROWNED in noise", "height": 545, "url": "https://andykong.org/static/35_full_noavg.png", "width": 647}, {"@type": "ImageObject", "caption": "35Hz signal from EEG clear as day", "height": 539, "url": "https://andykong.org/static/35_full_04window.png", "width": 644}, {"@type": "ImageObject", "caption": "A raw 3 second clip from our wave shows no 35Hz prominence", "height": 548, "url": "https://andykong.org/static/35_3sec_noavg.png", "width": 649}, {"@type": "ImageObject", "caption": "An averaged 3 second clip from our wave shows slightly higher 35Hz peak, but nothing amazing", "height": 544, "url": "https://andykong.org/static/35_3sec_06window.png", "width": 649}, {"@type": "ImageObject", "caption": "Animation of the FFT resolution increasing in front of our very eyes by using zero-padding", "height": 556, "url": "https://andykong.org/static/padright.gif", "width": 680}, {"@type": "ImageObject", "caption": "Well-isolated 35Hz signal from our previously noisy-as-hell data using single channel averaging and zero-padding", "height": 547, "url": "https://andykong.org/static/35_padboth2.png", "width": 650}],
           "keywords": "bci, signalprocessing",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -320,6 +325,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -395,9 +404,9 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Improving noisy EEG data through single channel averaging</h1>
             <p style="font-size:0.8em;"> Published December 18, 2020</p>
 <hr>
-            <html><body><p>So I'm working with some EEG data, right? The kind collected by these caps. I'm gonna show you how to improve your signal-to-noise ratio from single channel EEG, specifically for detecting continuously repeating weak signals.</p>
+            <p>So I'm working with some EEG data, right? The kind collected by these caps. I'm gonna show you how to improve your signal-to-noise ratio from single channel EEG, specifically for detecting continuously repeating weak signals.</p>
 <p class="caption">Traditional EEG cap</p>
-<p><img alt="Traditional EEG cap" height="331" loading="lazy" src="/static/tradeeg.png" style="aspect-ratio: auto 590 / 331;" width="590"/></p>
+<p><img alt="Traditional EEG cap" fetchpriority="high" height="331" loading="eager" src="/static/tradeeg.png" style="aspect-ratio: auto 590 / 331;" width="590"/></p>
 <h2 id="background-you-need-to-know-about-eeg">Background you need to know about EEG</h2>
 <p>Skip this part if you already know about notch filters at 50/60 Hz -.-</p>
 <p>EEG (electroencephalography) is a technique for measuring brainwaves emanating from the firing of thousands of neurons under your skull. When used noninvasively, it measures the clumped firings by taking a voltage potential measurement on the surface of the skull. We can use some of these brainwaves that are predictable (or unpredictable) to control devices. These signals, or potentials, are the first brain-computer interfaces. </p>
@@ -442,7 +451,7 @@
 <p>I tried this with other starting positions and it is a bit finicky (all BCI stuff is), but the principle is still sound. For me, if one section didn't work, an adjacent one usually did. </p>
 <p>One problem is other multiple of 5 frequencies also compound when your window is a multiple of that size (I used 0.2 and 0.6 sec windows mostly), though the zero padding helps with that.</p>
 <h3>Conclusion</h3>
-<p>I haven't seen this mentioned in the literature (if you had, please email it to me!). Since the SSVEP is so weak at higher frequencies but the number of waveforms appears more often, this should make high-frequency SSVEP detection much easier. Anyway, I hope you found this useful, and/or interesting. If so, smash that like button. Cya!!</p></body></html>
+<p>I haven't seen this mentioned in the literature (if you had, please email it to me!). Since the SSVEP is so weak at higher frequencies but the number of waveforms appears more often, this should make high-frequency SSVEP detection much easier. Anyway, I hope you found this useful, and/or interesting. If so, smash that like button. Cya!!</p>
 
 
 

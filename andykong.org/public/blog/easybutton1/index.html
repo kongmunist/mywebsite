@@ -8,7 +8,9 @@
 <title>Easy Button Hack Pt. 1 | Andy Kong</title>
 <meta name="description" content="Learning about SD cards, transistor audio amps, Arduino sleep and interrupts">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/easybutton1/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Easy Button Hack Pt. 1">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/easybuttonday1.jpg">
 <meta property="og:image:secure_url" content="https://andykong.org/static/easybuttonday1.jpg">
 <meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="1040">
+<meta property="og:image:height" content="750">
 
 <meta property="og:image:alt" content="Pictured are the audio amplifier, speaker, Arduino Uno, and SD card">
 
@@ -47,8 +52,8 @@
           "description": "Learning about SD cards, transistor audio amps, Arduino sleep and interrupts",
           "datePublished": "2020-12-24",
           "url": "https://andykong.org/blog/easybutton1/",
-          "mainEntityOfPage": "https://andykong.org/blog/easybutton1/",
-          "image": "https://andykong.org/static/easybuttonday1.jpg",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/easybutton1/"},
+          "image": [{"@type": "ImageObject", "caption": "Pictured are the audio amplifier, speaker, Arduino Uno, and SD card", "height": 750, "url": "https://andykong.org/static/easybuttonday1.jpg", "width": 1040}],
           "keywords": "projectlog, easybutton, arduino, microcontroller, audio",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -323,6 +328,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -398,9 +407,9 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Easy Button Hack Pt. 1</h1>
             <p style="font-size:0.8em;"> Published December 24, 2020</p>
 <hr>
-            <html><body><p>WOOO. In sort-of order, today I learned: how to read from SD cards, how to play wavs from SD cards, how to boost speaker volume using a transistor, how to limit transistor current using a resistor, how to trigger interrupts for Arduino sleep modes, how to change what shape causes an interrupt, which pins are and AREN'T interrupt pins, how to hijack the button on an Easy button (not easy, actually).</p>
+            <p>WOOO. In sort-of order, today I learned: how to read from SD cards, how to play wavs from SD cards, how to boost speaker volume using a transistor, how to limit transistor current using a resistor, how to trigger interrupts for Arduino sleep modes, how to change what shape causes an interrupt, which pins are and AREN'T interrupt pins, how to hijack the button on an Easy button (not easy, actually).</p>
 <p>Here's the end result: An Arduino rig that powers off until the button is pressed, then plays a random sound file from the SD card before powering off again. Gonna solder everything tomorrow and move it to battery power. </p>
-<p><img alt="Pictured are the audio amplifier, speaker, Arduino Uno, and SD card" height="750" loading="lazy" src="/static/easybuttonday1.jpg" style="aspect-ratio: auto 1040 / 750;" width="1040"/></p>
+<p><img alt="Pictured are the audio amplifier, speaker, Arduino Uno, and SD card" fetchpriority="high" height="750" loading="eager" src="/static/easybuttonday1.jpg" style="aspect-ratio: auto 1040 / 750;" width="1040"/></p>
 <p class="caption">Pictured are the audio amplifier, speaker, Arduino Uno, and SD card</p>
 <p><br/></p><hr/>
 <h3>Things I learned today that each took me at least an hour to figure out</h3>
@@ -414,7 +423,7 @@
 <ul>
 <li>Internal pullup resistors have variable resistance, around 10-50kΩ or so. </li>
 <li>The UNO is pin-by-pin compatible with the Nano. </li>
-</ul></body></html>
+</ul>
 
 
 

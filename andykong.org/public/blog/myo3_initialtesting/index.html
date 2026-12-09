@@ -8,7 +8,9 @@
 <title>Myo3 EMG sensor initial tests | Andy Kong</title>
 <meta name="description" content="It&#39;s like they always say, the hard part&#39;s the software">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/myo3_initialtesting/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Myo3 EMG sensor initial tests">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/myo3_fixingpower.jpg">
 <meta property="og:image:secure_url" content="https://andykong.org/static/myo3_fixingpower.jpg">
 <meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="756">
+<meta property="og:image:height" content="723">
 
 <meta property="og:image:alt" content="Myo3 EMG sensor initial tests">
 
@@ -45,8 +50,8 @@
           "description": "It\u0027s like they always say, the hard part\u0027s the software",
           "datePublished": "2020-11-26",
           "url": "https://andykong.org/blog/myo3_initialtesting/",
-          "mainEntityOfPage": "https://andykong.org/blog/myo3_initialtesting/",
-          "image": "https://andykong.org/static/myo3_fixingpower.jpg",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/myo3_initialtesting/"},
+          "image": [{"@type": "ImageObject", "caption": "Flipping the positive and negative supplies is a big no-no", "height": 42, "url": "https://andykong.org/static/myo3_schematicflippedpower.png", "width": 262}, {"@type": "ImageObject", "caption": "Fixed the power on this quad amplifier", "height": 723, "url": "https://andykong.org/static/myo3_fixingpower.jpg", "width": 756}, {"@type": "ImageObject", "caption": "Shorted inputs signal on INA output", "height": 907, "url": "https://andykong.org/static/myo3_shortednoise.jpg", "width": 1210}],
           "keywords": "myo3, projectlog, PCB",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -321,6 +326,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -396,12 +405,12 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Myo3 EMG sensor initial tests</h1>
             <p style="font-size:0.8em;"> Published November 26, 2020</p>
 <hr>
-            <html><body><p>I finally got around to powering on those EMG circuits I made. </p>
+            <p>I finally got around to powering on those EMG circuits I made. </p>
 <h2 id="initial-test">Initial test</h2>
 <p>For an initial test of any circuit, I was taught to flick the power on and then immediately off. If the current indicator spikes, you know there's a path error, but it might not have burnt out the chip just yet. The idea being not enough power has passed through and messed up the delicate silicon in the chip. I did just this flick trick, and saw a massive current jump immediately :(.</p>
 <p>I wracked my brains and traces for any mistakes I could've made in the wiring, but failed to find anything. Went back to the schematic, because maybe I had put in a path to ground somehow? Maybe switched out a bypass capacitor for a bypass resistor? I saw nothing of the sort.</p>
 <p>A day later, I looked again at the behest of a friend helping me debug, and found this:</p>
-<p><img alt="Flipping the positive and negative supplies is a big no-no" height="42" loading="lazy" src="/static/myo3_schematicflippedpower.png" style="aspect-ratio: auto 262 / 42;" width="262"/></p>
+<p><img alt="Flipping the positive and negative supplies is a big no-no" fetchpriority="high" height="42" loading="eager" src="/static/myo3_schematicflippedpower.png" style="aspect-ratio: auto 262 / 42;" width="262"/></p>
 <p class="caption">Flipping the positive and negative supplies on anything is a big no-no</p>
 <h2 id="fixing-the-problems">Fixing the problems</h2>
 <p>Luckily, I had only messed up on one chip, a quad op-amp. I was able to just rotate it 180° and have all the same inputs and outputs. Unluckily, it was on the TSSOP|16 package. Excuse the flux everywhere, but here's the chip after fixing.</p>
@@ -415,7 +424,7 @@
 <h3>Shorted inputs noise</h3>
 <p>With inputs shorted with a wire, there's a little bit of 60Hz line pickup. That aside, the noise p-p appears to be 70 mV after a 1000x gain, putting the initial, full spectrum noise at 70 uV. As it stands, much of the signal is very high frequency noise. After the RFI/EMI filtering it should be much better since the bandwidth gets heavily reduced, down to around 300Hz. </p>
 <p><img alt="Shorted inputs signal on INA output" height="907" loading="lazy" src="/static/myo3_shortednoise.jpg" style="aspect-ratio: auto 1210 / 907;" width="1210"/></p>
-<p>I'll post further updates after I fix the filters. No board ever works its first time, but it gets there if you want it to!</p></body></html>
+<p>I'll post further updates after I fix the filters. No board ever works its first time, but it gets there if you want it to!</p>
 
 
 
@@ -426,7 +435,7 @@
         
             <a class="btn btn-info" href="/tagged/projectlog/">projectlog</a>
         
-            <a class="btn btn-info" href="/tagged/PCB/">PCB</a>
+            <a class="btn btn-info" href="/tagged/pcb/">PCB</a>
         
         </p> 
     

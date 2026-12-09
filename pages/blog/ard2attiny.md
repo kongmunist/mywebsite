@@ -28,7 +28,7 @@ Change the programmer to "Arduino as ISP" as in the image below, and we'll be re
 
 Now we're going to need those jumpers. Follow this wiring diagram from the video above so we can upload code to the ATtiny
 
-{{ add_pic("ard2attiny/3.jpeg", "[source](https://www.youtube.com/watch?v=TUlzOD9T3nI)") }}
+{{ add_pic("ard2attiny/3.jpeg", "[source](https://www.youtube.com/watch?v=TUlzOD9T3nI)", alt="Wiring diagram connecting an Arduino Uno as an ISP programmer to an ATtiny85 microcontroller") }}
 
 To do the Blink sketch properly, we need to add the LED and resistor across PB0 and GND. Make sure the longer (positive) leg of the LED is on PB0. 
 

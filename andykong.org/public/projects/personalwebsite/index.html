@@ -8,7 +8,9 @@
 <title>Personal Website | Andy Kong</title>
 <meta name="description" content="A custom static website generator built with Flask and hosted on Cloudflare Pages. You&#39;re looking right at it!">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/projects/personalwebsite/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Personal Website">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/websitev2.png">
 <meta property="og:image:secure_url" content="https://andykong.org/static/websitev2.png">
 <meta property="og:image:type" content="image/png">
+
+<meta property="og:image:width" content="681">
+<meta property="og:image:height" content="300">
 
 <meta property="og:image:alt" content="Personal Website">
 
@@ -41,8 +46,8 @@
       "description": "A custom static website generator built with Flask and hosted on Cloudflare Pages. You\u0027re looking right at it!",
       "datePublished": "2019-06-26",
       "url": "https://andykong.org/projects/personalwebsite/",
-      "mainEntityOfPage": "https://andykong.org/projects/personalwebsite/",
-      "image": "https://andykong.org/static/websitev2.png",
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/projects/personalwebsite/"},
+      "image": [{"@type": "ImageObject", "caption": "Personal Website: A custom static website generator built with Flask and hosted on Cloudflare Pages. You\u0027re looking right at it!", "height": 300, "url": "https://andykong.org/static/websitev2.png", "width": 681}, {"@type": "ImageObject", "caption": "Version 3 screenshot of Andy Kong\u0027s personal website showing updated blog list and project grid styling", "height": 247, "url": "https://andykong.org/static/websitev3.png", "width": 500}, {"@type": "ImageObject", "caption": "Version 1 early barebones prototype screenshot of Andy Kong\u0027s personal website", "height": 300, "url": "https://andykong.org/static/websitev1.png", "width": 493}],
       "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
       "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
     }
@@ -205,6 +210,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -276,21 +285,21 @@
                 <p style="margin-bottom: 5px; margin-top: 0px">Published: 2019-06-26</p>
 
                 <hr>
-            <html><body><p>Hello! I made a website for showing off my project portfolio, posting "sorry for not posting" blog posts, and hosting an About Me page to make it easier for recruiters to find and ignore links to my Github, Youtube, and food blog.</p>
+            <p>Hello! I made a website for showing off my project portfolio, posting "sorry for not posting" blog posts, and hosting an About Me page to make it easier for recruiters to find and ignore links to my Github, Youtube, and food blog.</p>
 <h3>7/3</h3>
 <p>It is done. </p>
 <h3>7/2</h3>
 <p>Lots has been done! The project display page has some neat animations I stole from <a href="https://miketricking.github.io/bootstrap-image-hover/">this guy</a> and hacked to pieces. Blog list page is also legible now, with lines and stuff separating all the info
-<img class="d-block mx-auto" height="247" loading="lazy" src="/static/websitev3.png" style="aspect-ratio: auto 500 / 247;" width="500"/></p>
+<img alt="Version 3 screenshot of Andy Kong's personal website showing updated blog list and project grid styling" class="d-block mx-auto" fetchpriority="high" height="247" loading="eager" src="/static/websitev3.png" style="aspect-ratio: auto 500 / 247;" width="500"/></p>
 <p class="caption">Rendering the "Date Published" as legible text was inordinately hard given how minor it looks...</p>
 <p>Projects also no longer fill your entire FOV (I tried to add a picture to show this but I realize you're also looking right at the changes I am talking about -.-)! The images also scale, but that's more easily demonstrable by just moving the browser's bounds. Need to add sorting by date for the blog and project pages, then those are done!</p>
 <h3>6/29</h3>
 <p>Writing this update sucked cause of my hacky implementation. Weird workaround in jinja allows the url_for from Flask-FlatPages to work and find the pathnames for images, but it meant there was a lot of shifting and reorganizing of words and images on the page. Real headache. 
-<img class="d-block mx-auto img-thumbnail" height="300" loading="lazy" src="/static/websitev2.png" style="aspect-ratio: auto 681 / 300;" width="681"/>
+<img alt="Version 2 screenshot of Andy Kong's Flask personal website featuring the dark Dream Magnet and Terra color scheme" class="d-block mx-auto img-thumbnail" height="300" loading="lazy" src="/static/websitev2.png" style="aspect-ratio: auto 681 / 300;" width="681"/>
 Anyway, got the color scheme sorted out now so it's less of an eyesore. Using the a variant of <a href="https://www.colourlovers.com/palette/482774/dream_magnet">Dream Magnet</a> and <a href="https://www.colourlovers.com/palette/292482/Terra">Terra</a> from this website where people just post nice color aesthetics. Very wholesome site, and quite beautiful. I've never considered that one could "discover" a color, but these people do it just for fun of arranging them. </p>
 <h3>6/27</h3>
-<p><img class="d-block mx-auto" height="300" loading="lazy" src="/static/websitev1.png" style="aspect-ratio: auto 493 / 300;" width="493"/></p>
-<p>Here's what it used to look like. Function before fashion, as they say. I'm working on the projects tab and header, after that I can make it pretty (I say that now, but I might get lazy and rationalize that it won't change anyone's opinion of me considering I don't value my web dev skills very high on my list of capabilities (That was a really long aside, you must be tired of this sentence by now)). </p></body></html>
+<p><img alt="Version 1 early barebones prototype screenshot of Andy Kong's personal website" height="300" loading="lazy" src="/static/websitev1.png" style="aspect-ratio: auto 493 / 300;" width="493"/></p>
+<p>Here's what it used to look like. Function before fashion, as they say. I'm working on the projects tab and header, after that I can make it pretty (I say that now, but I might get lazy and rationalize that it won't change anyone's opinion of me considering I don't value my web dev skills very high on my list of capabilities (That was a really long aside, you must be tired of this sentence by now)). </p>
         </div>
         <p style="line-height:300%;">&nbsp;</p>
 </div>

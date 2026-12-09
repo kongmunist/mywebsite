@@ -8,7 +8,9 @@
 <title>AsciiZOOM | Andy Kong</title>
 <meta name="description" content="The first secure, text-based videoconferencing app, accessible from the safety of your terminal.">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/projects/asciizoom/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="AsciiZOOM">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/asciizoom.png">
 <meta property="og:image:secure_url" content="https://andykong.org/static/asciizoom.png">
 <meta property="og:image:type" content="image/png">
+
+<meta property="og:image:width" content="314">
+<meta property="og:image:height" content="171">
 
 <meta property="og:image:alt" content="AsciiZOOM">
 
@@ -41,8 +46,8 @@
       "description": "The first secure, text-based videoconferencing app, accessible from the safety of your terminal.",
       "datePublished": "2020-04-25",
       "url": "https://andykong.org/projects/asciizoom/",
-      "mainEntityOfPage": "https://andykong.org/projects/asciizoom/",
-      "image": "https://andykong.org/static/asciizoom.png",
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/projects/asciizoom/"},
+      "image": [{"@type": "ImageObject", "caption": "AsciiZOOM: The first secure, text-based videoconferencing app, accessible from the safety of your terminal.", "height": 171, "url": "https://andykong.org/static/asciizoom.png", "width": 314}, {"@type": "ImageObject", "caption": "Side-by-side comparison of a regular photo versus its 4-character ASCII art video encoding used in AsciiZOOM", "height": 630, "url": "https://andykong.org/static/chickensidecomparison.jpeg", "width": 1024}],
       "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
       "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
     }
@@ -205,6 +210,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -276,7 +285,7 @@
                 <p style="margin-bottom: 5px; margin-top: 0px">Published: 2020-04-25</p>
 
                 <hr>
-            <html><body><h3>Video</h3>
+            <h3>Video</h3>
 <div class="d-block mx-auto" style="text-align:center;"><iframe allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" frameborder="0" height="315" loading="lazy" src="https://www.youtube.com/embed/g4YCxM5STj0" width="560"></iframe></div>
 <p><br/><br/></p>
 <hr/>
@@ -285,12 +294,12 @@
 <hr/>
 <h3>Video Encoding</h3>
 <p>Since we didn't want to eat up all the bandwidth on our server, we decided the most efficient way to send each frame of video was to pack it into a single TCP packet. You might be wondering how we fit a full image in under 50 kilobytes: with text! Through the magic of ascii art, we were able to re-encode a frame as pure text characters, packaging a single pixel into 8 bits instead of the traditional 24. Since we only used 4 unique "characters," we could have further reduced this down to 2 bits if we were really pressed for space, but the additional processing on either end would have led to additional latency.</p>
-<p><img class="d-block mx-auto" height="630" loading="lazy" src="/static/chickensidecomparison.jpeg" style="aspect-ratio: auto 1024 / 630;" width="1024"/></p>
+<p><img alt="Side-by-side comparison of a regular photo versus its 4-character ASCII art video encoding used in AsciiZOOM" class="d-block mx-auto" fetchpriority="high" height="630" loading="eager" src="/static/chickensidecomparison.jpeg" style="aspect-ratio: auto 1024 / 630;" width="1024"/></p>
 <p>There's plenty of example code online for asciifying an image, but the code is <a href="https://github.com/kongmunist/asciiZOOM">here</a> for both asciifization and transmitting. This text-based image sending also makes encryption easier, since we can just caesar cipher with a predetermined shift and the image is ruined. </p>
 <hr/>
 <h3>Networking</h3>
 <p>We used TCP sockets to transfer the frames of video. In hindsight, we probably should have used UDP, since we don't want dropped frames to accumulate latency. TCP's guaranteed packet delivery means that delays in sending one frame end up delaying every subsequent frame. We set up a server on our school's publicly exposed servers (it's exposed online if you can ssh into it even while not on school wifi) and both connected from our local terminals. The server then coordinates, sending one person's packets to the other person and vice versa. </p>
-<p>And if you want audio, use Discord or something :P</p></body></html>
+<p>And if you want audio, use Discord or something :P</p>
         </div>
         <p style="line-height:300%;">&nbsp;</p>
 </div>

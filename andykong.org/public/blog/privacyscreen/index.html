@@ -8,15 +8,17 @@
 <title>Privacy screen | Andy Kong</title>
 <meta name="description" content="Only cool kids can see this laptop!">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/privacyscreen/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Privacy screen">
 <meta property="og:description" content="Only cool kids can see this laptop!">
 <meta property="og:url" content="https://andykong.org/blog/privacyscreen/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/holograms/hero.jpeg">
-<meta property="og:image:secure_url" content="https://andykong.org/static/holograms/hero.jpeg">
+<meta property="og:image" content="https://andykong.org/static/og/holograms-hero-e727a610.jpg">
+<meta property="og:image:secure_url" content="https://andykong.org/static/og/holograms-hero-e727a610.jpg">
 <meta property="og:image:type" content="image/jpeg">
 
 <meta property="og:image:width" content="959">
@@ -35,7 +37,7 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="Privacy screen">
 <meta name="twitter:description" content="Only cool kids can see this laptop!">
-<meta name="twitter:image" content="https://andykong.org/static/holograms/hero.jpeg">
+<meta name="twitter:image" content="https://andykong.org/static/og/holograms-hero-e727a610.jpg">
 <meta name="twitter:image:alt" content="Green and yellow laser hologram fragments held in Andy Kong&#39;s hand">
 
     
@@ -47,8 +49,8 @@
           "description": "Only cool kids can see this laptop!",
           "datePublished": "2020-09-09",
           "url": "https://andykong.org/blog/privacyscreen/",
-          "mainEntityOfPage": "https://andykong.org/blog/privacyscreen/",
-          "image": "https://andykong.org/static/holograms/hero.jpeg",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/privacyscreen/"},
+          "image": "https://andykong.org/static/og/holograms-hero-e727a610.jpg",
           "keywords": "facerecognition, miniprojectlog",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -323,6 +325,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -398,7 +404,7 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Privacy screen</h1>
             <p style="font-size:0.8em;"> Published September 9, 2020</p>
 <hr>
-            <html><body><p>Howdy! I saw a meme when I was in high school that was a picture of a man. Superimposed onto his bottom text was the phrase "This meme is a red square when you're not looking," the joke being that you wouldn't be able to see it if you weren't looking. Anyway, since then I've had this desire to really implement it, to make some kind of billboard/house sign that nonresidents wouldn't be able to see, perhaps to display the weekly dinner schedule or WiFi password.</p>
+            <p>Howdy! I saw a meme when I was in high school that was a picture of a man. Superimposed onto his bottom text was the phrase "This meme is a red square when you're not looking," the joke being that you wouldn't be able to see it if you weren't looking. Anyway, since then I've had this desire to really implement it, to make some kind of billboard/house sign that nonresidents wouldn't be able to see, perhaps to display the weekly dinner schedule or WiFi password.</p>
 <p>Using a Raspberry Pi, raspicam, and downloading dlib's face recognition models, we were able to get it to run at <b>0.5 FPS</b>. When someone it recognized from the "VIP Faces" folder was in view of the camera, it would turn the screen back on. Otherwise, the Raspberry Pi would black out the screen using some display power management functions invoked from the command. </p>
 <p>This FPS is a little useless since it can't black out the screen fast enough, so I ported it over to my Mac. Here, it runs at \~10 FPS, so it can feasibly block out someone trying to view your screen. Another benefit is it blacks out the screen while you aren't looking at it (since it can't see your face), saving power (Assuming the display turn off and turn on don't cost any extra energy, which they probably do). Anyway, it only took a few hours to write, so here's all the code: </p>
 <!-- HTML generated using hilite.me -->
@@ -527,7 +533,7 @@ turned_off <span style="color: #333333">=</span> <span style="color: #007020">Fa
         sp<span style="color: #333333">.</span>run([<span style="background-color: #fff0f0">"caffeinate"</span>, <span style="background-color: #fff0f0">"-u"</span>, <span style="background-color: #fff0f0">"-t"</span>, <span style="background-color: #fff0f0">"1"</span>])
 </pre></td></tr></table></div>
 <p><br/></p>
-<p>That's all! Pretty simple program, but taught me some stuff about display power management and the trickiness of installing dlib. Also, writing this post taught me about HTML formatting (<a href="http://hilite.me/">hilite.me</a> is kinda nice)</p></body></html>
+<p>That's all! Pretty simple program, but taught me some stuff about display power management and the trickiness of installing dlib. Also, writing this post taught me about HTML formatting (<a href="http://hilite.me/">hilite.me</a> is kinda nice)</p>
 
 
 

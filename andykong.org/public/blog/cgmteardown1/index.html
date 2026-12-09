@@ -8,7 +8,9 @@
 <title>Electronics Teardown: Stelo CGM | Andy Kong</title>
 <meta name="description" content="Power testing a consumer continuous glucose monitor">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/cgmteardown1/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Electronics Teardown: Stelo CGM">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/cgmteardown1/3.jpeg">
 <meta property="og:image:secure_url" content="https://andykong.org/static/cgmteardown1/3.jpeg">
 <meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="1126">
+<meta property="og:image:height" content="766">
 
 <meta property="og:image:alt" content="Electronics Teardown: Stelo CGM">
 
@@ -45,8 +50,8 @@
           "description": "Power testing a consumer continuous glucose monitor",
           "datePublished": "2024-10-06",
           "url": "https://andykong.org/blog/cgmteardown1/",
-          "mainEntityOfPage": "https://andykong.org/blog/cgmteardown1/",
-          "image": "https://andykong.org/static/cgmteardown1/3.jpeg",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/cgmteardown1/"},
+          "image": [{"@type": "ImageObject", "caption": "Render of the Dexcom Stelo CGM, a small gray oval sensor on a white adhesive patch", "height": 512, "url": "https://andykong.org/static/cgmteardown1/0.jpg", "width": 768}, {"@type": "ImageObject", "caption": "Looking into the round spring-loaded Stelo applicator held in hand, sensor visible at the bottom", "height": 780, "url": "https://andykong.org/static/cgmteardown1/1.jpeg", "width": 654}, {"@type": "ImageObject", "caption": "Stelo sensor with its gray rubber casing partly cut away, exposing the DEXCOM-marked circuit board", "height": 1194, "url": "https://andykong.org/static/cgmteardown1/2.jpeg", "width": 1288}, {"@type": "ImageObject", "caption": "Fingers holding the thin round Stelo circuit board freed from its rubber casing", "height": 766, "url": "https://andykong.org/static/cgmteardown1/3.jpeg", "width": 1126}, {"@type": "ImageObject", "caption": "Maxell CR1216 3V coin cell battery mounted on the opened Stelo sensor board", "height": 553, "url": "https://andykong.org/static/cgmteardown1/4.jpeg", "width": 703}, {"@type": "ImageObject", "caption": "Skin-facing side of the Stelo board, annotated with battery leads, needle leads, and a perimeter antenna", "height": 1579, "url": "https://andykong.org/static/cgmteardown1/5.jpeg", "width": 2061}, {"@type": "ImageObject", "caption": "Fluke multimeter reading 2.959V across the coin cell removed from the Stelo", "height": 805, "url": "https://andykong.org/static/cgmteardown1/6.jpeg", "width": 1064}, {"@type": "ImageObject", "caption": "CR1216 datasheet discharge curves: voltage stays flat then drops sharply, shown for 120k, 1.2M, and 3.6M ohm loads", "height": 592, "url": "https://andykong.org/static/cgmteardown1/7.png", "width": 900}, {"@type": "ImageObject", "caption": "Current trace of the Stelo over 19 minutes: a high-current boot, then periodic spikes averaging about 11uA", "height": 1476, "url": "https://andykong.org/static/cgmteardown1/8.png", "width": 2110}, {"@type": "ImageObject", "caption": "Zoomed steady-state current trace: small spikes every 7.5 and 30 seconds, averaging 8.65uA over a 5 minute window", "height": 1480, "url": "https://andykong.org/static/cgmteardown1/9.png", "width": 2064}, {"@type": "ImageObject", "caption": "Current trace of one Bluetooth transmission: a dense burst of packet spikes lasting about 7 seconds, averaging 107uA", "height": 1562, "url": "https://andykong.org/static/cgmteardown1/11.png", "width": 2084}, {"@type": "ImageObject", "caption": "Top of the Stelo board annotated: nRF52832 microcontroller, mystery chips U78 and DCG7, BLE and NFC antennas, needle electrode", "height": 810, "url": "https://andykong.org/static/cgmteardown1/10.jpeg", "width": 1035}],
           "keywords": "electronics, cgm, qs",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -321,6 +326,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -396,42 +405,42 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Electronics Teardown: Stelo CGM</h1>
             <p style="font-size:0.8em;"> Published October 6, 2024</p>
 <hr>
-            <html><body><p>Hello everyone, </p>
+            <p>Hello everyone, </p>
 <p>Hope everything is well in your life. I'm working on my implants talk for Hackaday Supercon (more info <a href="https://hackaday.com/2024/09/17/2024-hackaday-superconference-speakers-round-one/">here</a>). As part of my research, I tried out the Stelo CGM by Dexcom, this is (I think) the first over-the-counter continuous glucose monitor. I'll tell you how it was and then we're gonna dissect this bad boy!</p>
-<p><img alt="Render of the Dexcom Stelo CGM, a small gray oval sensor on a white adhesive patch" class="addpic" height="512" loading="lazy" src="/static/cgmteardown1/0.jpg" style="aspect-ratio: auto 768 / 512;" width="768"/></p>
+<figure class="addpic-figure"><img alt="Render of the Dexcom Stelo CGM, a small gray oval sensor on a white adhesive patch" class="addpic" fetchpriority="high" height="512" loading="eager" src="/static/cgmteardown1/0.jpg" style="aspect-ratio: auto 768 / 512;" width="768"/></figure>
 <h1 id="how-did-it-feel">How did it feel?</h1>
 <p>In a world where glucose monitors are &gt;100$ on Amazon sans insurance, Dexcom offers an affordable ($50) CGM with easily accessible data export, sampling your blood sugar every 5m and passing it to your phone via Bluetooth. The device lasts 15.5 days and comes in a kit of two, meaning annual glucose tracking can now be accomplished for ~1k USD.</p>
-<p><img alt="Looking into the round spring-loaded Stelo applicator held in hand, sensor visible at the bottom" class="addpic" height="780" loading="lazy" src="/static/cgmteardown1/1.jpeg" style="aspect-ratio: auto 654 / 780;" width="654"/></p>
+<figure class="addpic-figure"><img alt="Looking into the round spring-loaded Stelo applicator held in hand, sensor visible at the bottom" class="addpic" height="780" loading="lazy" src="/static/cgmteardown1/1.jpeg" style="aspect-ratio: auto 654 / 780;" width="654"/></figure>
 <p>Deploying is done through this spring-loaded applicator, and is easy as pressing a button. A sharp, stiff needle in the cap punches a small hole in your arm and retracts, leaving behind the sensor body and a flexible needle with glucose oxidase coating. 15 days later, the app sends you an alert to replace it, and 12 hours after that it stops recording data. </p>
 <p>When I got this notification I went and got my teardown tools ready — nothing excites me more than opening a black box!</p>
 <h1 id="internal-pics">Internal pics</h1>
-<p><img alt="Stelo sensor with its gray rubber casing partly cut away, exposing the DEXCOM-marked circuit board" class="addpic" height="1194" loading="lazy" src="/static/cgmteardown1/2.jpeg" style="aspect-ratio: auto 1288 / 1194;" width="1288"/></p>
+<figure class="addpic-figure"><img alt="Stelo sensor with its gray rubber casing partly cut away, exposing the DEXCOM-marked circuit board" class="addpic" height="1194" loading="lazy" src="/static/cgmteardown1/2.jpeg" style="aspect-ratio: auto 1288 / 1194;" width="1288"/></figure>
 <p>I started out using a Dremel, but then realized the soft rubber casing is weak enough you can just use wire snippers. The board is quite thin and liable to break as you peel the rubber off, so I had to be careful. </p>
-<p><img alt="Fingers holding the thin round Stelo circuit board freed from its rubber casing" class="addpic" height="766" loading="lazy" src="/static/cgmteardown1/3.jpeg" style="aspect-ratio: auto 1126 / 766;" width="1126"/></p>
-<p><img alt="Maxell CR1216 3V coin cell battery mounted on the opened Stelo sensor board" class="addpic" height="553" loading="lazy" src="/static/cgmteardown1/4.jpeg" style="aspect-ratio: auto 703 / 553;" width="703"/></p>
-<p><img alt="Skin-facing side of the Stelo board, annotated with battery leads, needle leads, and a perimeter antenna" class="addpic" height="1579" loading="lazy" src="/static/cgmteardown1/5.jpeg" style="aspect-ratio: auto 2061 / 1579;" width="2061"/></p>
+<figure class="addpic-figure"><img alt="Fingers holding the thin round Stelo circuit board freed from its rubber casing" class="addpic" height="766" loading="lazy" src="/static/cgmteardown1/3.jpeg" style="aspect-ratio: auto 1126 / 766;" width="1126"/></figure>
+<figure class="addpic-figure"><img alt="Maxell CR1216 3V coin cell battery mounted on the opened Stelo sensor board" class="addpic" height="553" loading="lazy" src="/static/cgmteardown1/4.jpeg" style="aspect-ratio: auto 703 / 553;" width="703"/></figure>
+<figure class="addpic-figure"><img alt="Skin-facing side of the Stelo board, annotated with battery leads, needle leads, and a perimeter antenna" class="addpic" height="1579" loading="lazy" src="/static/cgmteardown1/5.jpeg" style="aspect-ratio: auto 2061 / 1579;" width="2061"/></figure>
 <h1 id="broad-architecture">Broad architecture</h1>
 <p>As far as I can tell, the glucose oxidase on the needle reacts with interstital glucose levels, turning your glucose concentration into a voltage. The Stelo uses an nRF52832 microcontroller to record this, waking up every 30 seconds to read the sensor and every 5 minutes to transmit the data to your phone/watch. The whole thing is powered by a coin cell battery, the Maxell CR1216 (<a href="https://www.maxell.com.tw/images/uploads/2014/10/CR1216_DataSheet_e.pdf">datasheet</a>), which claims a 25mAh capacity</p>
 <h2 id="question-1--are-we-getting-scammed-on-lifetime">Question 1 — are we getting scammed on lifetime?</h2>
 <p>One of the things I wanted to find out through this teardown was if the battery life was longer than the software claimed. 15 days is an incredibly square number, which led me to believe that Dexcom is "guaranteeing performance" by imposing an artificial software lifetime limit when the sensor could really go for longer.</p>
-<p><img alt="Fluke multimeter reading 2.959V across the coin cell removed from the Stelo" class="addpic" height="805" loading="lazy" src="/static/cgmteardown1/6.jpeg" style="aspect-ratio: auto 1064 / 805;" width="1064"/></p>
+<figure class="addpic-figure"><img alt="Fluke multimeter reading 2.959V across the coin cell removed from the Stelo" class="addpic" height="805" loading="lazy" src="/static/cgmteardown1/6.jpeg" style="aspect-ratio: auto 1064 / 805;" width="1064"/></figure>
 <p>Immediately after I took the sensor off, the battery still reads 2.95V, but since this battery sports an extraordinarily flat discharge curve I have little idea how much capacity is left. </p>
-<p><img alt="CR1216 datasheet discharge curves: voltage stays flat then drops sharply, shown for 120k, 1.2M, and 3.6M ohm loads" class="addpic" height="592" loading="lazy" src="/static/cgmteardown1/7.png" style="aspect-ratio: auto 900 / 592;" width="900"/></p>
+<figure class="addpic-figure"><img alt="CR1216 datasheet discharge curves: voltage stays flat then drops sharply, shown for 120k, 1.2M, and 3.6M ohm loads" class="addpic" height="592" loading="lazy" src="/static/cgmteardown1/7.png" style="aspect-ratio: auto 900 / 592;" width="900"/></figure>
 <p>Since we can't tell by looking at the voltage, I powered the device using an external meter (Nordic PPK2) to find out how much power it draws. Here's the current consumption over 15 minutes:</p>
-<p><img alt="Current trace of the Stelo over 19 minutes: a high-current boot, then periodic spikes averaging about 11uA" class="addpic" height="1476" loading="lazy" src="/static/cgmteardown1/8.png" style="aspect-ratio: auto 2110 / 1476;" width="2110"/></p>
+<figure class="addpic-figure"><img alt="Current trace of the Stelo over 19 minutes: a high-current boot, then periodic spikes averaging about 11uA" class="addpic" height="1476" loading="lazy" src="/static/cgmteardown1/8.png" style="aspect-ratio: auto 2110 / 1476;" width="2110"/></figure>
 <p>After an initially high power boot for ~2 minutes, we reach steady operating conditions. Small spikes happen every 7.5 seconds, medium spikes every 30 seconds, and then large bursts of activity every 5 minutes denote Bluetooth activity (large bars on the ends). Average power consumption during steady-state is 8.7uA. If you'd like to see this power consumption data more granularly, feel free to email me for it. </p>
-<p><img alt="Zoomed steady-state current trace: small spikes every 7.5 and 30 seconds, averaging 8.65uA over a 5 minute window" class="addpic" height="1480" loading="lazy" src="/static/cgmteardown1/9.png" style="aspect-ratio: auto 2064 / 1480;" width="2064"/></p>
+<figure class="addpic-figure"><img alt="Zoomed steady-state current trace: small spikes every 7.5 and 30 seconds, averaging 8.65uA over a 5 minute window" class="addpic" height="1480" loading="lazy" src="/static/cgmteardown1/9.png" style="aspect-ratio: auto 2064 / 1480;" width="2064"/></figure>
 <p>Given its capacity of 25mAh, the battery on the Stelo could theoretically run it for 17 weeks continuously. However, nominal capacity assumes discharge down to 2V — while the nRF52832 microcontroller keeps working down to 1.7V, the other chips on this board may not. Let's say the board needs &gt;2.8V, then we can model our 8.7uA draw as a ~300kΩ load. On the battery curve given above, this corresponds to a lifetime of ~1000 hours, or about 5 weeks. Adding some margin for safety, we may indeed arrive at a reasonable lifetime of 15 days for this device.</p>
-<p><img alt="Current trace of one Bluetooth transmission: a dense burst of packet spikes lasting about 7 seconds, averaging 107uA" class="addpic" height="1562" loading="lazy" src="/static/cgmteardown1/11.png" style="aspect-ratio: auto 2084 / 1562;" width="2084"/></p>
+<figure class="addpic-figure"><img alt="Current trace of one Bluetooth transmission: a dense burst of packet spikes lasting about 7 seconds, averaging 107uA" class="addpic" height="1562" loading="lazy" src="/static/cgmteardown1/11.png" style="aspect-ratio: auto 2084 / 1562;" width="2084"/></figure>
 <p>Oh also, here's what the power looks like during the Bluetooth transmission. It looks like &gt;50 packets, and averages 100uA for 7 seconds.</p>
 <h2 id="question-2-what-other-chips-are-in-this-thing">Question 2: What other chips are in this thing?</h2>
-<p><img alt="Top of the Stelo board annotated: nRF52832 microcontroller, mystery chips U78 and DCG7, BLE and NFC antennas, needle electrode" class="addpic" height="810" loading="lazy" src="/static/cgmteardown1/10.jpeg" style="aspect-ratio: auto 1035 / 810;" width="1035"/></p>
+<figure class="addpic-figure"><img alt="Top of the Stelo board annotated: nRF52832 microcontroller, mystery chips U78 and DCG7, BLE and NFC antennas, needle electrode" class="addpic" height="810" loading="lazy" src="/static/cgmteardown1/10.jpeg" style="aspect-ratio: auto 1035 / 810;" width="1035"/></figure>
 <p>The nRF is easily identified, but I cannot figure out what the other two are. The top has a small IC which seems to be connected to the larger antenna (possibly RFID?), and when I look up U78 it turns up an UHF amplifier (possible) with a different package, the 3SK206. But UHF antennas are pretty big usually, at least bigger than the Bluetooth one. </p>
 <p>The other big chip might be an analog frontend for the glucose needle electrode (the traces for that go right towards it). If so, it's amplifying the readout voltage from the glucose sensor before being digitized by the nRF, but again I could not figure out the specific part. Closest part marking I could find was a step-up converter, but that doesn't seem likely.</p>
 <h2 id="question-3-whats-the-bom">Question 3: What's the BOM?</h2>
 <p>I'm pretty interested in this, just because I like knowing internal info about consumer products. But until I figure out the other chips, I can't really give a good estimate for cost. I also have no idea what the encasement or needle or assembly cost, and the app is pretty nice too and that can't be easily included in cost of the product. The stuff I do know: the nRF costs about 2-3$ in bulk, passives I can't imagine exceed 50 cents in total, and the board is likely under 1$. I'm not too bummed by cost however, since in France the Libre Freestyle 2 is 40 Euro and I can't imagine them making much money over there. </p>
 <h1 id="conclusion">Conclusion</h1>
-<p>Knowing that the total power consumption is 8.7uA at 3V (~30uW) I think we can power this device using energy harvesting. For reference, I've seen a 4cm^2 solar panel receive nearly 3 mW in direct sunlight. Imagine a permanent CGM, powered simply by going outside in the sun for 15 minutes a day. What a life!</p></body></html>
+<p>Knowing that the total power consumption is 8.7uA at 3V (~30uW) I think we can power this device using energy harvesting. For reference, I've seen a 4cm^2 solar panel receive nearly 3 mW in direct sunlight. Imagine a permanent CGM, powered simply by going outside in the sun for 15 minutes a day. What a life!</p>
 
 
 

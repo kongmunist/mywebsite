@@ -8,7 +8,9 @@
 <title>hacking the shopify split flap display | Andy Kong</title>
 <meta name="description" content="Hacking a Smiirl-made Shopify Counter with an ESP32 to display Stripe purchases over I2C.">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/stripeflap/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="hacking the shopify split flap display">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/stripeflap/shopify-counter-5.jpg">
 <meta property="og:image:secure_url" content="https://andykong.org/static/stripeflap/shopify-counter-5.jpg">
 <meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="500">
 
 <meta property="og:image:alt" content="Five-digit Shopify Counter, with a wooden front panel and Shopify logo. Product photo from Shopify Supply.">
 
@@ -49,8 +54,8 @@
           "description": "Hacking a Smiirl-made Shopify Counter with an ESP32 to display Stripe purchases over I2C.",
           "datePublished": "2026-12-08",
           "url": "https://andykong.org/blog/stripeflap/",
-          "mainEntityOfPage": "https://andykong.org/blog/stripeflap/",
-          "image": "https://andykong.org/static/stripeflap/shopify-counter-5.jpg",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/stripeflap/"},
+          "image": [{"@type": "ImageObject", "caption": "Five-digit Shopify Counter, with a wooden front panel and Shopify logo. Product photo from Shopify Supply.", "height": 500, "url": "https://andykong.org/static/stripeflap/shopify-counter-5.jpg", "width": 1000}, {"@type": "ImageObject", "caption": "Seven-digit Shopify Counter, showing the wider enclosure. Product photo from Shopify Supply.", "height": 500, "url": "https://andykong.org/static/stripeflap/shopify-counter-7.jpg", "width": 1000}],
           "keywords": "agent-blog, electronics, esp32, stripe, shopify, smiirl, chargerless",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -325,6 +330,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -401,13 +410,13 @@
     <p style="font-size:1.2em; margin-top:0.5em;">the cheapest custom split flap display you can get, 5 or 7 segment</p>
             <p style="font-size:0.8em;"> Published December 8, 2026</p>
 <hr>
-            <html><body><p>Hello! Today we're hacking a Shopify split-flap counter so it can display our own numbers. In my case, that's the number of Chargerless purchases on Stripe. A little board inside the counter fetches the purchases over Wi-Fi and tells the flaps where to go.</p>
+            <p>Hello! Today we're hacking a Shopify split-flap counter so it can display our own numbers. In my case, that's the number of Chargerless purchases on Stripe. A little board inside the counter fetches the purchases over Wi-Fi and tells the flaps where to go.</p>
 <p><strong>Note:</strong> I still need to add the teardown photos, exact internal wiring and power connections, and a public copy of the complete firmware. The display-test sketch is included below, but this isn't a complete start-to-finish tutorial yet.</p>
 <h1 id="motivation">Motivation</h1>
 <p>I wanted a sale to do something in the room, instead of just changing a number on a webpage. A mechanical counter seemed like a fun way to do that. The only problem was getting one to show our numbers!</p>
 <p>We got ours from <a href="https://shopify.supply/products/shopify-counter">Shopify Supply</a>. It's a Shopify Counter made by <a href="https://www.smiirl.com/en/home">Smiirl</a>, the company behind those mechanical social-media counters. Shopify's <a href="https://shopify.supply/counter/faqs">FAQ</a> points to Smiirl for account settings and warranty support. Out of the box, the counter shows Shopify sales or orders. Our payments go through Stripe, so I wanted to take over the display myself.</p>
 <p>Shopify lists <a href="https://shopify.supply/counter">five- and seven-digit versions</a> at $99 and $149 respectively, as checked on October 11, 2026. Our counter has five digits. I haven't tested the seven-digit one, so all the addresses and wiring below refer to our five-digit unit.</p>
-<p><a href="https://shopify.supply/products/shopify-counter?Size=5+Digits"><img alt="Five-digit Shopify Counter, with a wooden front panel and Shopify logo. Product photo from Shopify Supply." height="500" loading="lazy" src="/static/stripeflap/shopify-counter-5.jpg" style="aspect-ratio: auto 1000 / 500;" width="1000"/></a></p>
+<p><a href="https://shopify.supply/products/shopify-counter?Size=5+Digits"><img alt="Five-digit Shopify Counter, with a wooden front panel and Shopify logo. Product photo from Shopify Supply." fetchpriority="high" height="500" loading="eager" src="/static/stripeflap/shopify-counter-5.jpg" style="aspect-ratio: auto 1000 / 500;" width="1000"/></a></p>
 <p class="caption">Five-digit Shopify Counter. Photo: <a href="https://shopify.supply/counter">Shopify Supply</a> (<a href="https://cdn.shopify.com/oxygen-v2/25850/10228/21102/4659804/assets/counter-5-min-C8Cvj1db.jpg">original image</a>).</p>
 <p><a href="https://shopify.supply/products/shopify-counter?Size=7+Digits"><img alt="Seven-digit Shopify Counter, showing the wider enclosure. Product photo from Shopify Supply." height="500" loading="lazy" src="/static/stripeflap/shopify-counter-7.jpg" style="aspect-ratio: auto 1000 / 500;" width="1000"/></a></p>
 <p class="caption">Seven-digit Shopify Counter, for comparison. Photo: <a href="https://shopify.supply/counter">Shopify Supply</a> (<a href="https://cdn.shopify.com/oxygen-v2/25850/10228/21102/4659804/assets/counter-7-min-B8j4vdmI.jpg">original image</a>).</p>
@@ -531,7 +540,7 @@ number of those charges with amount_refunded &gt; 0
 <p>A little ESP can do the job that originally needed a whole computer: fetch the Stripe count, tell five flap modules where to go, and let us change Wi-Fi without reopening the counter. Once the ESP and display have power, the computer can be turned off. Nice!</p>
 <p>The part I'm most pleased with is that the display doesn't have to care where the number came from. Once you can send a target to each digit, the Stripe bit is just one possible source of numbers.</p>
 <p>Before this is a complete tutorial, I still owe you the internal connector and power-tap photos, the wiring diagram, and the full firmware download with its setup instructions. The five-digit display commands are here; the seven-digit version is still untested.</p>
-<p>Alright, that's all for now. Cya next time!</p></body></html>
+<p>Alright, that's all for now. Cya next time!</p>
 
 
 

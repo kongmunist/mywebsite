@@ -8,7 +8,9 @@
 <title>Fitbit timestamps cannot be trusted | Andy Kong</title>
 <meta name="description" content="Please recommend me alternatives">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/fitbittsproblem/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Fitbit timestamps cannot be trusted">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/fitbittsproblem/0.png">
 <meta property="og:image:secure_url" content="https://andykong.org/static/fitbittsproblem/0.png">
 <meta property="og:image:type" content="image/png">
+
+<meta property="og:image:width" content="431">
+<meta property="og:image:height" content="180">
 
 <meta property="og:image:alt" content="Fitbit app sleep log showing two short sessions with incorrect dates and times after the clock drifted">
 
@@ -46,8 +51,8 @@
           "description": "Please recommend me alternatives",
           "datePublished": "2024-01-15",
           "url": "https://andykong.org/blog/fitbittsproblem/",
-          "mainEntityOfPage": "https://andykong.org/blog/fitbittsproblem/",
-          "image": "https://andykong.org/static/fitbittsproblem/0.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/fitbittsproblem/"},
+          "image": [{"@type": "ImageObject", "caption": "Fitbit app sleep log showing two short sessions with incorrect dates and times after the clock drifted", "height": 180, "url": "https://andykong.org/static/fitbittsproblem/0.png", "width": 431}],
           "keywords": "personalinformatics, quantifiedself, data, complaint",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -322,6 +327,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -397,11 +406,11 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Fitbit timestamps cannot be trusted</h1>
             <p style="font-size:0.8em;"> Published January 15, 2024</p>
 <hr>
-            <html><body><p>Yesterday I slept kinda funny and discovered something horrible about Fitbit's data collection.</p>
+            <p>Yesterday I slept kinda funny and discovered something horrible about Fitbit's data collection.</p>
 <h1 id="the-story">The Story</h1>
 <p>On January 14th, I got tired early and slept from 8pm to midnight, then got up until I slept again from 5am-10am. In the afternoon, I noticed that my Fitbit's time was off — this happens if the battery is allowed to be dead for more than 1-2 days. It said 10:xx on January 13th (Sat), but the time was actually 4:xx on January 15th (Mon), meaning it was off by ~42 hours (or 54, not sure the am/pm). </p>
 <p>When I synced my Fitbit app from the phone, it usually fixes the time shift, so I did that. Then I looked at my sleep history and saw it. </p>
-<p><img alt="Fitbit app sleep log showing two short sessions with incorrect dates and times after the clock drifted" class="addpic" height="180" loading="lazy" src="/static/fitbittsproblem/0.png" style="aspect-ratio: auto 431 / 180;" width="431"/></p>
+<figure class="addpic-figure"><img alt="Fitbit app sleep log showing two short sessions with incorrect dates and times after the clock drifted" class="addpic" fetchpriority="high" height="180" loading="eager" src="/static/fitbittsproblem/0.png" style="aspect-ratio: auto 431 / 180;" width="431"/></figure>
 <p>Here we see my two sleep sessions logged under Friday — but the times are totally wrong, 2pm-6pm then 11pm-3am. </p>
 <p>Consider that before I synced it, my Fitbit time was ~6 hours behind the real time (said 10, was 4). If we add 6 hours to the sleep logs, the times become correct (8pm-12am, 5am-9am). This is horrible!</p>
 <h1 id="why-is-it-horrible">Why is it horrible?</h1>
@@ -412,7 +421,7 @@
 <h1 id="what-now">What now?</h1>
 <p>I believed it was common sense to correct data timestamps that were recorded when the "true" time is unknown (e.g. waking up from dead battery), but it seems that collecting accurate data is not Fitbit's forte. First the thing about the <a href="../fitbitsleeptzcorrection">timezones</a>, now they're persisting incorrect timestamps — I'm officially in the market for a better fitness tracker. No Fitbit, all their trackers will share these same problems.</p>
 <p>I would take the Apple Watch if it had less screen, and I'm considering Xiaomi but I haven't looked into if the data export is any better. Whoop looks good, but is a bit pricy for an unemployed boy like me. Oura also, but the ring is too chunky. Arghh, what happened to the market fulfilling my needs?</p>
-<p>Anyway, please DM me if you know of an alternative tracker that DOESN'T ruin the data while collecting it. </p></body></html>
+<p>Anyway, please DM me if you know of an alternative tracker that DOESN'T ruin the data while collecting it. </p>
 
 
 

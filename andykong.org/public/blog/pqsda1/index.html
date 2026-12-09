@@ -8,18 +8,23 @@
 <title>Practical Quantified Self Data Analysis, Pt. 1 | Andy Kong</title>
 <meta name="description" content="Functions you&#39;ll need">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/pqsda1/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Practical Quantified Self Data Analysis, Pt. 1">
 <meta property="og:description" content="Functions you&#39;ll need">
 <meta property="og:url" content="https://andykong.org/blog/pqsda1/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/pqsda1/0.png">
-<meta property="og:image:secure_url" content="https://andykong.org/static/pqsda1/0.png">
+<meta property="og:image" content="https://andykong.org/static/pqsda1/2.png">
+<meta property="og:image:secure_url" content="https://andykong.org/static/pqsda1/2.png">
 <meta property="og:image:type" content="image/png">
 
-<meta property="og:image:alt" content="Code snippet of the interpolateWith function signature, which interpolates one Steward&#39;s data with another&#39;s">
+<meta property="og:image:width" content="1064">
+<meta property="og:image:height" content="760">
+
+<meta property="og:image:alt" content="Polars DataFrame of heart rate rows with bpm, confidence, timestamp, and eventOffset columns spanning -2h to +4h">
 
 <meta property="article:published_time" content="2024-05-07">
 <meta property="article:author" content="https://andykong.org/">
@@ -33,8 +38,8 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="Practical Quantified Self Data Analysis, Pt. 1">
 <meta name="twitter:description" content="Functions you&#39;ll need">
-<meta name="twitter:image" content="https://andykong.org/static/pqsda1/0.png">
-<meta name="twitter:image:alt" content="Code snippet of the interpolateWith function signature, which interpolates one Steward&#39;s data with another&#39;s">
+<meta name="twitter:image" content="https://andykong.org/static/pqsda1/2.png">
+<meta name="twitter:image:alt" content="Polars DataFrame of heart rate rows with bpm, confidence, timestamp, and eventOffset columns spanning -2h to +4h">
 
     
         <script type="application/ld+json">
@@ -45,8 +50,8 @@
           "description": "Functions you\u0027ll need",
           "datePublished": "2024-05-07",
           "url": "https://andykong.org/blog/pqsda1/",
-          "mainEntityOfPage": "https://andykong.org/blog/pqsda1/",
-          "image": "https://andykong.org/static/pqsda1/0.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/pqsda1/"},
+          "image": [{"@type": "ImageObject", "caption": "Code snippet of the interpolateWith function signature, which interpolates one Steward\u0027s data with another\u0027s", "height": 148, "url": "https://andykong.org/static/pqsda1/0.png", "width": 1230}, {"@type": "ImageObject", "caption": "Code snippet of the selectAround function signature with eventTimes, beforeHours, afterHours, and cutoff arguments", "height": 154, "url": "https://andykong.org/static/pqsda1/1.png", "width": 1348}, {"@type": "ImageObject", "caption": "Polars DataFrame of heart rate rows with bpm, confidence, timestamp, and eventOffset columns spanning -2h to +4h", "height": 760, "url": "https://andykong.org/static/pqsda1/2.png", "width": 1064}, {"@type": "ImageObject", "caption": "Dozens of translucent heart rate time series overlaid on one plot, forming a noisy band around 80 bpm", "height": 431, "url": "https://andykong.org/static/pqsda1/3.png", "width": 553}, {"@type": "ImageObject", "caption": "Smoothed mean heart rate curve rising from 70 to about 80 bpm around the caffeine stimulus marked at time zero", "height": 451, "url": "https://andykong.org/static/pqsda1/4.png", "width": 1209}, {"@type": "ImageObject", "caption": "Scatterplot of hours of sleep versus hours since last caffeine, with longer sleep after longer caffeine gaps", "height": 432, "url": "https://andykong.org/static/pqsda1/5.png", "width": 562}],
           "keywords": "datascience, python, quantifiedself",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -321,6 +326,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -396,7 +405,7 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Practical Quantified Self Data Analysis, Pt. 1</h1>
             <p style="font-size:0.8em;"> Published May 7, 2024</p>
 <hr>
-            <html><body><p>Hello! Today I'll walk you through my data analysis pipeline for my personal time series data. </p>
+            <p>Hello! Today I'll walk you through my data analysis pipeline for my personal time series data. </p>
 <p>The problem with personal data is that it's more of a hobby than a rigorous industrial process — as such, the sensors give patchy, inconsistent data which is hard to align across time. Another issue is the movement of humans vs. the immobility of some sensors means individualized corrections must be made for each type of data depending on the source (air quality reported from your bedroom must be filtered by location, however your watch does not).</p>
 <p>This is going to be a ~3 part series on what functions, broadly, are needed for a complete data analysis suite. I'm going to share my philosophy on this analysis and some code gists, but everything should be simple enough to adapt to other formats/libraries/languages. Let's begin!</p>
 <h1 id="analysis">Analysis</h1>
@@ -421,22 +430,22 @@
 <p>These are not many, and they cover much of what is needed. Interestingly enough, these can all be constructed through the use of two functions. </p>
 <h1 id="function-1-interpolation-by-timestamp-analyses-1-4">Function 1: Interpolation by timestamp (Analyses 1, 4)</h1>
 <p>Most continuous sensors will not share timestamps, so you will need to align them (tossing stuff that doesn't line up perfectly) or "align them" (interpolate the denser value with a sparser one to get matching rows). Since we don't usually have a ton of data to spare, we go for interpolation. The code is simple, and just uses <code>np.interpolate</code></p>
-<p><img alt="Code snippet of the interpolateWith function signature, which interpolates one Steward's data with another's" class="addpic" height="148" loading="lazy" src="/static/pqsda1/0.png" style="aspect-ratio: auto 1230 / 148;" width="1230"/></p>
+<figure class="addpic-figure"><img alt="Code snippet of the interpolateWith function signature, which interpolates one Steward's data with another's" class="addpic" fetchpriority="high" height="148" loading="eager" src="/static/pqsda1/0.png" style="aspect-ratio: auto 1230 / 148;" width="1230"/></figure>
 <p>This is preferred for continuous vs. continous, but for event vs. event much can happen on longer timescales so I think interpolation is quite lossy. </p>
 <h1 id="function-2-select-around-timestamp-analyses-2-3-5">Function 2: Select around timestamp (Analyses 2, 3, 5)</h1>
 <p>Since these analyses all use event data, we will select y-variable data that lines up with the event timestamp. This function just slices out time ranges from the y-variable that are specific offsets from each x-variable event. </p>
-<p><img alt="Code snippet of the selectAround function signature with eventTimes, beforeHours, afterHours, and cutoff arguments" class="addpic" height="154" loading="lazy" src="/static/pqsda1/1.png" style="aspect-ratio: auto 1348 / 154;" width="1348"/></p>
+<figure class="addpic-figure"><img alt="Code snippet of the selectAround function signature with eventTimes, beforeHours, afterHours, and cutoff arguments" class="addpic" height="154" loading="lazy" src="/static/pqsda1/1.png" style="aspect-ratio: auto 1348 / 154;" width="1348"/></figure>
 <p>Once each time range is found, we toss the ranges with zero elements and then have a list of dataframes. Just for fun, I added an "eventOffset" column for each sample so we can <code>hstack</code> them into a single DataFrame if desired. Here's one element from the list of my heart rate dataframes. </p>
-<p><img alt="Polars DataFrame of heart rate rows with bpm, confidence, timestamp, and eventOffset columns spanning -2h to +4h" class="addpic" height="760" loading="lazy" src="/static/pqsda1/2.png" style="aspect-ratio: auto 1064 / 760;" width="1064"/></p>
+<figure class="addpic-figure"><img alt="Polars DataFrame of heart rate rows with bpm, confidence, timestamp, and eventOffset columns spanning -2h to +4h" class="addpic" height="760" loading="lazy" src="/static/pqsda1/2.png" style="aspect-ratio: auto 1064 / 760;" width="1064"/></figure>
 <p>The <code>a</code> variable was created by running <code>a = s1.selectAround(doseTimes, beforeHours=2, afterHours=4)</code>, selecting time ranges that included each doseTime and data from 2 hours before and 4 hours after. Once the list is made, you can just plot each time range on the same graph:</p>
-<p><img alt="Dozens of translucent heart rate time series overlaid on one plot, forming a noisy band around 80 bpm" class="addpic" height="431" loading="lazy" src="/static/pqsda1/3.png" style="aspect-ratio: auto 553 / 431;" width="553"/></p>
+<figure class="addpic-figure"><img alt="Dozens of translucent heart rate time series overlaid on one plot, forming a noisy band around 80 bpm" class="addpic" height="431" loading="lazy" src="/static/pqsda1/3.png" style="aspect-ratio: auto 553 / 431;" width="553"/></figure>
 <p>Or more cleanly, plot a smoothed mean of the same data:</p>
-<p><img alt="Smoothed mean heart rate curve rising from 70 to about 80 bpm around the caffeine stimulus marked at time zero" class="addpic" height="451" loading="lazy" src="/static/pqsda1/4.png" style="aspect-ratio: auto 1209 / 451;" width="1209"/></p>
+<figure class="addpic-figure"><img alt="Smoothed mean heart rate curve rising from 70 to about 80 bpm around the caffeine stimulus marked at time zero" class="addpic" height="451" loading="lazy" src="/static/pqsda1/4.png" style="aspect-ratio: auto 1209 / 451;" width="1209"/></figure>
 <p>Another fantastic use case of <code>selectAround</code> is that I can select data that happened exclusively after or before an event time. For instance, if I wanted to see all sleep sessions happening within 6 hours of a caffeine event, I could run <code>sleep.selectAround(doseTimes, 0, 6, cutoff=0, surroundRequired=False)</code> and get the list of every time that happened. The inclusion of the <code>timeOffset</code> col also means I can scatterplot the sleep data once selected:</p>
-<p><img alt="Scatterplot of hours of sleep versus hours since last caffeine, with longer sleep after longer caffeine gaps" class="addpic" height="432" loading="lazy" src="/static/pqsda1/5.png" style="aspect-ratio: auto 562 / 432;" width="562"/></p>
+<figure class="addpic-figure"><img alt="Scatterplot of hours of sleep versus hours since last caffeine, with longer sleep after longer caffeine gaps" class="addpic" height="432" loading="lazy" src="/static/pqsda1/5.png" style="aspect-ratio: auto 562 / 432;" width="562"/></figure>
 <p><code>selectAround</code> also offers negative lookback and lookahead, so you can do whatever you need. </p>
 <h1 id="conclusion">Conclusion</h1>
-<p>Anyway, I think these two primitives are all you need to find any personal insights you might wish. You may also want to use filters (air quality data bool'd by location, or sleep session filtered by coffee consumption), but that will be saved for the next post.</p></body></html>
+<p>Anyway, I think these two primitives are all you need to find any personal insights you might wish. You may also want to use filters (air quality data bool'd by location, or sleep session filtered by coffee consumption), but that will be saved for the next post.</p>
 
 
 

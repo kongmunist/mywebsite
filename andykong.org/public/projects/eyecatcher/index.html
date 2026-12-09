@@ -8,16 +8,21 @@
 <title>EyeCatcher | Andy Kong</title>
 <meta name="description" content="A glimpse into another world, made possible through real-time head tracking">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/projects/eyecatcher/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EyeCatcher">
 <meta property="og:description" content="A glimpse into another world, made possible through real-time head tracking">
 <meta property="og:url" content="https://andykong.org/projects/eyecatcher/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/eyecatchergif.gif">
-<meta property="og:image:secure_url" content="https://andykong.org/static/eyecatchergif.gif">
-<meta property="og:image:type" content="image/gif">
+<meta property="og:image" content="https://andykong.org/static/og/eyecatchergif-3c54ac4e.jpg">
+<meta property="og:image:secure_url" content="https://andykong.org/static/og/eyecatchergif-3c54ac4e.jpg">
+<meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="480">
+<meta property="og:image:height" content="293">
 
 <meta property="og:image:alt" content="EyeCatcher">
 
@@ -30,7 +35,7 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="EyeCatcher">
 <meta name="twitter:description" content="A glimpse into another world, made possible through real-time head tracking">
-<meta name="twitter:image" content="https://andykong.org/static/eyecatchergif.gif">
+<meta name="twitter:image" content="https://andykong.org/static/og/eyecatchergif-3c54ac4e.jpg">
 <meta name="twitter:image:alt" content="EyeCatcher">
 
     <script type="application/ld+json">
@@ -41,8 +46,8 @@
       "description": "A glimpse into another world, made possible through real-time head tracking",
       "datePublished": "2020-12-16",
       "url": "https://andykong.org/projects/eyecatcher/",
-      "mainEntityOfPage": "https://andykong.org/projects/eyecatcher/",
-      "image": "https://andykong.org/static/eyecatchergif.gif",
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/projects/eyecatcher/"},
+      "image": [{"@type": "ImageObject", "caption": "EyeCatcher: A glimpse into another world, made possible through real-time head tracking", "height": 257, "url": "https://andykong.org/static/eyecatchercrop4.gif", "width": 284}, {"@type": "ImageObject", "caption": "EyeCatcher real-time head-tracked 3D triple-torus rotating with viewer movement using Three.js and MediaPipe FaceMesh", "height": 293, "url": "https://andykong.org/static/eyecatchergif.gif", "width": 480}],
       "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
       "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
     }
@@ -205,6 +210,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -276,15 +285,15 @@
                 <p style="margin-bottom: 5px; margin-top: 0px">Published: 2020-12-16</p>
 
                 <hr>
-            <html><body><p>A friend and I decided it'd be fun to do a real-time video art project that we could display on the lab's huge TV. The end result is a reactive screen showing a triple-torus floating in the aether, which turns as your head turns, and moves as your head moves. </p>
+            <p>A friend and I decided it'd be fun to do a real-time video art project that we could display on the lab's huge TV. The end result is a reactive screen showing a triple-torus floating in the aether, which turns as your head turns, and moves as your head moves. </p>
 <p><a href="https://karan-ahuja.com/fun_projects/eyecatcher/">Demo here!</a> <a href="https://eyecatcher.netlify.app/">[Mirror]</a></p>
-<p><img class="d-block mx-auto" height="293" loading="lazy" src="/static/eyecatchergif.gif" style="aspect-ratio: auto 480 / 293;" width="480"/></p>
+<p><img alt="EyeCatcher real-time head-tracked 3D triple-torus rotating with viewer movement using Three.js and MediaPipe FaceMesh" class="d-block mx-auto" fetchpriority="high" height="293" loading="eager" src="/static/eyecatchergif.gif" style="aspect-ratio: auto 480 / 293;" width="480"/></p>
 <h3>Technical Implementation</h3>
 <p>It was pretty simple given the advanced state of Javascript. 3D graphics are simple with GL and Three.js, head tracking done with machine learning is made easy through Tensorflow.JS. </p>
 <p>We used Mediapipe's facemesh to get the head angles and position of a person walking by, then combined it with a great Three.js 3D demo by <a href="https://twitter.com/DerSchmale">David Lenaerts</a> to make the torus turn according to your head geometry. </p>
 <h3>Code</h3>
 <p>I had done this before in Python [Summer 2020] but I like it much more in the web. It's so portable!</p>
-<p>Since it's in the browser, you can just download the page (Ctrl+S) and it'll give you all our Javascript. You will probably run into a CORS violation, but you can just host it on <a href="https://app.netlify.com/">Netlify</a> or something.</p></body></html>
+<p>Since it's in the browser, you can just download the page (Ctrl+S) and it'll give you all our Javascript. You will probably run into a CORS violation, but you can just host it on <a href="https://app.netlify.com/">Netlify</a> or something.</p>
         </div>
         <p style="line-height:300%;">&nbsp;</p>
 </div>

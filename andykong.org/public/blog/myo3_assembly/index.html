@@ -8,16 +8,21 @@
 <title>Putting together Myo3, the 3rd iteration of my EMG sensor | Andy Kong</title>
 <meta name="description" content="My third PCB!">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/myo3_assembly/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Putting together Myo3, the 3rd iteration of my EMG sensor">
 <meta property="og:description" content="My third PCB!">
 <meta property="og:url" content="https://andykong.org/blog/myo3_assembly/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/myo3front.jpg">
-<meta property="og:image:secure_url" content="https://andykong.org/static/myo3front.jpg">
+<meta property="og:image" content="https://andykong.org/static/og/myo3front-e2a73406.jpg">
+<meta property="og:image:secure_url" content="https://andykong.org/static/og/myo3front-e2a73406.jpg">
 <meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="743">
 
 <meta property="og:image:alt" content="Front of my EMG v3 board">
 
@@ -33,7 +38,7 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="Putting together Myo3, the 3rd iteration of my EMG sensor">
 <meta name="twitter:description" content="My third PCB!">
-<meta name="twitter:image" content="https://andykong.org/static/myo3front.jpg">
+<meta name="twitter:image" content="https://andykong.org/static/og/myo3front-e2a73406.jpg">
 <meta name="twitter:image:alt" content="Front of my EMG v3 board">
 
     
@@ -45,8 +50,8 @@
           "description": "My third PCB!",
           "datePublished": "2020-11-22",
           "url": "https://andykong.org/blog/myo3_assembly/",
-          "mainEntityOfPage": "https://andykong.org/blog/myo3_assembly/",
-          "image": "https://andykong.org/static/myo3front.jpg",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/myo3_assembly/"},
+          "image": [{"@type": "ImageObject", "caption": "Front of my EMG v3 board", "height": 1161, "url": "https://andykong.org/static/myo3front.jpg", "width": 1875}, {"@type": "ImageObject", "caption": "Back of my EMG v3 board", "height": 248, "url": "https://andykong.org/static/myo3back.png", "width": 398}],
           "keywords": "projectlog, myo, PCB",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -321,6 +326,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -396,7 +405,7 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Putting together Myo3, the 3rd iteration of my EMG sensor</h1>
             <p style="font-size:0.8em;"> Published November 22, 2020</p>
 <hr>
-            <html><body><p>The PCBs came sometime last week, and I got the rest of my resistors and passives today. Time to construct!</p>
+            <p>The PCBs came sometime last week, and I got the rest of my resistors and passives today. Time to construct!</p>
 <p>My housemates still are quarantining, so I was trying to stay out of the hallways and common areas (like the workshop we have -.-). I moved all parts into my room, but my desk definitely wasn't bright enough. We make do though. Big shoutout to <a href="https://github.com/openscopeproject/InteractiveHtmlBom">HTMLBom</a> for enabling my board construction, it's a super useful plugin for KiCAD and you should get it immediately.</p>
 <h3>Cool parts of the board:</h3>
 <ul>
@@ -439,10 +448,10 @@
 <p><br/></p>
 <h3>Here's some pics!</h3>
 <h4>Front after spudging</h4>
-<p><img alt="Front of my EMG v3 board" height="1161" loading="lazy" src="/static/myo3front.jpg" style="aspect-ratio: auto 1875 / 1161;" width="1875"/></p>
+<p><img alt="Front of my EMG v3 board" fetchpriority="high" height="1161" loading="eager" src="/static/myo3front.jpg" style="aspect-ratio: auto 1875 / 1161;" width="1875"/></p>
 <h4>Back of board, with integrated pads</h4>
 <p><img alt="Back of my EMG v3 board" height="248" loading="lazy" src="/static/myo3back.png" style="aspect-ratio: auto 398 / 248;" width="398"/></p>
-<p>Gonna spec its noise and stuff soon!</p></body></html>
+<p>Gonna spec its noise and stuff soon!</p>
 
 
 
@@ -453,7 +462,7 @@
         
             <a class="btn btn-info" href="/tagged/myo/">myo</a>
         
-            <a class="btn btn-info" href="/tagged/PCB/">PCB</a>
+            <a class="btn btn-info" href="/tagged/pcb/">PCB</a>
         
         </p> 
     

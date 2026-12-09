@@ -5,7 +5,7 @@ timespan: December 2020
 pic: analogscalinggraphic.png
 description: Taming an unruly analog signal into a more manageable size.
 
-<img class="d-block mx-auto" src="{{ url_for('static',filename='analogscalinggraphic.png') }}"/>
+<img class="d-block mx-auto" src="{{ url_for('static',filename='analogscalinggraphic.png') }}" alt="Diagram illustrating mapping an analog voltage signal between two different rail ranges"/>
 <p class="caption">Mapping analog voltages between two rails</p>
 
 
@@ -16,7 +16,7 @@ Here, an example is set up scaling ±15V sensor output to 0-5V Arduino/microcont
 
 <hr>
 ### Circuit setup
-<img class="d-block mx-auto" src="{{ url_for('static',filename='scalingvoltage_nonumbers.png') }}"/>
+<img class="d-block mx-auto" src="{{ url_for('static',filename='scalingvoltage_nonumbers.png') }}" alt="Single op-amp inverting analog voltage scaling circuit schematic showing Vin, Vref, R1, R2, and Vout"/>
 <form id="voltageform">
 	<table style="width:100%">
 		<tr>

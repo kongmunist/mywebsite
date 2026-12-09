@@ -8,7 +8,9 @@
 <title>Playing sounds with an Arduino, speaker, and no amplifier | Andy Kong</title>
 <meta name="description" content="LM386 audio amplifier? I &#39;ardly know her!">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/arduinodirect2wav/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Playing sounds with an Arduino, speaker, and no amplifier">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/direct2wav_fullsetup.jpg">
 <meta property="og:image:secure_url" content="https://andykong.org/static/direct2wav_fullsetup.jpg">
 <meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="608">
+<meta property="og:image:height" content="971">
 
 <meta property="og:image:alt" content="LED for kicks">
 
@@ -46,8 +51,8 @@
           "description": "LM386 audio amplifier? I \u0027ardly know her!",
           "datePublished": "2020-12-13",
           "url": "https://andykong.org/blog/arduinodirect2wav/",
-          "mainEntityOfPage": "https://andykong.org/blog/arduinodirect2wav/",
-          "image": "https://andykong.org/static/direct2wav_fullsetup.jpg",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/arduinodirect2wav/"},
+          "image": [{"@type": "ImageObject", "caption": "LED for kicks", "height": 971, "url": "https://andykong.org/static/direct2wav_fullsetup.jpg", "width": 608}, {"@type": "ImageObject", "caption": "PCM Library at the click of a button", "height": 466, "url": "https://andykong.org/static/direct2wav_library.png", "width": 819}, {"@type": "ImageObject", "caption": "Image Caption", "height": 620, "url": "https://andykong.org/static/wav2c_online.png", "width": 1176}],
           "keywords": "arduino, microcontroller, audio, hack",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -322,6 +327,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -397,9 +406,9 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Playing sounds with an Arduino, speaker, and no amplifier</h1>
             <p style="font-size:0.8em;"> Published December 13, 2020</p>
 <hr>
-            <html><body><p>Today in Being Lazy With Andy, I'm gonna show you how to play audio directly from a microcontroller's output pins — no op amp, no transistor.</p>
+            <p>Today in Being Lazy With Andy, I'm gonna show you how to play audio directly from a microcontroller's output pins — no op amp, no transistor.</p>
 <p class="caption">LED for kicks</p>
-<p><img alt="LED for kicks" height="971" loading="lazy" src="/static/direct2wav_fullsetup.jpg" style="aspect-ratio: auto 608 / 971;" width="608"/></p>
+<p><img alt="LED for kicks" fetchpriority="high" height="971" loading="eager" src="/static/direct2wav_fullsetup.jpg" style="aspect-ratio: auto 608 / 971;" width="608"/></p>
 <h2 id="context">Context</h2>
 <p>I'm currently doing an Easy button hack-apart, which I'll showcase later. As an intermediate step, I wanted to play custom sounds from the speaker. I don't have any audio amplifiers lying around, and besides, there's not a ton of room in the button itself to fit that. I will probably end up using a transistor, but at the moment I just wanted to test the feasability of playing audio without anything except the speaker and Arduino. The results are useable — loud enough to be heard in a bedroom and passable for voices.</p>
 <p>It makes sense for a microcontroller to play WAVs — they're already just pressure levels, so you should be able to play each pressure level as a tone with a set time. Luckily many people have thought of this, and have written lovely libraries for it. Primarily, this relies on some Arduino Playground code written by Michael Smith, and the lovely tutorial by <a href="http://highlowtech.org/?p=1963">High-Low Tech Group</a> at MIT Media Lab. You can also find this library from Arduino's IDE directly by searching PCM Audio in the Tools-&gt;Manage Libraries... window. </p>
@@ -425,7 +434,7 @@
 <p>If you use a 16kHz .wav without changing the code, you'll hear a slowed down version of the file. This is because it still thinks you're using an 8kHz file. To hear a 16kHz encoding, you'll need to download the mellis PCM file from the high-low tech blog post. This allows you a lower level access to the PCM code, which lets you change some variables around to playback faster. It sounds a little better too!</p>
 <h3>Playback from SD card</h3>
 <p>I haven't tried this, but I hope to soon!</p>
-<p>That's all for now, have fun!</p></body></html>
+<p>That's all for now, have fun!</p>
 
 
 

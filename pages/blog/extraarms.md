@@ -18,7 +18,7 @@ But there's a problem. Whenever we use a tool, we are actually trading use of ou
 
 This might not seem like a big deal to most people, but that's because most people have working hands or feet. They have general tools with which to harness specialized ones. But what if you're already using both your hands and just need another one, like a surgeon in a 36 hour surgery who just needs a nurse to hold a piece of skin out of the way? What if you've lost the ability to control your limbs in bike accident, or have terribly trembling hands from Parkinson's as a result of a random mutation? These people can't harness any tools! They're out of luck in today's technology.
 
-<img src={{ url_for('static', filename = 'extraarmeeg.jpg')}} width="450" class="d-block mx-auto"/>
+<img src={{ url_for('static', filename = 'extraarmeeg.jpg')}} alt="Person wearing an EEG brain-computer interface headset controlling an assistive robotic arm" width="450" class="d-block mx-auto"/>
 <p class="caption"></p>
 
 

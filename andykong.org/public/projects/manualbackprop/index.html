@@ -8,7 +8,9 @@
 <title>Manual Backpropagation | Andy Kong</title>
 <meta name="description" content="Manually implementing backpropagation to make sure I know how it works">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/projects/manualbackprop/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Manual Backpropagation">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/backprop.png">
 <meta property="og:image:secure_url" content="https://andykong.org/static/backprop.png">
 <meta property="og:image:type" content="image/png">
+
+<meta property="og:image:width" content="757">
+<meta property="og:image:height" content="489">
 
 <meta property="og:image:alt" content="Manual Backpropagation">
 
@@ -41,8 +46,8 @@
       "description": "Manually implementing backpropagation to make sure I know how it works",
       "datePublished": "2019-09-27",
       "url": "https://andykong.org/projects/manualbackprop/",
-      "mainEntityOfPage": "https://andykong.org/projects/manualbackprop/",
-      "image": "https://andykong.org/static/backprop.png",
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/projects/manualbackprop/"},
+      "image": [{"@type": "ImageObject", "caption": "Manual Backpropagation: Manually implementing backpropagation to make sure I know how it works", "height": 489, "url": "https://andykong.org/static/backprop.png", "width": 757}, {"@type": "ImageObject", "caption": "Python and NumPy source code manually implementing neural network backpropagation with ReLU for MNIST", "height": 567, "url": "https://andykong.org/static/manualbackpropcode.png", "width": 757}],
       "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
       "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
     }
@@ -205,6 +210,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -276,11 +285,11 @@
                 <p style="margin-bottom: 5px; margin-top: 0px">Published: 2019-09-27</p>
 
                 <hr>
-            <html><body><p>When I first completed Andrew Ng's <a href="https://www.coursera.org/learn/machine-learning">course</a>, I realized that the coding homeworks had babied me. The structure was already in-place, the matrix operations were trivial in MATLAB, and I didn't really have to understand how the backprop algorithm worked in order to implement it in the exercises. To prove to myself that I knew how to do it, I needed to implement it myself, with only a little help from Python and numpy.</p>
+            <p>When I first completed Andrew Ng's <a href="https://www.coursera.org/learn/machine-learning">course</a>, I realized that the coding homeworks had babied me. The structure was already in-place, the matrix operations were trivial in MATLAB, and I didn't really have to understand how the backprop algorithm worked in order to implement it in the exercises. To prove to myself that I knew how to do it, I needed to implement it myself, with only a little help from Python and numpy.</p>
 <p>Also, for whatever reason, implementing machine learning in PyTorch was trivial and unimpressive to a lot of people. That kind of peeved me, since tuning hyperparameters is no trivial task. Staging layers for CNNs was also not easy to figure out. </p>
 <p>I started by watching 3Blue1Brown's video on the backprop <a href="https://www.youtube.com/watch?v=Ilg3gGewQ5U&amp;t=709s">algorithm</a>, which really helped me understand what order to do the math in. I wrote a ReLU function in Python, then either imported or created all the variables (a', z, etc.) and multiplied a bunch of matrices together. I trained on the MNIST handwritten digits dataset, and got 86% accuracy on the test set after validating on a 20% subset. </p>
-<p><img class="d-block mx-auto" height="567" loading="lazy" src="/static/manualbackpropcode.png" style="aspect-ratio: auto 757 / 567;" width="757"/></p>
-<p>This post is short because the code is not very neat to look at or think about. Machine learning really is just a bunch of matrices multiplying themselves. I meant to implement gradient checking to make sure I had taken the derivatives properly, but I was much too lazy. This whole project took about 8 hours, and doing the same thing in PyTorch would have taken less than 1. I just thought it was a fun, personal challenge, and now will never take PyTorch for granted again.</p></body></html>
+<p><img alt="Python and NumPy source code manually implementing neural network backpropagation with ReLU for MNIST" class="d-block mx-auto" fetchpriority="high" height="567" loading="eager" src="/static/manualbackpropcode.png" style="aspect-ratio: auto 757 / 567;" width="757"/></p>
+<p>This post is short because the code is not very neat to look at or think about. Machine learning really is just a bunch of matrices multiplying themselves. I meant to implement gradient checking to make sure I had taken the derivatives properly, but I was much too lazy. This whole project took about 8 hours, and doing the same thing in PyTorch would have taken less than 1. I just thought it was a fun, personal challenge, and now will never take PyTorch for granted again.</p>
         </div>
         <p style="line-height:300%;">&nbsp;</p>
 </div>

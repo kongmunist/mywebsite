@@ -8,15 +8,17 @@
 <title>Detecting instantaneous frequency is hard | Andy Kong</title>
 <meta name="description" content="Major blockades to fast, effective BCI">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/IFproblems/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Detecting instantaneous frequency is hard">
 <meta property="og:description" content="Major blockades to fast, effective BCI">
 <meta property="og:url" content="https://andykong.org/blog/IFproblems/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/holograms/hero.jpeg">
-<meta property="og:image:secure_url" content="https://andykong.org/static/holograms/hero.jpeg">
+<meta property="og:image" content="https://andykong.org/static/og/holograms-hero-e727a610.jpg">
+<meta property="og:image:secure_url" content="https://andykong.org/static/og/holograms-hero-e727a610.jpg">
 <meta property="og:image:type" content="image/jpeg">
 
 <meta property="og:image:width" content="959">
@@ -37,7 +39,7 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="Detecting instantaneous frequency is hard">
 <meta name="twitter:description" content="Major blockades to fast, effective BCI">
-<meta name="twitter:image" content="https://andykong.org/static/holograms/hero.jpeg">
+<meta name="twitter:image" content="https://andykong.org/static/og/holograms-hero-e727a610.jpg">
 <meta name="twitter:image:alt" content="Green and yellow laser hologram fragments held in Andy Kong&#39;s hand">
 
     
@@ -49,8 +51,8 @@
           "description": "Major blockades to fast, effective BCI",
           "datePublished": "2021-01-31",
           "url": "https://andykong.org/blog/IFproblems/",
-          "mainEntityOfPage": "https://andykong.org/blog/IFproblems/",
-          "image": "https://andykong.org/static/holograms/hero.jpeg",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/IFproblems/"},
+          "image": "https://andykong.org/static/og/holograms-hero-e727a610.jpg",
           "keywords": "thoughts, bci, dsp, fft",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -325,6 +327,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -400,14 +406,14 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Detecting instantaneous frequency is hard</h1>
             <p style="font-size:0.8em;"> Published January 31, 2021</p>
 <hr>
-            <html><body><p>Hi! Today we're going to be talking about FFT bins and time. </p>
+            <p>Hi! Today we're going to be talking about FFT bins and time. </p>
 <p>When you first take an FFT, whether it be <code>scipy.fft.rfft</code> or MATLAB's built-in, you may have had to convert from a "bin number" to the frequency range that bin represented. This formula is pretty simple, but might've been tricky to google initially; the Nth bin contains frequencies from N x (sample rate/sample length) to (N+1) x (sample rate/sample length). </p>
 <p>If you were like me, you spent some time staring at the constant (sample rate/sample length) term that each bin was getting multiplied by. The surprising part was that this ratio was independent of sample rate, meaning that the frequency resolution you got from the FFT is entirely dependent on how long the signal is sampled and nothing else. Of course, the total NUMBER of bins you can get is increased if the sample rate goes up (up to the Nyquist frequency of sample rate/2), but that doesn't help you if your signal is in the low Hz. </p>
 <p>Now, if you do RF stuff, this hardly matters. FM radio operates on increments of 0.1Mhz, so a 10 µs sample length is sufficient to get the bin resolution you need. This is basically finding the instantaneously frequency of a signal — we don't notice 10 µs at all. </p>
 <p>The problem arises when you start analyzing the frequency content of EEG, which operates strictly under 100Hz, and usually under 20Hz. Now to get 1Hz bin resolution in your peak detection, you need at least 1 second of data. This is fine for research-grade BCI, but ruins usability when BCI takes 4x the time to press a button and is only 80% reliable. </p>
 <p>Besides that, the number of inputs is reduced, since only 1 Hz differences can be detected. This leaves us with the whole Hz increments from 10-20Hz, which is only about 10 options. If the possible frequency bins were doubled, then there would be twice inputs; however, to get 0.5Hz bins you'd need 2 seconds of data. These are hardly instantaneous methods now, and EEG doesn't become any more reliable with tighter frequency bins.</p>
 <p>And don't even get me started on the time-frequency resolution tradeoff. EEG signals are incredibly temporal, meaning a 10Hz signal may only exist for a second within a longer period of recorded data. This is why techniques like phase-rectified signal averaging work so well for it. But that's another post.</p>
-<p>Bye!</p></body></html>
+<p>Bye!</p>
 
 
 

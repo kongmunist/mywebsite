@@ -139,8 +139,8 @@
           "description": {{ preview.description|tojson }},
           "datePublished": {{ p.meta.date.isoformat()|tojson }},
           "url": {{ preview.url|tojson }},
-          "mainEntityOfPage": {{ preview.url|tojson }},
-          "image": {{ preview.image|tojson }},
+          "mainEntityOfPage": {"@type": "WebPage", "@id": {{ preview.url|tojson }}},
+          "image": {{ (preview.page_images if preview.page_images else preview.image)|tojson }},
           {% if p.meta.tags %}"keywords": {{ p.meta.tags|join(', ')|tojson }},{% endif %}
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -169,10 +169,10 @@
 
     {% if p.meta.tags|length %}
         <p style="line-height:250%;">
-        <a class="btn btn-info" href="{{ url_for("tag", tag= p.meta.tags.0  ) }}">{{ p.meta.tags.0 }}</a>
+        <a class="btn btn-info" href="{{ url_for("tag", tag=p.meta.tags.0|lower) }}">{{ p.meta.tags.0 }}</a>
 
         {% for page_tag in p.meta.tags[1:] %}
-            <a class="btn btn-info" href="{{ url_for("tag", tag=page_tag) }}">{{page_tag}}</a>
+            <a class="btn btn-info" href="{{ url_for("tag", tag=page_tag|lower) }}">{{page_tag}}</a>
         {% endfor %}
         </p> 
     {% endif %}

@@ -9,7 +9,7 @@ Any hard problem can be solved by randomly guessing — if you're good enough at
 Take my website's aesthetic. The colors composing my website were not chosen at random. I went on a nice site called [colourlovers.com](https://www.colourlovers.com/) where people discover and post colors they think are beautiful and I found a curated selection of the best colors out of the 16.7 million RGB ones. Not only that, they were already matched in a palette of 4 complementary colors! Thank god for these color-space explorers, without them my site would be a garish combination of 4 colors I liked individually, but put together look like an alternative Mardi Gras parade.
 
 
-<img src={{ url_for('static', filename = 'dreammagnet.png')}} width="450" class="d-block mx-auto"/>
+<img src={{ url_for('static', filename = 'dreammagnet.png')}} alt="Dream Magnet four-color dark charcoal and cyan palette from ColourLovers used on andykong.org" width="450" class="d-block mx-auto"/>
 <p class="caption">[Dream Magnet](https://www.colourlovers.com/palette/482774/dream_magnet) has one of the prettiest cyans I have ever seen</p>
 
 
@@ -21,7 +21,7 @@ Or take machine learning for instance. Nowadays, modern research labs spent mill
  
 Backpropagation left the machine learning community a method for tuning the matrices. As any high school/college kid interested in machine learning knows, the really hard part of machine learning that Geoffrey Hinton didn't solve is <del>automagically importing data</del> twiddling the matrix numbers to perfection sometime before the heat death of the universe. THAT'S why my neighbor at my first-year college dorm had multiple high-end graphics cards, not to play the Overwatch in 4K at 144Hz while their model is training. My jealousy of their dual 144Hz monitor gaming setup aside, finding the minimum in higher dimensions is HARD. 
 
-<img src="https://cdn-images-1.medium.com/max/1600/1*f9a162GhpMbiTVTAua_lLQ.png" class="mx-auto d-block" width = 300px style=""/>
+<img src="https://cdn-images-1.medium.com/max/1600/1*f9a162GhpMbiTVTAua_lLQ.png" alt="3D surface plot of a non-convex neural network loss landscape with many local minima" class="mx-auto d-block" width = 300px style=""/>
 
 <p class="caption">You think this is bad? Imagine how many bumps it has in the 500th dimension!!</p>
 

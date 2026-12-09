@@ -8,16 +8,21 @@
 <title>Power-over-Skin | Andy Kong</title>
 <meta name="description" content="Battery-free wearables, powered via body contact!">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/projects/pos/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Power-over-Skin">
 <meta property="og:description" content="Battery-free wearables, powered via body contact!">
 <meta property="og:url" content="https://andykong.org/projects/pos/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/poweroverskin/PoS_Snail.JPG">
-<meta property="og:image:secure_url" content="https://andykong.org/static/poweroverskin/PoS_Snail.JPG">
+<meta property="og:image" content="https://andykong.org/static/og/poweroverskin-PoS_Snail-ff838ed1.jpg">
+<meta property="og:image:secure_url" content="https://andykong.org/static/og/poweroverskin-PoS_Snail-ff838ed1.jpg">
 <meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1143">
 
 <meta property="og:image:alt" content="Power-over-Skin">
 
@@ -30,7 +35,7 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="Power-over-Skin">
 <meta name="twitter:description" content="Battery-free wearables, powered via body contact!">
-<meta name="twitter:image" content="https://andykong.org/static/poweroverskin/PoS_Snail.JPG">
+<meta name="twitter:image" content="https://andykong.org/static/og/poweroverskin-PoS_Snail-ff838ed1.jpg">
 <meta name="twitter:image:alt" content="Power-over-Skin">
 
     <script type="application/ld+json">
@@ -41,8 +46,8 @@
       "description": "Battery-free wearables, powered via body contact!",
       "datePublished": "2024-10-22",
       "url": "https://andykong.org/projects/pos/",
-      "mainEntityOfPage": "https://andykong.org/projects/pos/",
-      "image": "https://andykong.org/static/poweroverskin/PoS_Snail.JPG",
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/projects/pos/"},
+      "image": [{"@type": "ImageObject", "caption": "Power-over-Skin: Battery-free wearables, powered via body contact!", "height": 2448, "url": "https://andykong.org/static/poweroverskin/PoS_Snail.JPG", "width": 2570}, {"@type": "ImageObject", "caption": "Andy talking at UIST", "height": 3024, "url": "https://andykong.org/static/poweroverskin/andytalking.jpeg", "width": 4032}, {"@type": "ImageObject", "caption": "Lessons from Lepht Anonym\u0027s pirate box implant", "height": 1214, "url": "https://andykong.org/static/poweroverskin/lepht_lessons.png", "width": 1170}],
       "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
       "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
     }
@@ -205,6 +210,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -276,8 +285,8 @@
                 <p style="margin-bottom: 5px; margin-top: 0px">Published: 2024-10-22</p>
 
                 <hr>
-            <html><body><p class="caption"> Andy talking at UIST </p>
-<p><img alt="Andy talking at UIST" class="addpic" height="3024" loading="lazy" src="/static/poweroverskin/andytalking.jpeg" style="aspect-ratio: auto 4032 / 3024;" width="4032"/></p>
+            <figure class="addpic-figure"><figcaption class="caption"> Andy talking at UIST </figcaption>
+<img alt="Andy talking at UIST" class="addpic" fetchpriority="high" height="3024" loading="eager" src="/static/poweroverskin/andytalking.jpeg" style="aspect-ratio: auto 4032 / 3024;" width="4032"/></figure>
 <p>Hello! Today I'd like to tell you about my first UIST paper, Power-over-Skin! First, let me get all the links out of the way</p>
 <ul>
 <li>Paper (open-access): <a href="https://dl.acm.org/doi/10.1145/3654777.3676394">ACM Digital Library</a>, <a href="https://drive.google.com/file/d/17qtaXyanAeJqdw0Rrbnp-YJJgXEy5sqx/view?usp=sharing">(mirror)</a></li>
@@ -287,8 +296,8 @@
 <li>Project page: <a href="https://www.figlab.com/research/2024/poweroverskin">Figlab</a></li>
 <li>Hardware: <a href="https://github.com/kongmunist/Power-Over-Skin-Hardware">GitHub</a></li>
 </ul>
-<p class="caption"> Snail-shaped blinker used to demo Power-over-Skin </p>
-<p><img alt="Snail-shaped blinker used to demo Power-over-Skin" class="addpic" height="2448" loading="lazy" src="/static/poweroverskin/PoS_Snail.JPG" style="aspect-ratio: auto 2570 / 2448;" width="2570"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> Snail-shaped blinker used to demo Power-over-Skin </figcaption>
+<img alt="Snail-shaped blinker used to demo Power-over-Skin" class="addpic" height="2448" loading="lazy" src="/static/poweroverskin/PoS_Snail.JPG" style="aspect-ratio: auto 2570 / 2448;" width="2570"/></figure>
 <hr/>
 <h1 id="why-did-you-do-this">Why did you do this?</h1>
 <p>I could say many reasons to motivate this project, all of them true. </p>
@@ -319,8 +328,8 @@
 <p>I was really interested in hobbyist implants as a kid (~2014), and I started looking into them again to see if anyone had made a smartwatch replacement yet. How surprised I was to find them still selling the same old RFIDs and magnets! The field had not progressed at all, even though there were many more options for nanopower devices and sensor chips nowadays. The closest thing I could find to a fitness tracker was <a href="https://augmentationlimitles.ipage.com/temptress/">Temptress</a> by Augmentation Limitless, which is an implantable NFC chip that reads off the temperature when you tap your phone to it. While cool, this was even less automatic than the Fitbit. </p>
 <p>When you think about it, the problem with implants has always been the difficulty of getting power through the skin into the implant. We've devised ways around this, for example wearing a battery pack immediately outside the implant (Eversense CGM) or just putting a battery in the implant which makes it either one-time use (Most CGMs) or require recharging (Guardian CGM). Neither of these appeal to me because they have the same problem as the Fitbit. </p>
 <p>This led me to energy harvesting and wireless power transmission to power an implanted device. <a href="https://sapiensanonym.blogspot.com/">Lepht Anonym</a> has implanted an inductively-charged implant before, but the prospect of fitting a large inductive coil in my body kinda skeeved me out. The lessons from this are 1) inductive charging through the skin couples enough power to turn on a Raspberry Pi (not even a smaller Zero!) inside the body (power budget is a 1-5 watts), 2) WiFi works through the body. Incredible. Anyway, I wasn't doing that.</p>
-<p class="caption"> Lessons from Lepht Anonym's pirate box implant </p>
-<p><img alt="Lessons from Lepht Anonym's pirate box implant" class="addpic" height="1214" loading="lazy" src="/static/poweroverskin/lepht_lessons.png" style="aspect-ratio: auto 1170 / 1214;" width="1170"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> Lessons from Lepht Anonym's pirate box implant </figcaption>
+<img alt="Lessons from Lepht Anonym's pirate box implant" class="addpic" height="1214" loading="lazy" src="/static/poweroverskin/lepht_lessons.png" style="aspect-ratio: auto 1170 / 1214;" width="1170"/></figure>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         // If "l" is pressed, redirect to ../blog/lablunch2024
@@ -330,7 +339,7 @@
             }
         });
     });
-</script></body></html>
+</script>
         </div>
         <p style="line-height:300%;">&nbsp;</p>
 </div>

@@ -10,13 +10,13 @@ Hello! I've been doing some more work on the advanced addition project.
 
 I was able to break down the fully connected 2-10-1 neuron network (Model C) into its respective equation. Evaluated in order, this looks something like this:
 
-<img src={{ url_for('static', filename = 'advancedaddition1symboliceqn.png')}} width="400" class="d-block mx-auto"/>
+<img src={{ url_for('static', filename = 'advancedaddition1symboliceqn.png')}} alt="Symbolic matrix equation representing a fully connected 2-10-1 linear neural network" width="400" class="d-block mx-auto"/>
 
 Since each variable is just a matrix of some size, and I've nicely arranged them in a way that allows multiplication, we can precompute some of the matrix multiplications for the final equation and arrive at a shortened form of the neural network for implementation purposes. You can think of this shortened form as a much easier model to evaluate for low power, discreet package sizes in remote areas without large computing pools. 
 
 The sizes of each variable are not exactly clear from this LaTeX equation, but trust me when I say its just simple matrix multiplication. Nothing fancy. Depending on the initial setup, the final equation for Model C reduces to something like this:
 
-<img src={{ url_for('static', filename = 'advancedaddition1numericeqn.png')}} width="400" class="d-block mx-auto"/>
+<img src={{ url_for('static', filename = 'advancedaddition1numericeqn.png')}} alt="Simplified numeric linear equation obtained by precomputing matrix multiplications for the 2-10-1 Model C network" width="400" class="d-block mx-auto"/>
 
 We can see that the equation is very similar to Model A's original equation from [this post](https://andykong.org/blog/advancedaddition/), despite Model C's **30 multiplications** and **20 additions** against Model A's **two multiplications** and **two additions**. This got me thinking; why can't we do this to every model? Why can't we precompute the matrix multiplications for every neural network, like those built for edge-computing on cameras or speakers?
 

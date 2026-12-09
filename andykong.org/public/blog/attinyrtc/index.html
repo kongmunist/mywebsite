@@ -8,16 +8,21 @@
 <title>A computer scientist&#39;s guide to I2C | Andy Kong</title>
 <meta name="description" content="Illustrated via minimal example of ATtiny85 to DS3231 communication using TinyWireM">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/attinyrtc/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="A computer scientist&#39;s guide to I2C">
 <meta property="og:description" content="Illustrated via minimal example of ATtiny85 to DS3231 communication using TinyWireM">
 <meta property="og:url" content="https://andykong.org/blog/attinyrtc/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/ard2attiny/0.jpeg">
-<meta property="og:image:secure_url" content="https://andykong.org/static/ard2attiny/0.jpeg">
+<meta property="og:image" content="https://andykong.org/static/og/ard2attiny-0-995eb851.jpg">
+<meta property="og:image:secure_url" content="https://andykong.org/static/og/ard2attiny-0-995eb851.jpg">
 <meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="815">
 
 <meta property="og:image:alt" content="A computer scientist&#39;s guide to I2C">
 
@@ -33,7 +38,7 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="A computer scientist&#39;s guide to I2C">
 <meta name="twitter:description" content="Illustrated via minimal example of ATtiny85 to DS3231 communication using TinyWireM">
-<meta name="twitter:image" content="https://andykong.org/static/ard2attiny/0.jpeg">
+<meta name="twitter:image" content="https://andykong.org/static/og/ard2attiny-0-995eb851.jpg">
 <meta name="twitter:image:alt" content="A computer scientist&#39;s guide to I2C">
 
     
@@ -45,8 +50,8 @@
           "description": "Illustrated via minimal example of ATtiny85 to DS3231 communication using TinyWireM",
           "datePublished": "2024-02-05",
           "url": "https://andykong.org/blog/attinyrtc/",
-          "mainEntityOfPage": "https://andykong.org/blog/attinyrtc/",
-          "image": "https://andykong.org/static/ard2attiny/0.jpeg",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/attinyrtc/"},
+          "image": [{"@type": "ImageObject", "caption": "Grandma-at-computer meme captioned How to increase the size of a matplotlib plot", "height": 480, "url": "https://andykong.org/static/attinyrtc/1.jpg", "width": 640}, {"@type": "ImageObject", "caption": "Example table of the register locations from an I2C sensor datasheet", "height": 340, "url": "https://andykong.org/static/attinyrtc/0.png", "width": 1524}, {"@type": "ImageObject", "caption": "Example table describing what the bytes mean in a particular register", "height": 744, "url": "https://andykong.org/static/attinyrtc/2.png", "width": 1580}, {"@type": "ImageObject", "caption": "An example I2C transmission which tells the sensor which register to send data from", "height": 194, "url": "https://andykong.org/static/attinyrtc/3.png", "width": 1370}, {"@type": "ImageObject", "caption": "Pic from the last post", "height": 940, "url": "https://andykong.org/static/ard2attiny/0.jpeg", "width": 1384}, {"@type": "ImageObject", "caption": "ATtiny85 pinout diagram mapping physical pins to Arduino pin numbers, analog channels, and PWM outputs", "height": 459, "url": "https://andykong.org/static/attinyrtc/4.png", "width": 951}, {"@type": "ImageObject", "caption": "Wiring", "height": 2097, "url": "https://andykong.org/static/attinyrtc/5.jpg", "width": 2990}, {"@type": "ImageObject", "caption": "What your serial monitor should NOT look like", "height": 260, "url": "https://andykong.org/static/attinyrtc/6.png", "width": 562}, {"@type": "ImageObject", "caption": "Yay, free time", "height": 510, "url": "https://andykong.org/static/attinyrtc/7.png", "width": 630}],
           "keywords": "electronics, arduino, attiny",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -321,6 +326,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -396,43 +405,43 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">A computer scientist&#39;s guide to I2C</h1>
             <p style="font-size:0.8em;"> Published February 5, 2024</p>
 <hr>
-            <html><body><p>Hello! I am continuing on my <a href="../ard2attiny">last post</a>, this time we're making an ATtiny do I2C. </p>
+            <p>Hello! I am continuing on my <a href="../ard2attiny">last post</a>, this time we're making an ATtiny do I2C. </p>
 <p>As a CS person, I didn't really need to learn how to do I2C since every chip I've used before came on a breakout board and had a nice GitHub library I could steal. Eventually I needed to learn it myself to use cooler chips, and the post you're reading now is the post I wish I had when I started learning how I2C works.</p>
 <p><a href="https://thecavepearlproject.org/2017/11/03/configuring-i2c-sensors-with-arduino/">This post</a> from the Cave Pearl Project initially helped me understand I2C, but it assumes a bit more knowledge than this one.</p>
 <h1 id="i2c-is-like-an-api-for-ics">I2C is like an API for ICs</h1>
 <p>If you've ever worked with big Python libraries with unwieldy documentation and a million functions, it may help you to think of I2C as a similarly big library for hardware. Specifically, I'm thinking of matplotlib. You read and write options using matplotlib functions, you pass data, magical stuff happens internally, and voila, graph! And if it breaks, debugging is confusing because the functionality that breaks is usually buried deep in the library. </p>
-<p><img alt="Grandma-at-computer meme captioned How to increase the size of a matplotlib plot" class="addpic" height="480" loading="lazy" src="/static/attinyrtc/1.jpg" style="aspect-ratio: auto 640 / 480;" width="640"/></p>
+<figure class="addpic-figure"><img alt="Grandma-at-computer meme captioned How to increase the size of a matplotlib plot" class="addpic" fetchpriority="high" height="480" loading="eager" src="/static/attinyrtc/1.jpg" style="aspect-ratio: auto 640 / 480;" width="640"/></figure>
 <p>I2C has similar functionality, except instead of calling a nice English function like <code>plt.clear()</code>, you need to say "write 0x1 to the SHUTDOWN register at position 0x10". Chips using I2C have a bunch of data and config registers. To access a sensor reading, you say "let me have 8 bytes from register XX". To configure sensor settings, you say "write XX into register YY". This makes it a bit more annoying since register addresses are harder to memorize than function names in English. You will usually be checking the datasheet a lot.</p>
 <p>Normally you need to instruct the microcontroller to bit-shift your message out as bytes, but the Arduino Wire.h library makes this easier by providing functions like <code>Wire.write(0xFE)</code>.</p>
-<p class="caption"> Example table of the register locations from an I2C sensor datasheet </p>
-<p><img alt="Example table of the register locations from an I2C sensor datasheet" class="addpic" height="340" loading="lazy" src="/static/attinyrtc/0.png" style="aspect-ratio: auto 1524 / 340;" width="1524"/></p>
-<p class="caption"> Example table describing what the bytes mean in a particular register </p>
-<p><img alt="Example table describing what the bytes mean in a particular register" class="addpic" height="744" loading="lazy" src="/static/attinyrtc/2.png" style="aspect-ratio: auto 1580 / 744;" width="1580"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> Example table of the register locations from an I2C sensor datasheet </figcaption>
+<img alt="Example table of the register locations from an I2C sensor datasheet" class="addpic" height="340" loading="lazy" src="/static/attinyrtc/0.png" style="aspect-ratio: auto 1524 / 340;" width="1524"/></figure>
+<figure class="addpic-figure"><figcaption class="caption"> Example table describing what the bytes mean in a particular register </figcaption>
+<img alt="Example table describing what the bytes mean in a particular register" class="addpic" height="744" loading="lazy" src="/static/attinyrtc/2.png" style="aspect-ratio: auto 1580 / 744;" width="1580"/></figure>
 <p>Also unlike software, hardware functions cannot be called willy-nilly. Since multiple I2C chips can share the data line, each chip expects the I2C master to say "Hey, I'm gonna write to device address 0x43" or "Hey, I'm gonna read from device address 0x44" before reading or writing. The reads and writes are called "transmissions", so these start and stop messages are called <code>beginTransmission</code> and <code>endTransmission</code>.</p>
-<p class="caption"> An example I2C transmission which tells the sensor which register to send data from </p>
-<p><img alt="An example I2C transmission which tells the sensor which register to send data from" class="addpic" height="194" loading="lazy" src="/static/attinyrtc/3.png" style="aspect-ratio: auto 1370 / 194;" width="1370"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> An example I2C transmission which tells the sensor which register to send data from </figcaption>
+<img alt="An example I2C transmission which tells the sensor which register to send data from" class="addpic" height="194" loading="lazy" src="/static/attinyrtc/3.png" style="aspect-ratio: auto 1370 / 194;" width="1370"/></figure>
 <p>Since each I2C chip comes with a pre-programmed address, if two of the same device share a data line, you will not be able to communicate with them separately. This is why I2C chips usually come with a shutdown pin, so the main microcontroller can turn off all except one to say "Device 0x43, you are now called device 0x45" to talk to them separately when they're all turned on. </p>
 <h1 id="ok-get-on-with-the-example">Ok, get on with the example!</h1>
 <p>Most popular I2C chips come on a breakout board, and this usually guarantees the existence of at least one GitHub library that makes talking to the sensor easier. These libraries turn "hey device 0x43, read 8 bytes from register 0x42, end transaction" into a handy function like <code>readSensor()</code>. But sometimes, they don't have it. Other times, you want to learn how it works. </p>
-<p class="caption"> Pic from the last post </p>
-<p><img alt="Pic from the last post" class="addpic" height="940" loading="lazy" src="/static/ard2attiny/0.jpeg" style="aspect-ratio: auto 1384 / 940;" width="1384"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> Pic from the last post </figcaption>
+<img alt="Pic from the last post" class="addpic" height="940" loading="lazy" src="/static/ard2attiny/0.jpeg" style="aspect-ratio: auto 1384 / 940;" width="1384"/></figure>
 <p>I recently got an ATtiny working on a breadboard using an Arduino Uno as the programmer. Afterwards, I also wanted to use an I2C RTC chip (real-time clock) with the ATtiny — while there are I2C libraries for it, they are written for the Arduino. And since the ATtiny25/45/85 doesn't have hardware I2C support, the <code>Wire.h</code> library that eases I2C transactions doesn't work, so the RTC libraries need a bit of editing. The ATtiny uses the <a href="https://github.com/adafruit/TinyWireM">TinyWireM.h</a> library instead as a (basically) drop-in replacement, you should be able to just replace all <code>Wire</code> with <code>TinyWireM</code>.</p>
 <p>I really wanted to manually understand the I2C stuff, so I found a DS3231 (aka ZS-042) minimal example on the <a href="https://forum.arduino.cc/t/software-i2c-and-ds3231-simple-code/508288">Arduino forums</a> and converted it to use TinyWireM. On the ATtiny, the I2C pins are SDA on physical pin 5 and SCL on physical pin 7 (these are also known as PB0 and PB2 respectively). </p>
-<p><img alt="ATtiny85 pinout diagram mapping physical pins to Arduino pin numbers, analog channels, and PWM outputs" class="addpic" height="459" loading="lazy" src="/static/attinyrtc/4.png" style="aspect-ratio: auto 951 / 459;" width="951"/></p>
+<figure class="addpic-figure"><img alt="ATtiny85 pinout diagram mapping physical pins to Arduino pin numbers, analog channels, and PWM outputs" class="addpic" height="459" loading="lazy" src="/static/attinyrtc/4.png" style="aspect-ratio: auto 951 / 459;" width="951"/></figure>
 <p>I've added SoftwareSerial so we can receive the ATtiny messages using an FTDI Friend, its RX should go into physical pin 3 (same as my previous post). Wires from the ZS-042 board are SCL -&gt; pin 7 and SDA -&gt; pin 5. V+ and GND also need to be connected. </p>
-<p class="caption"> Wiring </p>
-<p><img alt="Wiring" class="addpic" height="2097" loading="lazy" src="/static/attinyrtc/5.jpg" style="aspect-ratio: auto 2990 / 2097;" width="2990"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> Wiring </figcaption>
+<img alt="Wiring" class="addpic" height="2097" loading="lazy" src="/static/attinyrtc/5.jpg" style="aspect-ratio: auto 2990 / 2097;" width="2990"/></figure>
 <p>Here is the ATtiny code. It's simple enough to read and understand, and you can compare it to the <a href="https://www.analog.com/media/en/technical-documentation/data-sheets/ds3231.pdf">datasheet</a> to understand what registers are being written to and what the intended purpose is.</p>
 <script src="https://gist.github.com/kongmunist/fb0f0ba41522a056364a2c41e3f1b07e.js"></script>
 <p>I'm using the Arduino to flash the ATtiny. After flashing, I had to unplug the programming wires from the ATtiny's physical pins 5, 6, 7 or else they interfere with the SDA/SCL messages from the RTC and you get a message like "Time=00:00:00(bad)".</p>
-<p class="caption"> What your serial monitor should NOT look like </p>
-<p><img alt="What your serial monitor should NOT look like" class="addpic" height="260" loading="lazy" src="/static/attinyrtc/6.png" style="aspect-ratio: auto 562 / 260;" width="562"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> What your serial monitor should NOT look like </figcaption>
+<img alt="What your serial monitor should NOT look like" class="addpic" height="260" loading="lazy" src="/static/attinyrtc/6.png" style="aspect-ratio: auto 562 / 260;" width="562"/></figure>
 <p>Here's what the Serial monitor should look like when it's working properly:</p>
-<p class="caption"> Yay, free time </p>
-<p><img alt="Yay, free time" class="addpic" height="510" loading="lazy" src="/static/attinyrtc/7.png" style="aspect-ratio: auto 630 / 510;" width="630"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> Yay, free time </figcaption>
+<img alt="Yay, free time" class="addpic" height="510" loading="lazy" src="/static/attinyrtc/7.png" style="aspect-ratio: auto 630 / 510;" width="630"/></figure>
 <h1 id="conclusion">Conclusion</h1>
 <p>It is annoying and tedious to read the 50-page datasheet and translate all the register addresses and values into functions that can be used for your application, but it is the only way. I got into I2C hoping there was an easier way to convert the datasheet into usable functions, but much like using matplotlib, the easiest way is through. At least we can be thankful for the Wire.h and TinyWireM.h authors who have written the even lower-level functions for us.</p>
-<p>Cya next time!</p></body></html>
+<p>Cya next time!</p>
 
 
 

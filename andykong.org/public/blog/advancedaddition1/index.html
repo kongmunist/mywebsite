@@ -8,18 +8,23 @@
 <title>Advanced addition and speedup of neural network evaluation | Andy Kong</title>
 <meta name="description" content="Linear functions and what it means for Neural Network acceleration">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/advancedaddition1/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Advanced addition and speedup of neural network evaluation">
 <meta property="og:description" content="Linear functions and what it means for Neural Network acceleration">
 <meta property="og:url" content="https://andykong.org/blog/advancedaddition1/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/advancedaddition1symboliceqn.png">
-<meta property="og:image:secure_url" content="https://andykong.org/static/advancedaddition1symboliceqn.png">
+<meta property="og:image" content="https://andykong.org/static/advancedaddition1numericeqn.png">
+<meta property="og:image:secure_url" content="https://andykong.org/static/advancedaddition1numericeqn.png">
 <meta property="og:image:type" content="image/png">
 
-<meta property="og:image:alt" content="Advanced addition and speedup of neural network evaluation">
+<meta property="og:image:width" content="654">
+<meta property="og:image:height" content="72">
+
+<meta property="og:image:alt" content="Simplified numeric linear equation obtained by precomputing matrix multiplications for the 2-10-1 Model C network">
 
 <meta property="article:published_time" content="2019-08-01">
 <meta property="article:author" content="https://andykong.org/">
@@ -32,8 +37,8 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="Advanced addition and speedup of neural network evaluation">
 <meta name="twitter:description" content="Linear functions and what it means for Neural Network acceleration">
-<meta name="twitter:image" content="https://andykong.org/static/advancedaddition1symboliceqn.png">
-<meta name="twitter:image:alt" content="Advanced addition and speedup of neural network evaluation">
+<meta name="twitter:image" content="https://andykong.org/static/advancedaddition1numericeqn.png">
+<meta name="twitter:image:alt" content="Simplified numeric linear equation obtained by precomputing matrix multiplications for the 2-10-1 Model C network">
 
     
         <script type="application/ld+json">
@@ -44,8 +49,8 @@
           "description": "Linear functions and what it means for Neural Network acceleration",
           "datePublished": "2019-08-01",
           "url": "https://andykong.org/blog/advancedaddition1/",
-          "mainEntityOfPage": "https://andykong.org/blog/advancedaddition1/",
-          "image": "https://andykong.org/static/advancedaddition1symboliceqn.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/advancedaddition1/"},
+          "image": [{"@type": "ImageObject", "caption": "Symbolic matrix equation representing a fully connected 2-10-1 linear neural network", "height": 72, "url": "https://andykong.org/static/advancedaddition1symboliceqn.png", "width": 495}, {"@type": "ImageObject", "caption": "Simplified numeric linear equation obtained by precomputing matrix multiplications for the 2-10-1 Model C network", "height": 72, "url": "https://andykong.org/static/advancedaddition1numericeqn.png", "width": 654}],
           "keywords": "projectlog, advancedaddition",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -320,6 +325,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -395,17 +404,17 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Advanced addition and speedup of neural network evaluation</h1>
             <p style="font-size:0.8em;"> Published August 1, 2019</p>
 <hr>
-            <html><body><p>Hello! I've been doing some more work on the advanced addition project.</p>
+            <p>Hello! I've been doing some more work on the advanced addition project.</p>
 <p><a href="https://andykong.org/blog/advancedaddition/">Last time</a>, I had just created some silly neural networks that added two numbers. The evaluation was trivial, but I was able to make the simple one explainable by boiling it down to the literal equation with the two inputs. I've made progress on this front.</p>
 <p>I was able to break down the fully connected 2-10-1 neuron network (Model C) into its respective equation. Evaluated in order, this looks something like this:</p>
-<p><img class="d-block mx-auto" loading="lazy" src="/static/advancedaddition1symboliceqn.png" style="aspect-ratio: auto 495 / 72;" width="400"/></p>
+<p><img alt="Symbolic matrix equation representing a fully connected 2-10-1 linear neural network" class="d-block mx-auto" fetchpriority="high" loading="eager" src="/static/advancedaddition1symboliceqn.png" style="aspect-ratio: auto 495 / 72;" width="400"/></p>
 <p>Since each variable is just a matrix of some size, and I've nicely arranged them in a way that allows multiplication, we can precompute some of the matrix multiplications for the final equation and arrive at a shortened form of the neural network for implementation purposes. You can think of this shortened form as a much easier model to evaluate for low power, discreet package sizes in remote areas without large computing pools. </p>
 <p>The sizes of each variable are not exactly clear from this LaTeX equation, but trust me when I say its just simple matrix multiplication. Nothing fancy. Depending on the initial setup, the final equation for Model C reduces to something like this:</p>
-<p><img class="d-block mx-auto" loading="lazy" src="/static/advancedaddition1numericeqn.png" style="aspect-ratio: auto 654 / 72;" width="400"/></p>
+<p><img alt="Simplified numeric linear equation obtained by precomputing matrix multiplications for the 2-10-1 Model C network" class="d-block mx-auto" loading="lazy" src="/static/advancedaddition1numericeqn.png" style="aspect-ratio: auto 654 / 72;" width="400"/></p>
 <p>We can see that the equation is very similar to Model A's original equation from <a href="https://andykong.org/blog/advancedaddition/">this post</a>, despite Model C's <strong>30 multiplications</strong> and <strong>20 additions</strong> against Model A's <strong>two multiplications</strong> and <strong>two additions</strong>. This got me thinking; why can't we do this to every model? Why can't we precompute the matrix multiplications for every neural network, like those built for edge-computing on cameras or speakers?</p>
 <p>I thought I was clever for a second, but then I realized that my models would only be able to approximate linear functions. The only features taken for input would be x<subscript>1</subscript>,x<subscript>2</subscript>,...x<subscript>n</subscript>, and they would just come out with some coefficient but no additional features. This is a formidable technique for simpler functions, but more complex hypotheses would require the activation functions (Sigmoid, Rectified Linear Unit, etc), which cannot be precomputed because they depend on the values of their inputs! </p>
 <p>Activation functions could be broken down some more, but I would have to spend a little more time with it. I think that the individual nature of the function means that a simple precomputation wouldn't be allowed. We could threshold the inputs by backtracking the minimum value required to overcome the ReLU or something, and that would save a bit of time.</p>
-<p>So, the takeaway is that most neural networks cannot be sped up using precomputation, since every layer usually has a nonlinear activation function. But in any model with multiple matrix multiplications or additions done in succession, the evaluation of the two matrices can be precomputed to speed up the model. </p></body></html>
+<p>So, the takeaway is that most neural networks cannot be sped up using precomputation, since every layer usually has a nonlinear activation function. But in any model with multiple matrix multiplications or additions done in succession, the evaluation of the two matrices can be precomputed to speed up the model. </p>
 
 
 

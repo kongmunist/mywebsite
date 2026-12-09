@@ -16,7 +16,7 @@ These mechanoreceptors are like a biological equivalent of electronic sensors; c
 While each receptor is most sensitive to a range of frequencies as stimulation (running your hand over a cloth for example), this tells me nothing about the way the receptors send this message back to the brain. 
 
 <p class="caption">Pacinian corpuscle image I got from <a href="https://en.wikipedia.org/wiki/Pacinian_corpuscle">Wikipedia</a></p>
-![Pacinian corpuscle image I got from <a href="https://en.wikipedia.org/wiki/Pacinian_corpuscle">Wikipedia</a>]({{ url_for('static', filename = 'mr1_pacinian.png')}})
+![Pacinian corpuscle skin mechanoreceptor anatomical diagram from Wikipedia]({{ url_for('static', filename = 'mr1_pacinian.png')}})
 
 For example, the Pacinian corpuscles are these bulb-like things which leak calcium ions when they are deformed. This leaked Ca causes nerves to fire at the base of the bulb, and the more deformation, the more Ca, and the faster the nerves can fire. Therefore this receptor bulb sends its info in a frequency-encoded fashion. But how fast? What electrical stimulation speed would I need to "pretend" to be a Pacinian corpuscle that's feeling a vibration?
 

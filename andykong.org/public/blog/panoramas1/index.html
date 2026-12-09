@@ -8,16 +8,21 @@
 <title>Creating panorama images manually | Andy Kong</title>
 <meta name="description" content="Experiments in holography">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/panoramas1/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Creating panorama images manually">
 <meta property="og:description" content="Experiments in holography">
 <meta property="og:url" content="https://andykong.org/blog/panoramas1/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/panoramassplit.png">
-<meta property="og:image:secure_url" content="https://andykong.org/static/panoramassplit.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://andykong.org/static/og/panoramassplit-22ba75fe.jpg">
+<meta property="og:image:secure_url" content="https://andykong.org/static/og/panoramassplit-22ba75fe.jpg">
+<meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="440">
+<meta property="og:image:height" content="561">
 
 <meta property="og:image:alt" content="My messy, feature-full desk">
 
@@ -32,7 +37,7 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="Creating panorama images manually">
 <meta name="twitter:description" content="Experiments in holography">
-<meta name="twitter:image" content="https://andykong.org/static/panoramassplit.png">
+<meta name="twitter:image" content="https://andykong.org/static/og/panoramassplit-22ba75fe.jpg">
 <meta name="twitter:image:alt" content="My messy, feature-full desk">
 
     
@@ -44,8 +49,8 @@
           "description": "Experiments in holography",
           "datePublished": "2020-11-17",
           "url": "https://andykong.org/blog/panoramas1/",
-          "mainEntityOfPage": "https://andykong.org/blog/panoramas1/",
-          "image": "https://andykong.org/static/panoramassplit.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/panoramas1/"},
+          "image": [{"@type": "ImageObject", "caption": "My messy, feature-full desk", "height": 561, "url": "https://andykong.org/static/panoramassplit.png", "width": 440}, {"@type": "ImageObject", "caption": "View 1 of our shapes", "height": 800, "url": "https://andykong.org/static/panorama1_view1.png", "width": 800}, {"@type": "ImageObject", "caption": "View 2 of our shapes", "height": 900, "url": "https://andykong.org/static/panorama1_view2.png", "width": 800}, {"@type": "ImageObject", "caption": "Combined pic", "height": 307, "url": "https://andykong.org/static/panorama1_combined.png", "width": 504}, {"@type": "ImageObject", "caption": "Perspective-warped glitch art accidentally produced with OpenCV cv2.warpPerspective while building a panorama stitcher", "height": 605, "url": "https://andykong.org/static/panorama1_glitchart.jpg", "width": 806}],
           "keywords": "CV, OpenCV",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -320,6 +325,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -395,10 +404,10 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Creating panorama images manually</h1>
             <p style="font-size:0.8em;"> Published November 17, 2020</p>
 <hr>
-            <html><body><p>Howdy y'all! I think everyone knows what a panorama is so I'll jump right into it. </p>
+            <p>Howdy y'all! I think everyone knows what a panorama is so I'll jump right into it. </p>
 <h2 id="whats-going-on">What's going on?</h2>
 <p>I'm working on a problem where I need to stitch together 4 images in a 2x2 pattern, into a big panorama/composite image. The image sets look something like this: </p>
-<p><img alt="My messy, feature-full desk" height="561" loading="lazy" src="/static/panoramassplit.png" style="aspect-ratio: auto 440 / 561;" width="440"/></p>
+<p><img alt="My messy, feature-full desk" fetchpriority="high" height="561" loading="eager" src="/static/panoramassplit.png" style="aspect-ratio: auto 440 / 561;" width="440"/></p>
 <h2 id="how-do-you-do-it">How do you do it?</h2>
 <p>I started from a simpler problem of stitching just two images together. At first I thought I could do some naive image stitching — i.e. find the row for both images that have the least difference, and just splice at that spot. However, I realized that is probably too naive, and decided to do some Googling.</p>
 <p>So instead, it turns out, you can find "corners"/keypoints/features within an image that are distinctive in angle/size/shape. Given two images with a bit of overlap, you can just find the features for either one. The feature detectors can also generate some 128 or 32-vector embedding of each keypoint, which is then used to compare each keypoint to every other keypoint using some "distance" metric, usually euclidean distance. </p>
@@ -423,16 +432,16 @@
 <p>You can clearly see which image was first (top left), and which ones were warped and then added on. I think this is a problem because features become harder to detect after a few images get added, and the last one barely makes it on there in a coherent manner at all. I may be able to do some like detect all shared features before, then transform each set one at a time in order to get better results. Otherwise the alignment is all messed up. Problem for later though!</p>
 <h2 id="bonus">Bonus</h2>
 <p>In the course of messing with <code>cv2.warpPerspective</code>, I also made some cool glitch art. Enjoy! Until next time ~</p>
-<p><img alt="Glitch art" height="605" loading="lazy" src="/static/panorama1_glitchart.jpg" style="aspect-ratio: auto 806 / 605;" width="806"/></p></body></html>
+<p><img alt="Perspective-warped glitch art accidentally produced with OpenCV cv2.warpPerspective while building a panorama stitcher" height="605" loading="lazy" src="/static/panorama1_glitchart.jpg" style="aspect-ratio: auto 806 / 605;" width="806"/></p>
 
 
 
     
         <p style="line-height:250%;">
-        <a class="btn btn-info" href="/tagged/CV/">CV</a>
+        <a class="btn btn-info" href="/tagged/cv/">CV</a>
 
         
-            <a class="btn btn-info" href="/tagged/OpenCV/">OpenCV</a>
+            <a class="btn btn-info" href="/tagged/opencv/">OpenCV</a>
         
         </p> 
     

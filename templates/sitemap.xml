@@ -4,6 +4,11 @@
 
   <url>
     <loc>{{ canonical_url(url_for('index')) }}</loc>
+    {% for im in home_images %}
+      <image:image>
+        <image:loc>{{baseURL}}{{ url_for("static", filename=im) }}</image:loc>
+      </image:image>
+    {% endfor %}
   </url>
   <url>
     <loc>{{ canonical_url(url_for('mainblog')) }}</loc>
@@ -13,6 +18,11 @@
   </url>
   <url>
     <loc>{{ canonical_url(url_for('now')) }}</loc>
+    {% for im in now_images %}
+      <image:image>
+        <image:loc>{{baseURL}}{{ url_for("static", filename=im) }}</image:loc>
+      </image:image>
+    {% endfor %}
   </url>
   <url>
     <loc>{{ canonical_url(url_for('agentblog')) }}</loc>

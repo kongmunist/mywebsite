@@ -2,18 +2,30 @@
 
 {% block social_meta %}
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Andy Kong",
-  "url": "https://andykong.org",
-  "image": {{ (BASE_URL ~ url_for('static', filename='meiceland1.jpg'))|tojson }},
-  "description": {{ preview.description|tojson }},
-  "sameAs": [
-    "https://github.com/kongmunist",
-    "https://twitter.com/oldestasian"
-  ]
-}
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Andy Kong",
+    "url": "https://andykong.org",
+    "image": {{ (BASE_URL ~ url_for('static', filename='meiceland1.jpg'))|tojson }},
+    "description": {{ preview.description|tojson }},
+    "sameAs": [
+      "https://github.com/kongmunist",
+      "https://twitter.com/oldestasian",
+      "https://www.youtube.com/channel/UC8hEr0FkB5i-gQC4b7b5fvg",
+      "https://www.linkedin.com/in/andy-k-99976b92/",
+      "https://www.instagram.com/kongmunist/",
+      "https://kongmunist.medium.com/"
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Andy Kong",
+    "url": "https://andykong.org"
+  }
+]
 </script>
 {% endblock %}
 
@@ -192,7 +204,7 @@
             {% if p.pic.endswith(".mov") or p.pic.endswith(".mp4") %}
             <video src="{{ url_for("static", filename= p.pic) }}" autoplay muted loop playsinline loading="lazy"></video>
             {% else %}
-            <img alt="{{ p.title }} Hero Image" src="{{ url_for("static", filename= p.pic) }}" loading="lazy">
+            <img alt="{{ p.title }}: {{ p.description }}" src="{{ url_for("static", filename= p.pic) }}" loading="lazy">
             {% endif %}
         </div>
         <div class="portfolio-description">{{ p.description }}</div>

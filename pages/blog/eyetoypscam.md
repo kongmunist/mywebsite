@@ -6,7 +6,7 @@ snippet: Mac doesn't play nice with weird USB webcams :(
 
 I wasted like an hour and a half today trying to get this Playstation 3 camera working on my Mac:
 
-<img src={{ url_for('static', filename = 'playstationeye.jpg')}} width="300" class="d-block mx-auto"/>
+<img src={{ url_for('static', filename = 'playstationeye.jpg')}} alt="Sony PlayStation 3 PlayStation Eye USB webcam" width="300" class="d-block mx-auto"/>
 
 Let me tell you how I debugged it.
 

@@ -8,16 +8,21 @@
 <title>Free custom email domain through Gmail | Andy Kong</title>
 <meta name="description" content="1 CRAZY trick that Big Custom Mailbox doesn&#39;t want you to know">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/freebusinessemail/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Free custom email domain through Gmail">
 <meta property="og:description" content="1 CRAZY trick that Big Custom Mailbox doesn&#39;t want you to know">
 <meta property="og:url" content="https://andykong.org/blog/freebusinessemail/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/freebusinessemail/0.png">
-<meta property="og:image:secure_url" content="https://andykong.org/static/freebusinessemail/0.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://andykong.org/static/og/freebusinessemail-0-86b664c7.jpg">
+<meta property="og:image:secure_url" content="https://andykong.org/static/og/freebusinessemail-0-86b664c7.jpg">
+<meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="591">
 
 <meta property="og:image:alt" content="Gmail Settings on the Accounts and Import tab, with the Add another email address link under Send mail as">
 
@@ -32,7 +37,7 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="Free custom email domain through Gmail">
 <meta name="twitter:description" content="1 CRAZY trick that Big Custom Mailbox doesn&#39;t want you to know">
-<meta name="twitter:image" content="https://andykong.org/static/freebusinessemail/0.png">
+<meta name="twitter:image" content="https://andykong.org/static/og/freebusinessemail-0-86b664c7.jpg">
 <meta name="twitter:image:alt" content="Gmail Settings on the Accounts and Import tab, with the Add another email address link under Send mail as">
 
     
@@ -44,8 +49,8 @@
           "description": "1 CRAZY trick that Big Custom Mailbox doesn\u0027t want you to know",
           "datePublished": "2025-05-16",
           "url": "https://andykong.org/blog/freebusinessemail/",
-          "mainEntityOfPage": "https://andykong.org/blog/freebusinessemail/",
-          "image": "https://andykong.org/static/freebusinessemail/0.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/freebusinessemail/"},
+          "image": [{"@type": "ImageObject", "caption": "Gmail Settings on the Accounts and Import tab, with the Add another email address link under Send mail as", "height": 934, "url": "https://andykong.org/static/freebusinessemail/0.png", "width": 1896}, {"@type": "ImageObject", "caption": "Gmail popup for adding another email address you own, with name and custom domain email filled in", "height": 510, "url": "https://andykong.org/static/freebusinessemail/1.png", "width": 1062}, {"@type": "ImageObject", "caption": "SMTP server form filled with smtp.gmail.com, port 587, and a Gmail username, password still blank", "height": 618, "url": "https://andykong.org/static/freebusinessemail/2.png", "width": 1024}, {"@type": "ImageObject", "caption": "Google Account search for app password, with App passwords appearing under the Security results", "height": 724, "url": "https://andykong.org/static/freebusinessemail/3.png", "width": 1788}, {"@type": "ImageObject", "caption": "Completed SMTP form with the app password pasted in, ready to hit the Add Account button", "height": 558, "url": "https://andykong.org/static/freebusinessemail/4.png", "width": 1042}, {"@type": "ImageObject", "caption": "Gmail compose window with the From field set to the new custom domain address", "height": 322, "url": "https://andykong.org/static/freebusinessemail/5.png", "width": 728}],
           "keywords": "email, tutorial",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -320,6 +325,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -395,24 +404,24 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Free custom email domain through Gmail</h1>
             <p style="font-size:0.8em;"> Published May 16, 2025</p>
 <hr>
-            <html><body><p>Ok, so you have a CRAZY idea for a startup that you can't believe nobody's done yet, you incorporated a Delaware LLC via Stripe Atlas and bought a domain, then (vibe)coded  a dope 1-page website so the money tree investors and customers can come and find you. Ahh, life is good. Oh wait, but you can't put your <name dope="" i="" in="" middle="" school="" thought="" was="">@gmail.com address in the contact, or else people will know you're just a kid. And all the alternatives cost something every month, which really cuts into your ARR. What now?? </name></p>
+            <p>Ok, so you have a CRAZY idea for a startup that you can't believe nobody's done yet, you incorporated a Delaware LLC via Stripe Atlas and bought a domain, then (vibe)coded  a dope 1-page website so the money tree investors and customers can come and find you. Ahh, life is good. Oh wait, but you can't put your <name dope="" i="" in="" middle="" school="" thought="" was="">@gmail.com address in the contact, or else people will know you're just a kid. And all the alternatives cost something every month, which really cuts into your ARR. What now?? </name></p>
 <p>So if you can receive email at a custom domain (e.g. Namecheap offers free custom domain email forwarding) but can't send it, you can solve this. Gmail offers this service for free but has utterly gimped the setup guides, probably just to sell more Google Workspace. I'm gonna tell you how to do it because it's actually really simple. </p>
 <h2 id="1-first-navigate-to-gmail-then-hit-settings-then-hit-all-settings-then-go-to-accounts-and-imports">1. First navigate to Gmail, then hit settings, then hit all settings, then go to "Accounts and Imports"</h2>
 <p>Menu should look like this. Hit "Add another email address" to trigger a popup</p>
-<p><img alt="Gmail Settings on the Accounts and Import tab, with the Add another email address link under Send mail as" class="addpic" height="934" loading="lazy" src="/static/freebusinessemail/0.png" style="aspect-ratio: auto 1896 / 934;" width="1896"/></p>
+<figure class="addpic-figure"><img alt="Gmail Settings on the Accounts and Import tab, with the Add another email address link under Send mail as" class="addpic" fetchpriority="high" height="934" loading="eager" src="/static/freebusinessemail/0.png" style="aspect-ratio: auto 1896 / 934;" width="1896"/></figure>
 <h2 id="2-put-in-your-custom-email">2. Put in your custom email</h2>
-<p><img alt="Gmail popup for adding another email address you own, with name and custom domain email filled in" class="addpic" height="510" loading="lazy" src="/static/freebusinessemail/1.png" style="aspect-ratio: auto 1062 / 510;" width="1062"/></p>
+<figure class="addpic-figure"><img alt="Gmail popup for adding another email address you own, with name and custom domain email filled in" class="addpic" height="510" loading="lazy" src="/static/freebusinessemail/1.png" style="aspect-ratio: auto 1062 / 510;" width="1062"/></figure>
 <h2 id="3-fill-out-smtp">3. Fill out SMTP</h2>
 <p>Use "smtp.gmail.com" and port 587, then add your current gmail address as the username (remove the @gmail.com). For password you'll need to make an app password. </p>
-<p><img alt="SMTP server form filled with smtp.gmail.com, port 587, and a Gmail username, password still blank" class="addpic" height="618" loading="lazy" src="/static/freebusinessemail/2.png" style="aspect-ratio: auto 1024 / 618;" width="1024"/></p>
+<figure class="addpic-figure"><img alt="SMTP server form filled with smtp.gmail.com, port 587, and a Gmail username, password still blank" class="addpic" height="618" loading="lazy" src="/static/freebusinessemail/2.png" style="aspect-ratio: auto 1024 / 618;" width="1024"/></figure>
 <p>An app password is basically a way to give an app access to your email without exposing your password. To make one, go to <a href="https://myaccount.google.com/">myaccount.google.com</a>, search for "App passwords" (you will not find it as a menu item), do a sign-in again, then make up a name and generate one.</p>
-<p><img alt="Google Account search for app password, with App passwords appearing under the Security results" class="addpic" height="724" loading="lazy" src="/static/freebusinessemail/3.png" style="aspect-ratio: auto 1788 / 724;" width="1788"/></p>
+<figure class="addpic-figure"><img alt="Google Account search for app password, with App passwords appearing under the Security results" class="addpic" height="724" loading="lazy" src="/static/freebusinessemail/3.png" style="aspect-ratio: auto 1788 / 724;" width="1788"/></figure>
 <p>Copy that into the SMTP popup and hit Add Account:</p>
-<p><img alt="Completed SMTP form with the app password pasted in, ready to hit the Add Account button" class="addpic" height="558" loading="lazy" src="/static/freebusinessemail/4.png" style="aspect-ratio: auto 1042 / 558;" width="1042"/></p>
+<figure class="addpic-figure"><img alt="Completed SMTP form with the app password pasted in, ready to hit the Add Account button" class="addpic" height="558" loading="lazy" src="/static/freebusinessemail/4.png" style="aspect-ratio: auto 1042 / 558;" width="1042"/></figure>
 <p>You are pretty much done. They will send a confirmation email to your custom domain, which, if your forwarding was really set up right, will go somewhere you can click it. From then on you can send emails from your custom domain fo free. Enjoy!</p>
-<p><img alt="Gmail compose window with the From field set to the new custom domain address" class="addpic" height="322" loading="lazy" src="/static/freebusinessemail/5.png" style="aspect-ratio: auto 728 / 322;" width="728"/></p>
+<figure class="addpic-figure"><img alt="Gmail compose window with the From field set to the new custom domain address" class="addpic" height="322" loading="lazy" src="/static/freebusinessemail/5.png" style="aspect-ratio: auto 728 / 322;" width="728"/></figure>
 <hr/>
-<p>Guide mostly cribbed from the super-thorough but deleted Google Support guide backed up on wayback <a href="https://web.archive.org/web/20230326042630/https://support.google.com/domains/answer/9437157">here</a>. Why do they insist on making their products annoying to use? </p></body></html>
+<p>Guide mostly cribbed from the super-thorough but deleted Google Support guide backed up on wayback <a href="https://web.archive.org/web/20230326042630/https://support.google.com/domains/answer/9437157">here</a>. Why do they insist on making their products annoying to use? </p>
 
 
 

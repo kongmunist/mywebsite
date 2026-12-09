@@ -19,11 +19,11 @@ People at my school are always complaining about how boring campus/Pittsburgh/re
 
 So I wanted to build something to change the way we see things, to edit the way objects appear to us so we can see them as exciting new things instead of boring old things. I wanted to take our eyes, and alter their colors, shapes, and details in some way to make people take a good look at their surroundings. How cool would it be if everything you saw was altered like this ibis below?
 
-<img class="d-block mx-auto" src="{{ url_for("static",filename="alteredibis.png") }}"/>
+<img class="d-block mx-auto" src="{{ url_for("static",filename="alteredibis.png") }}" alt="Stylized real-time computer vision filter applied to an ibis bird showing altered colors and edges"/>
 
 One way you could do this is to have an augmented reality helmet that overlays different filters onto your screen, for your viewing pleasure. But you'd be able to see through it to the real world, since AR is just glass. So I settled on the Playstation VR headset with a USB camera, to sort of approximate VR glasses. In addition, I chose to use an Nvidia Jetson Nano to power the camera and headset, so we could do mid-level processing at live speeds. 
 
-<img class="d-block mx-auto" src="{{ url_for("static",filename="alteredpsvr.jpg") }}"/>
+<img class="d-block mx-auto" src="{{ url_for("static",filename="alteredpsvr.jpg") }}" alt="PlayStation VR headset modified with a front-mounted USB camera and Nvidia Jetson Nano for live Altered Perceptions filters"/>
 
 ### Hardware Hacking
 Usually headsets don't let you access their video streaming directly, however, PSVR's creators are nice/negligent enough to allow simple USB control. To hack into the PSVR's HDMI port to send a screen directly to it, someone wrote a nice Python [script](https://github.com/mungewell/pyPSVR) that accesses it like a monitor screen. Run that once on startup with the options you want and you're good to go. Just show the frames that you want the headset to see on the desktop's screen, and the headset will see the same thing.
@@ -36,7 +36,7 @@ All I do is have multiple threads that run concurrently. One thread grabs the la
 
 Depending on the filter number, the processing thread uses a function from neweyes.py. These include thresholding, edge detection, and plain old color swapping. They look pretty cool, and I show off some of them in the video above. 
 
-<img class="d-block mx-auto" src="{{ url_for("static",filename="alteredadaptivethresh.png") }}"/>
+<img class="d-block mx-auto" src="{{ url_for("static",filename="alteredadaptivethresh.png") }}" alt="Live neighborhood-aware adaptive thresholding visual filter producing high-contrast NYC line-art silhouettes"/>
 <p class="caption">Some neighborhood-aware adaptive thresholding, or NYC Line Profile Style</p>
 
 
@@ -44,7 +44,7 @@ Depending on the filter number, the processing thread uses a function from newey
 
 These are all pretty standard CV techniques that I've just modified to be neat to look at, instead of using them to gain more information about an image. I think they look really cool, but at the same time I understand I'm not playing with the shapes or lines or anything too major. The next step for this project is to make it capable of producing DeepDream images live:
 
-<img class="d-block mx-auto" src="{{ url_for("static",filename="altereddeepdreamdog.jpg") }}"/>
+<img class="d-block mx-auto" src="{{ url_for("static",filename="altereddeepdreamdog.jpg") }}" alt="Example DeepDream neural-network-hallucinated dog texture image for future real-time headset filters"/>
 
 DeepDream is sort of like inverting a neural network; you give it a photo, and tell it to make the photo look <i>more</i> like something, a dog or a dumbell or whatever, instead of asking it what the photo is of. But this inversion takes a long time. For even minor effects on shrunken images, it takes over half a second. I think this is because it's not what neural networks are meant for, so I'm going to work on a Convolutional Neural Network that produces DeepDream images going forwards, instead of going backwards. No more inverting and tracing back. Just propogate forward once and you're done. 
 

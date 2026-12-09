@@ -16,7 +16,7 @@ I immediately went to Roboclub and began building a simple version. Very quickly
 
 People like [Mr. Alanson Sample](http://www.alansonsample.com/research/BCC.html) have beaten me to it in 2018, and I found papers about this idea as early as 2010. Formally, the idea of using the body as a wire is called Body Channel Communication (BCC) or Human Body Communication (HBC). They even made these great figures describing it!
 
-<img class="d-block mx-auto" src="{{ url_for("static",filename="bcc_alansonsketch.jpg") }}" style="margin-bottom:0px"/>
+<img class="d-block mx-auto" src="{{ url_for("static",filename="bcc_alansonsketch.jpg") }}" alt="Disney Research illustration of Body Channel Communication transmitting data through touch" style="margin-bottom:0px"/>
 <p class="caption">Nice Disney Research mock-ups</p>
 
 After being disappointed in myself for not being born 3 years earlier and thinking of it, I sort of gave up on the topic. Not until my Sensing class mentioned a 2-month class project did I think of BCC again, and I proposed it on our big spreadsheet. Two of my classmates were interested, and we gave it a good crack. We made a shared ground version originally, but then we also got a wearable, wireless version working!
@@ -30,7 +30,7 @@ Due to the human body’s high ionic concentration, electrical conductivity is f
 
 Our project aims to Implement a robust body channel communication system using wrist-worn microcontrollers as the receiver and various instrumented objects as transmitters. Specifically, we intend to implement an entry security/authentication system in which a “smartwatch” transmits a unique ID through our skin and is received by a microcontroller hooked up to a doorknob. 
 
-<img class="d-block mx-auto" src="{{ url_for("static",filename="bcc_alansonsketch.jpg") }}" style="margin-bottom:0px"/>
+<img class="d-block mx-auto" src="{{ url_for("static",filename="bcc_alansonsketch.jpg") }}" alt="Disney Research Body Channel Communication concept diagram showing smartwatch-to-object touch authentication" style="margin-bottom:0px"/>
 <p class="caption">Nice Disney Research mock-ups showing what could be possible</p>
 
 BCC opens up a wide range of possibilities for a user to interface with any device with a basic microcontroller. This allows information to be transmitted through a user’s touch, without adding an extra step of unlocking, identifying, or scanning. Touch input also enables the whole body to be used for input, not just the hands. This has obvious advantages over RFID. One application is unlocking a smart door: when an authorized user touches any part of their body to the door, their watch transmits an authenticated ID from their smartwatch (TX) to the door (RX) and unlocks it.
@@ -47,19 +47,19 @@ Due to time constraints and initial problems with getting unshared ground workin
 ## Sending and Receiving Digital IDs (Shared Ground)
 The shared ground BCC circuits are fairly simple: the transmitter consists of a signal pin (digital out) and the receiver consists of a receiving pin (analog in) tied to ground with a resistor (around 360 kΩ - 1MΩ).
 
-<img class="d-block mx-auto" src="{{ url_for("static",filename="bcc_sharedground.png") }}" style="margin-bottom:0px"/>
+<img class="d-block mx-auto" src="{{ url_for("static",filename="bcc_sharedground.png") }}" alt="Body Channel Communication shared-ground prototype circuit setup with transmitter and receiver" style="margin-bottom:0px"/>
 <p class="caption">BCC shared ground setup</p>
 
 
 We decided to use byte-sized IDs (single characters) as a proof of concept to keep things simple. On the transmission side, bits are masked out one at a time and sent as a square wave with a period of 10ms. As such, if the ID were to be ‘M’, the transmitter would send a square wave with M’s ASCII value: 10101101, as seen below.
 
-<img class="d-block mx-auto" src="{{ url_for("static",filename="bcc_cleansigsg.png") }}" style="margin-bottom:0px"/>
+<img class="d-block mx-auto" src="{{ url_for("static",filename="bcc_cleansigsg.png") }}" alt="Clean ASCII square-wave signal sent over shared-ground Body Channel Communication" style="margin-bottom:0px"/>
 <p class="caption">BCC shared ground, the signal we're sending is in green</p>
 
 
 On the receiving end, the main challenge was dealing with the noisy signal. As can be seen in the picture below, the digital signal (shown in red) through our bodies is received with a lot of noise, so we use a fixed-size queue to compute a running mean of the signal and use that as our input (shown in green).
 
-<img class="d-block mx-auto" src="{{ url_for("static",filename="bcc_noisysigsg.png") }}" style="margin-bottom:0px"/>
+<img class="d-block mx-auto" src="{{ url_for("static",filename="bcc_noisysigsg.png") }}" alt="Noisy Body Channel Communication received signal in red alongside running-mean smoothed signal in green" style="margin-bottom:0px"/>
 <p class="caption">BCC shared ground, the signal we're receiving is in red, and smoothed in green</p>
 
 
@@ -82,10 +82,10 @@ We present an overview of our groundless system. More details can be found here.
 Using the Arduino’s clock as the carrier, we modulated our bits as the output using a transistor and a digital pin. When the modulation is HIGH, the clock is grounded and the output is nothing. When the modulation is LOW, the output is the clock.
 
 
-<img class="d-block mx-auto" src="{{ url_for("static",filename="bcc_transmitter.png") }}" style="margin-bottom:0px"/>
+<img class="d-block mx-auto" src="{{ url_for("static",filename="bcc_transmitter.png") }}" alt="Wrist-worn Body Channel Communication transmitter prototype with conductive band and transistor modulator" style="margin-bottom:0px"/>
 <p class="caption">Wrist-worn transmitter, with a conductive band and a transistor acting as a signal modulator</p>
 
-<img class="d-block mx-auto" src="{{ url_for("static",filename="bcc_transmittersch.png") }}" style="margin-bottom:0px"/>
+<img class="d-block mx-auto" src="{{ url_for("static",filename="bcc_transmittersch.png") }}" alt="Schematic of the unshared-ground Body Channel Communication transmitter circuit" style="margin-bottom:0px"/>
 <p class="caption">Transmitter circuit</p>
 
 <hr>
@@ -93,10 +93,10 @@ Using the Arduino’s clock as the carrier, we modulated our bits as the output 
 ## Receiver circuit 
 The receiver is a passive RC filter at 159 Hz followed by a gain stage set at 300 using a general-purpose op amp. This output is then fed into the Arduino ADC. 
 
-<img class="d-block mx-auto" src="{{ url_for("static",filename="bcc_receiver.png") }}" style="margin-bottom:0px"/>
+<img class="d-block mx-auto" src="{{ url_for("static",filename="bcc_receiver.png") }}" alt="Breadboard Body Channel Communication receiver setup with RC filter, op-amp gain stage, and Arduino" style="margin-bottom:0px"/>
 <p class="caption">Receiver setup</p>
 
-<img class="d-block mx-auto" src="{{ url_for("static",filename="bcc_receiversch.png") }}" style="margin-bottom:0px"/>
+<img class="d-block mx-auto" src="{{ url_for("static",filename="bcc_receiversch.png") }}" alt="Schematic of the Body Channel Communication receiver circuit with 159 Hz passive RC filter and 300x op-amp gain stage" style="margin-bottom:0px"/>
 <p class="caption">Receiver circuit</p>
 
 <hr>
@@ -104,12 +104,12 @@ The receiver is a passive RC filter at 159 Hz followed by a gain stage set at 30
 # Results
 Our groundless body channel communication system can transmit at a bitrate up to 1kHz with minimal signal degradation due to analog filtering and amplification. Here's what the transmitter is emitting:
 
-<img class="d-block mx-auto" src="{{ url_for("static",filename="bcc_transmittedsig.png") }}" style="margin-bottom:0px"/>
+<img class="d-block mx-auto" src="{{ url_for("static",filename="bcc_transmittedsig.png") }}" alt="Oscilloscope trace of carrier-modulated transmitted bits from the groundless Body Channel Communication transmitter" style="margin-bottom:0px"/>
 <p class="caption">Transmitted signal</p>
 
 And on the other wise, here is what the receiver sees post-filter + amplification. Transmitted bits are obvious.
 
-<img class="d-block mx-auto" src="{{ url_for("static",filename="bcc_receivedsig.png") }}" style="margin-bottom:0px"/>
+<img class="d-block mx-auto" src="{{ url_for("static",filename="bcc_receivedsig.png") }}" alt="Oscilloscope trace of filtered and amplified bits received across the human body at 1 kHz" style="margin-bottom:0px"/>
 <p class="caption">Received signal</p>
 
 <hr>
@@ -122,7 +122,7 @@ As described in the introduction, our first demo shows the potential of BCC in a
 
 We designed an enclosure with a wrist strap to hold one transmitting microcontroller on the user's arm. A wire runs from the transmitter (output) pin to the surface of the enclosure that touches the user's skin. In a more refined prototype, the enclosure could be inset with a conductive material that connects to the transmitter pin. This would also provide a larger surface area for better coupling.
 
-<img class="d-block mx-auto" src="{{ url_for("static",filename="bcc_doorlockdemo.png") }}" style="margin-bottom:0px"/>
+<img class="d-block mx-auto" src="{{ url_for("static",filename="bcc_doorlockdemo.png") }}" alt="3D-printed Body Channel Communication smart door lock authentication prototype with wrist-worn transmitter and NeoPixel status LED" style="margin-bottom:0px"/>
 
 
 Another enclosure is mounted on the door to hold the receiving microcontroller. In addition to the simple shared ground circuit with the receiving (input) pin and resistor to ground, we added an LED (Neopixel) to indicate whether access is granted (green light) or denied (red light).
@@ -134,4 +134,4 @@ The enclosures were designed to be 3D-printed on an SLA printer. Because of prin
 ## User-Aware Calendar
 Our second demo shows the possibilities for personalization with BCC using a wearable device on each user’s wrist, also by transmitting user IDs through touch. In the demo, a calendar display updates to show the personal calendar of the user who has just touched the receiver pad. When user A touches the receiver pad, their ID ‘A’ is parsed by the receiver microcontroller, which communicates over Serial with a Processing script that updates the display to show their personal calendar.
 
-<img class="d-block mx-auto" src="{{ url_for("static",filename="bcc_calendardemo.png") }}" style="margin-bottom:0px"/>
+<img class="d-block mx-auto" src="{{ url_for("static",filename="bcc_calendardemo.png") }}" alt="User-aware calendar demo switching to a user's personal schedule upon touching the Body Channel Communication receiver pad" style="margin-bottom:0px"/>

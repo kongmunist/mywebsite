@@ -12,7 +12,7 @@ I want to build devices which can charge themselves using energy sources present
 
 Even though a solar cell generates its max voltage in the presence of almost any light, they are high-resistance sources i.e. you can't just connect them directly into your battery. For maximum power, you need to pull just enough current to reduce the solar cell's output to ~80% of its peak voltage, as shown in the chart below. Chips that intelligently track this peak call it MPPT (maximum power point tracking). 
 
-{{ add_pic("eetestr1801k/0.png", "[source](https://www.atonometrics.com/applications/what-is-a-pv-module-iv-curve/)") }}
+{{ add_pic("eetestr1801k/0.png", "[source](https://www.atonometrics.com/applications/what-is-a-pv-module-iv-curve/)", alt="Solar PV cell IV and power curve illustrating the maximum power point around 80 percent of open-circuit voltage") }}
 
 For my device, the TI BQ25570 is nearly perfect — it offers MPPT and starts from only 600 mV. However, it requires a certain amount of power to start up, around 15 uW. Since I'm expecting almost no light on my device, I wanted to find a chip which starts from even less power. This is where the R1801K comes in — this is a chip made by Nisshinbo that claims to begin harvesting at only 1 uW!
 

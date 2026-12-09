@@ -8,7 +8,9 @@
 <title>Trying out various peak detection techniques for the SSVEP | Andy Kong</title>
 <meta name="description" content="Garbage in, garbage out.">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/ssveppeakdetect/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Trying out various peak detection techniques for the SSVEP">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/PSD5secwindow.png">
 <meta property="og:image:secure_url" content="https://andykong.org/static/PSD5secwindow.png">
 <meta property="og:image:type" content="image/png">
+
+<meta property="og:image:width" content="555">
+<meta property="og:image:height" content="423">
 
 <meta property="og:image:alt" content="Graph of power spectral distribution of a 35Hz signal, fed in 5s increments and peak detected from 10-60Hz">
 
@@ -46,8 +51,8 @@
           "description": "Garbage in, garbage out.",
           "datePublished": "2021-01-18",
           "url": "https://andykong.org/blog/ssveppeakdetect/",
-          "mainEntityOfPage": "https://andykong.org/blog/ssveppeakdetect/",
-          "image": "https://andykong.org/static/PSD5secwindow.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/ssveppeakdetect/"},
+          "image": [{"@type": "ImageObject", "caption": "Graph of power spectral distribution of a 35Hz signal, fed in 5s increments and peak detected from 10-60Hz", "height": 423, "url": "https://andykong.org/static/PSD5secwindow.png", "width": 555}, {"@type": "ImageObject", "caption": "Graph of power spectral distribution of a single-channel averaged 35Hz signal, split in 5s increments and peak detected from 10-60Hz", "height": 430, "url": "https://andykong.org/static/SCA5secwindow.png", "width": 570}, {"@type": "ImageObject", "caption": "Graph of power spectral distribution of a PRSA 35Hz signal, split in 5s increments and peak detected from 10-60Hz", "height": 411, "url": "https://andykong.org/static/PRSA5secwindow.png", "width": 555}, {"@type": "ImageObject", "caption": "Graph of power spectral distribution of a PRSA 35Hz signal, split in 10s increments and peak detected from 10-60Hz. Notice how much nicer it is than the noisy messes above.", "height": 435, "url": "https://andykong.org/static/PRSA10secwindow.png", "width": 585}, {"@type": "ImageObject", "caption": "Single channel averaging comparison between filtering before (orange) and after (blue)", "height": 454, "url": "https://andykong.org/static/SCAfilterordercomparison.png", "width": 612}, {"@type": "ImageObject", "caption": "Comparison of SCA and PRSA for a 5 second sliding window. SCA is much noisier, and doesn\u0027t always help fill in the gaps left by PRSA", "height": 586, "url": "https://andykong.org/static/SCAvsPRSA5secwindow.png", "width": 1066}],
           "keywords": "ssvep, eeg, bci, dsp",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -322,6 +327,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -397,7 +406,7 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Trying out various peak detection techniques for the SSVEP</h1>
             <p style="font-size:0.8em;"> Published January 18, 2021</p>
 <hr>
-            <html><body><p>Today I tried a bunch of techniques to try and detect SSVEP peaks in long streams of EEG data. </p>
+            <p>Today I tried a bunch of techniques to try and detect SSVEP peaks in long streams of EEG data. </p>
 <p>My data came from three trials were all around 40 seconds long, and involved me staring at an LED blinking at a duty cycle of 50% and frequencies of 18, 35, and 65Hz. The techniques I used were (broadly): single-channel averaging (SCA), phase-rectified signal averaging (PRSA), autocorrelation (AC), and plain ol' power spectral distribution (PSD). Lots of three letter agencies. </p>
 <h2 id="procedure">Procedure</h2>
 <h3>Data</h3>
@@ -421,7 +430,7 @@
 </li>
 </ul>
 <p class="caption">Graph of power spectral distribution of a 35Hz signal, fed in 5s increments and peak detected from 10-60Hz</p>
-<p><img alt="Graph of power spectral distribution of a 35Hz signal, fed in 5s increments and peak detected from 10-60Hz" height="423" loading="lazy" src="/static/PSD5secwindow.png" style="aspect-ratio: auto 555 / 423;" width="555"/></p>
+<p><img alt="Graph of power spectral distribution of a 35Hz signal, fed in 5s increments and peak detected from 10-60Hz" fetchpriority="high" height="423" loading="eager" src="/static/PSD5secwindow.png" style="aspect-ratio: auto 555 / 423;" width="555"/></p>
 <p class="caption">Graph of power spectral distribution of a single-channel averaged 35Hz signal, split in 5s increments and peak detected from 10-60Hz</p>
 <p><img alt="Graph of power spectral distribution of a single-channel averaged 35Hz signal, split in 5s increments and peak detected from 10-60Hz" height="430" loading="lazy" src="/static/SCA5secwindow.png" style="aspect-ratio: auto 570 / 430;" width="570"/></p>
 <p class="caption">Graph of power spectral distribution of a PRSA 35Hz signal, split in 5s increments and peak detected from 10-60Hz</p>
@@ -463,7 +472,7 @@
 <p>I want to make the PRSA run live. I need to add a peak detection history plot to my GUI.</p>
 <p>I also want to try the different wavelength LEDs again. With peak detection, it might be better than just amplitude thresholding or something.</p>
 <p>As far as new research goes, I want to try using the Stability Coefficient, empirical mode decomposition, and similary of background. Those are next. EMD removes noise, SC offers decent SSVEP identification accuracy at short data chunks around 1 second (voting system!), and similarity of background is close to SC. I also want to try multiple electrodes, and concat their data as if it's one stream. Then I could use PRSA and get great results from "10 seconds of data". </p>
-<p>Ok! Cool, cya around.</p></body></html>
+<p>Ok! Cool, cya around.</p>
 
 
 

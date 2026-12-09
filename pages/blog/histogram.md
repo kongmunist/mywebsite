@@ -17,8 +17,8 @@ It allows you to visualize the relative range/span of the pixels in your image, 
 ### So what's histogram equalization?
 Let's look at an overexposed image's histogram. 
 
-![Bread Music]({{ url_for('static', filename = 'breadsong_overexposed.jpg')}})
-![Bread Music]({{ url_for('static', filename = 'breadsong_overexposed_histogram.png')}})
+![Overexposed Bread Music grayscale photo]({{ url_for('static', filename = 'breadsong_overexposed.jpg')}})
+![Intensity histogram of the overexposed Bread Music photo bunched toward bright pixel values 100 to 255]({{ url_for('static', filename = 'breadsong_overexposed_histogram.png')}})
 
 You'll see that the histogram is now bunched to the right, brighter side. More importantly, instead of spanning the entire image, the darkest single pixel is pretty far from the left edge. Our pixels now span 100-255. This is bad because we aren't using the entire dynamic range of the image format, but it's also bad because the image just *looks* bad! 
 
@@ -34,8 +34,8 @@ The results look amazing for large nature photos like this one [(source)](https:
 OK, you got me. For ordinary, nature images, you can perform the histogram equalization process for each color channel (RGB) separately, then put them back together into one image. However, for smaller images (100x100 pixels-ish), you may not get good results because the histogram distribution for the 3 colors won't line up well. Here's an example where I histogram equalized my eye, and it looks like I got a black eye. 
 
 
-<img src="{{ url_for('static', filename = 'histogram_eye.png')}}" style="display:block"/>
-<img src="{{ url_for('static', filename = 'histogram_blackeye.png')}}" style="display:block"/>
+<img src="{{ url_for('static', filename = 'histogram_eye.png')}}" alt="Original close-up color photo of Andy's eye before RGB histogram equalization" style="display:block"/>
+<img src="{{ url_for('static', filename = 'histogram_blackeye.png')}}" alt="Close-up photo of Andy's eye after per-channel RGB histogram equalization producing bruised black-eye color distortion" style="display:block"/>
 
 
 

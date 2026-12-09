@@ -8,15 +8,17 @@
 <title>Laser Holograms | Andy Kong</title>
 <meta name="description" content="Trapping 3D objects in a 2D sheet of glass">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/projects/holograms/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Laser Holograms">
 <meta property="og:description" content="Trapping 3D objects in a 2D sheet of glass">
 <meta property="og:url" content="https://andykong.org/projects/holograms/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/holograms/hero.jpeg">
-<meta property="og:image:secure_url" content="https://andykong.org/static/holograms/hero.jpeg">
+<meta property="og:image" content="https://andykong.org/static/og/holograms-hero-e727a610.jpg">
+<meta property="og:image:secure_url" content="https://andykong.org/static/og/holograms-hero-e727a610.jpg">
 <meta property="og:image:type" content="image/jpeg">
 
 <meta property="og:image:width" content="959">
@@ -33,7 +35,7 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="Laser Holograms">
 <meta name="twitter:description" content="Trapping 3D objects in a 2D sheet of glass">
-<meta name="twitter:image" content="https://andykong.org/static/holograms/hero.jpeg">
+<meta name="twitter:image" content="https://andykong.org/static/og/holograms-hero-e727a610.jpg">
 <meta name="twitter:image:alt" content="Laser Holograms">
 
     <script type="application/ld+json">
@@ -44,8 +46,8 @@
       "description": "Trapping 3D objects in a 2D sheet of glass",
       "datePublished": "2024-10-20",
       "url": "https://andykong.org/projects/holograms/",
-      "mainEntityOfPage": "https://andykong.org/projects/holograms/",
-      "image": "https://andykong.org/static/holograms/hero.jpeg",
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/projects/holograms/"},
+      "image": [{"@type": "ImageObject", "caption": "Laser Holograms: Trapping 3D objects in a 2D sheet of glass", "height": 959, "url": "https://andykong.org/static/holograms/hero.jpeg", "width": 959}, {"@type": "ImageObject", "caption": "Darkened bench holography setup with a red laser spread across a taped-down black plate, toy car and rubber glove nearby", "height": 907, "url": "https://andykong.org/static/holograms/firsttry_1.jpeg", "width": 1210}, {"@type": "ImageObject", "caption": "Hologram plate glowing pink over a pile of coins during laser exposure, the room lit only by a green safelight", "height": 1021, "url": "https://andykong.org/static/holograms/firsttry_2.jpeg", "width": 907}, {"@type": "ImageObject", "caption": "Developed glass hologram plate showing faint reddish images of coins floating within it", "height": 906, "url": "https://andykong.org/static/holograms/firsttry_4.jpeg", "width": 907}],
       "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
       "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
     }
@@ -208,6 +210,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -279,7 +285,7 @@
                 <p style="margin-bottom: 5px; margin-top: 0px">Published: 2024-10-20</p>
 
                 <hr>
-            <html><body><h1 id="overview">Overview</h1>
+            <h1 id="overview">Overview</h1>
 <p>In this post I'm going to talk a lot about laser holography, a bit of a "lost art" of photography which many people and companies (Polaroid)heralded as the successor to analog film. Alas, holograms lost out to digital photography, and today it's rarely practiced. Anyway, I'm going to tell you a bit about them, and then share all my tacit knowledge that I've learned from trying to make them 10+ times across two years.</p>
 <blockquote class="twitter-tweet tw-align-center" data-media-max-width="560"><p dir="ltr" lang="en">New holograms! <a href="https://t.co/2m3mCtCnpR">pic.twitter.com/2m3mCtCnpR</a></p>— Andy Kong (@oldestasian) <a href="https://twitter.com/oldestasian/status/1819845424364318791?ref_src=twsrc%5Etfw">August 3, 2024</a></blockquote>
 <script async="" charset="utf-8" src="https://platform.twitter.com/widgets.js"></script>
@@ -289,9 +295,9 @@
 <p>To expose them, you use a coherent light source, a laser. Diode lasers like those found in presentation pointers are acceptable, but their coherence length is too short to capture anything deep (&gt;1cm). Really, you want to get an old helium-neon gas laser / tube laser off eBay (also called a HeNe, usually from SpectraPhysics or Melles-Griot), this will run you about $150-$300 for the laser tube and the power supply. Make sure you get one with a power supply, because it's kind of hard to DIY. These generally have a coherence length in the 10s of centimeters, more than sufficient for your holography needs. </p>
 <p>You set up the plate over your objects, then expose from the top. Later when you show people, you'll have to illuminate the hologram from the same direction that you exposed it from, so make sure it's not an uncomfortable angle.</p>
 <p>Wash, Cure, etc. Please email me if you want me to add more steps, otherwise, it's going to take a few months for me to get back to this... </p>
-<p><img alt="Darkened bench holography setup with a red laser spread across a taped-down black plate, toy car and rubber glove nearby" class="addpic" height="907" loading="lazy" src="/static/holograms/firsttry_1.jpeg" style="aspect-ratio: auto 1210 / 907;" width="1210"/></p>
-<p><img alt="Hologram plate glowing pink over a pile of coins during laser exposure, the room lit only by a green safelight" class="addpic" height="1021" loading="lazy" src="/static/holograms/firsttry_2.jpeg" style="aspect-ratio: auto 907 / 1021;" width="907"/></p>
-<p><img alt="Developed glass hologram plate showing faint reddish images of coins floating within it" class="addpic" height="906" loading="lazy" src="/static/holograms/firsttry_4.jpeg" style="aspect-ratio: auto 907 / 906;" width="907"/></p></body></html>
+<figure class="addpic-figure"><img alt="Darkened bench holography setup with a red laser spread across a taped-down black plate, toy car and rubber glove nearby" class="addpic" fetchpriority="high" height="907" loading="eager" src="/static/holograms/firsttry_1.jpeg" style="aspect-ratio: auto 1210 / 907;" width="1210"/></figure>
+<figure class="addpic-figure"><img alt="Hologram plate glowing pink over a pile of coins during laser exposure, the room lit only by a green safelight" class="addpic" height="1021" loading="lazy" src="/static/holograms/firsttry_2.jpeg" style="aspect-ratio: auto 907 / 1021;" width="907"/></figure>
+<figure class="addpic-figure"><img alt="Developed glass hologram plate showing faint reddish images of coins floating within it" class="addpic" height="906" loading="lazy" src="/static/holograms/firsttry_4.jpeg" style="aspect-ratio: auto 907 / 906;" width="907"/></figure>
         </div>
         <p style="line-height:300%;">&nbsp;</p>
 </div>

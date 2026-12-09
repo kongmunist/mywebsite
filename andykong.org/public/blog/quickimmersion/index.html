@@ -8,18 +8,23 @@
 <title>Immersive Space Workarounds In The Vision Pro | Andy Kong</title>
 <meta name="description" content="Quick Immersion">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/quickimmersion/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Immersive Space Workarounds In The Vision Pro">
 <meta property="og:description" content="Quick Immersion">
 <meta property="og:url" content="https://andykong.org/blog/quickimmersion/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/quickimmersion/apple.png">
-<meta property="og:image:secure_url" content="https://andykong.org/static/quickimmersion/apple.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://andykong.org/static/og/quickimmersion-1-4c462f79.jpg">
+<meta property="og:image:secure_url" content="https://andykong.org/static/og/quickimmersion-1-4c462f79.jpg">
+<meta property="og:image:type" content="image/jpeg">
 
-<meta property="og:image:alt" content="Apple&#39;s justification">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+
+<meta property="og:image:alt" content="User is using another app (reading about potatoes)">
 
 <meta property="article:published_time" content="2024-04-21">
 <meta property="article:author" content="https://andykong.org/">
@@ -33,8 +38,8 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="Immersive Space Workarounds In The Vision Pro">
 <meta name="twitter:description" content="Quick Immersion">
-<meta name="twitter:image" content="https://andykong.org/static/quickimmersion/apple.png">
-<meta name="twitter:image:alt" content="Apple&#39;s justification">
+<meta name="twitter:image" content="https://andykong.org/static/og/quickimmersion-1-4c462f79.jpg">
+<meta name="twitter:image:alt" content="User is using another app (reading about potatoes)">
 
     
         <script type="application/ld+json">
@@ -45,8 +50,8 @@
           "description": "Quick Immersion",
           "datePublished": "2024-04-21",
           "url": "https://andykong.org/blog/quickimmersion/",
-          "mainEntityOfPage": "https://andykong.org/blog/quickimmersion/",
-          "image": "https://andykong.org/static/quickimmersion/apple.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/quickimmersion/"},
+          "image": [{"@type": "ImageObject", "caption": "Apple\u0027s justification", "height": 222, "url": "https://andykong.org/static/quickimmersion/apple.png", "width": 1830}, {"@type": "ImageObject", "caption": "User is using another app (reading about potatoes)", "height": 2160, "url": "https://andykong.org/static/quickimmersion/1.jpg", "width": 3840}, {"@type": "ImageObject", "caption": "User decides to go into an Immersive Space to work with a 3D asset", "height": 2160, "url": "https://andykong.org/static/quickimmersion/2.jpg", "width": 3840}, {"@type": "ImageObject", "caption": "User spawns a cube in the Full Space. Note the Safari window has closed on the left", "height": 2160, "url": "https://andykong.org/static/quickimmersion/3.jpg", "width": 3840}, {"@type": "ImageObject", "caption": "Satisfied with their cube, the user performs the exit gesture", "height": 2160, "url": "https://andykong.org/static/quickimmersion/4.jpg", "width": 3840}, {"@type": "ImageObject", "caption": "The previous apps return when the Full Space is closed and the user can resume their reading", "height": 2160, "url": "https://andykong.org/static/quickimmersion/5.jpg", "width": 3840}],
           "keywords": "avp, ar, vr",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -321,6 +326,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -396,25 +405,35 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Immersive Space Workarounds In The Vision Pro</h1>
             <p style="font-size:0.8em;"> Published April 21, 2024</p>
 <hr>
-            <html><body><p>Hello!</p>
+            <p>Hello!</p>
 <p>Apple's VisionOS is the first AR headset I've worn for more than a few hours, and I've been writing VisionOS apps for about a week now.</p>
 <h1 id="no-gestures">No Gestures?</h1>
 <p>So far, the thing that bothers me the most about VisionOS is the inability to use custom gestures in the main "area". The Vision Pro is mostly billed as a productivity tool, and while working in it I wanted to do hand gestures to open specific webpages or send data to some program for processing. Unfortunately, accessing hand tracking requires ARKit, which requires the app to be in an "Full Space", which closes all other apps (e.g. Safari, Macbook screen mirroring). This is intentional on Apple's part, possibly to prevent custom gestures from interfering with the system-level "Tap" and "Drag" motions.</p>
-<p class="caption"> Apple's justification </p>
-<p><img alt="Apple's justification" class="addpic" height="222" loading="lazy" src="/static/quickimmersion/apple.png" style="aspect-ratio: auto 1830 / 222;" width="1830"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> Apple's justification </figcaption>
+<img alt="Apple's justification" class="addpic" fetchpriority="high" height="222" loading="eager" src="/static/quickimmersion/apple.png" style="aspect-ratio: auto 1830 / 222;" width="1830"/></figure>
 <p>I'm not sure what privacy would be protected by restricting ARKit usage like this, but I think custom gestures would be really cool to enable spatial computing and I want to do it. What are our alternatives?</p>
 <h1 id="quick-immersion">Quick Immersion</h1>
 <p>I've been experimenting with opening a Full Space and closing it really quickly, essentially using an app's windowed version as a toggle for the app's Full Space. The Full Space and the user's workflow can then complement each other — I do some 3D modelling on my laptop's shared screen, launch my app's Full Space for life-size model viewing and tweaks, then return to my desktop with a quick gesture. Here's some demo photos.</p>
-<p class="caption"> 1. User is using another app (reading about potatoes) </p>
-<p><img alt="1. User is using another app (reading about potatoes)" class="addpic" height="2160" loading="lazy" src="/static/quickimmersion/1.jpg" style="aspect-ratio: auto 3840 / 2160;" width="3840"/></p>
-<p class="caption"> 2. User decides to go into an Immersive Space to work with a 3D asset </p>
-<p><img alt="2. User decides to go into an Immersive Space to work with a 3D asset" class="addpic" height="2160" loading="lazy" src="/static/quickimmersion/2.jpg" style="aspect-ratio: auto 3840 / 2160;" width="3840"/></p>
-<p class="caption"> 3. User spawns a cube in the Full Space. Note the Safari window has closed on the left </p>
-<p><img alt="3. User spawns a cube in the Full Space. Note the Safari window has closed on the left" class="addpic" height="2160" loading="lazy" src="/static/quickimmersion/3.jpg" style="aspect-ratio: auto 3840 / 2160;" width="3840"/></p>
-<p class="caption"> 4. Satisfied with their cube, the user performs the exit gesture </p>
-<p><img alt="4. Satisfied with their cube, the user performs the exit gesture" class="addpic" height="2160" loading="lazy" src="/static/quickimmersion/4.jpg" style="aspect-ratio: auto 3840 / 2160;" width="3840"/></p>
-<p class="caption"> 5. The previous apps return when the Full Space is closed and the user can resume their reading </p>
-<p><img alt="5. The previous apps return when the Full Space is closed and the user can resume their reading" class="addpic" height="2160" loading="lazy" src="/static/quickimmersion/5.jpg" style="aspect-ratio: auto 3840 / 2160;" width="3840"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> <ol>
+<li>User is using another app (reading about potatoes)</li>
+</ol> </figcaption>
+<img alt="User is using another app (reading about potatoes)" class="addpic" height="2160" loading="lazy" src="/static/quickimmersion/1.jpg" style="aspect-ratio: auto 3840 / 2160;" width="3840"/></figure>
+<figure class="addpic-figure"><figcaption class="caption"> <ol>
+<li>User decides to go into an Immersive Space to work with a 3D asset</li>
+</ol> </figcaption>
+<img alt="User decides to go into an Immersive Space to work with a 3D asset" class="addpic" height="2160" loading="lazy" src="/static/quickimmersion/2.jpg" style="aspect-ratio: auto 3840 / 2160;" width="3840"/></figure>
+<figure class="addpic-figure"><figcaption class="caption"> <ol>
+<li>User spawns a cube in the Full Space. Note the Safari window has closed on the left</li>
+</ol> </figcaption>
+<img alt="User spawns a cube in the Full Space. Note the Safari window has closed on the left" class="addpic" height="2160" loading="lazy" src="/static/quickimmersion/3.jpg" style="aspect-ratio: auto 3840 / 2160;" width="3840"/></figure>
+<figure class="addpic-figure"><figcaption class="caption"> <ol>
+<li>Satisfied with their cube, the user performs the exit gesture</li>
+</ol> </figcaption>
+<img alt="Satisfied with their cube, the user performs the exit gesture" class="addpic" height="2160" loading="lazy" src="/static/quickimmersion/4.jpg" style="aspect-ratio: auto 3840 / 2160;" width="3840"/></figure>
+<figure class="addpic-figure"><figcaption class="caption"> <ol>
+<li>The previous apps return when the Full Space is closed and the user can resume their reading</li>
+</ol> </figcaption>
+<img alt="The previous apps return when the Full Space is closed and the user can resume their reading" class="addpic" height="2160" loading="lazy" src="/static/quickimmersion/5.jpg" style="aspect-ratio: auto 3840 / 2160;" width="3840"/></figure>
 <p>In the past I've seen apps with an exit button to get out of the Full Space. by using a custom gesture, exiting out takes only about a second — the approximate delay when switching between desktops on the Macbook. It's been quite comfortable to use but I haven't found a really useful thing to do with it. Here's some ideas I had though:</p>
 <hr/>
 <h2 id="inventory-app">Inventory app</h2>
@@ -424,7 +443,7 @@
 <p>A classic AR use case is viewing life-scale 3D models. An engineer in the middle of PCB design can visualize several boards and connectors in the Full Space, ensuring they fit together. A designer can export their couch design halfway through the process to see how their chosen materials look in real environments, or to check if the approximate sizes make sense. </p>
 <hr/>
 <h1 id="conclusion">Conclusion</h1>
-<p>Anyway, just wanted to let y'all know that this was possible. The code is in a <a href="https://github.com/kongmunist/QuickImmersion">Github repo</a> and it does a few other things (spawning cubes that bounce around the room), but the Full Space opening/closing is simple enough that I hope you can find it. Cya! </p></body></html>
+<p>Anyway, just wanted to let y'all know that this was possible. The code is in a <a href="https://github.com/kongmunist/QuickImmersion">Github repo</a> and it does a few other things (spawning cubes that bounce around the room), but the Full Space opening/closing is simple enough that I hope you can find it. Cya! </p>
 
 
 

@@ -8,7 +8,9 @@
 <title>Body Channel Communication Tutorial Pt. 3 | Andy Kong</title>
 <meta name="description" content="Reinventing the radio and using touch as the antenna">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/bcc3/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Body Channel Communication Tutorial Pt. 3">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/bcc3_caldemosmall.png">
 <meta property="og:image:secure_url" content="https://andykong.org/static/bcc3_caldemosmall.png">
 <meta property="og:image:type" content="image/png">
+
+<meta property="og:image:width" content="1170">
+<meta property="og:image:height" content="404">
 
 <meta property="og:image:alt" content="Calendar that detects user identity through their touch">
 
@@ -46,8 +51,8 @@
           "description": "Reinventing the radio and using touch as the antenna",
           "datePublished": "2021-05-15",
           "url": "https://andykong.org/blog/bcc3/",
-          "mainEntityOfPage": "https://andykong.org/blog/bcc3/",
-          "image": "https://andykong.org/static/bcc3_caldemosmall.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/bcc3/"},
+          "image": [{"@type": "ImageObject", "caption": "Calendar that detects user identity through their touch", "height": 404, "url": "https://andykong.org/static/bcc3_caldemosmall.png", "width": 1170}, {"@type": "ImageObject", "caption": "Dense, thin groups of spikes are digital 1s, thick spikes of noise are the 60Hz leaking in to our 0 signal", "height": 666, "url": "https://andykong.org/static/bcc2_every50msIS.png", "width": 1368}, {"@type": "ImageObject", "caption": "Picture of the transmitter", "height": 1372, "url": "https://andykong.org/static/bcc3_transmitter.jpg", "width": 1928}, {"@type": "ImageObject", "caption": "Raw signal from the transmitter", "height": 621, "url": "https://andykong.org/static/bcc3_raw.jpg", "width": 563}, {"@type": "ImageObject", "caption": "Circuit for the transmitter, which is just a modulated clock signal", "height": 405, "url": "https://andykong.org/static/bcc3_transmittercircuit.jpg", "width": 643}, {"@type": "ImageObject", "caption": "Picture of the receiver", "height": 899, "url": "https://andykong.org/static/bcc3_receiver.jpg", "width": 1426}, {"@type": "ImageObject", "caption": "Circuit for the reciever, composed of the stages in the above paragraph", "height": 515, "url": "https://andykong.org/static/bcc3_receivercircuit.jpg", "width": 686}, {"@type": "ImageObject", "caption": "Raw output from the transmitter with labeled sections of the data", "height": 394, "url": "https://andykong.org/static/bcc3_transmittedraw.png", "width": 431}, {"@type": "ImageObject", "caption": "Input on the receiving side, after filtering and gain. The bits are clearly visible", "height": 825, "url": "https://andykong.org/static/bcc3_receivedraw.png", "width": 1433}],
           "keywords": "hci, bcc, microcontroller, biosig",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -322,6 +327,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -397,13 +406,13 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Body Channel Communication Tutorial Pt. 3</h1>
             <p style="font-size:0.8em;"> Published May 15, 2021</p>
 <hr>
-            <html><body><div style="font-size:.75em;"> Previous posts here: <a href="../bcc1">[Part 1]</a> and <a href="../bcc2"> [Part 2] </a> </div>
+            <div style="font-size:.75em;"> Previous posts here: <a href="../bcc1">[Part 1]</a> and <a href="../bcc2"> [Part 2] </a> </div>
 <hr/>
 <p>Hello! I have successfully implemented BCC, transmitting signals across the human body through touch alone. With the help of Sam, anything is possible. In this post I'll show you how it works, and some neat applications.</p>
 <p><br/>
 Here's a demo showing a reactive calendar. When a user touches the pad, their smart watch transmits their encoded ID to the computer. When decoded, the computer knows who is touching it, and can show that user's calendar. </p>
 <p class="caption">Calendar that detects user identity through their touch</p>
-<p><img alt="Calendar that detects user identity through their touch" height="404" loading="lazy" src="/static/bcc3_caldemosmall.png" style="aspect-ratio: auto 1170 / 404;" width="1170"/></p>
+<p><img alt="Calendar that detects user identity through their touch" fetchpriority="high" height="404" loading="eager" src="/static/bcc3_caldemosmall.png" style="aspect-ratio: auto 1170 / 404;" width="1170"/></p>
 <hr/>
 <h1 id="recap-of-what-doesnt-work">Recap of what doesn't work</h1>
 <p><a href="../bcc2">Last time</a> I showed that high frequency switching on a transmitter could be received as "spikes" of voltage on the receiver side. </p>
@@ -451,7 +460,7 @@ The receiver side swamps with 60Hz when I touch the input pin. This is both beca
 <p>The Arduino ADC is fast enough to detect bits reliably at 1kHz, but not much higher than that. I'd need a dedicated ADC and some ring-buffer in software to get a higher bitrate. But honestly, I can't imagine the someone's ID being longer than a kilobyte or so, even if encrypted. that's a lot of bits!</p>
 <h3>Cool factor</h3>
 <p>It's dope that the hardware is so simple. One microcontroller, an op amp, and some passives, and your devices can detect not only touch but also WHO touched it. Very powerful, and quite simple to add to a smartwatch *hint hint wink wink*.</p>
-<p>If you have questions about implementing this yourself, reach out via email or Twitter. BCC has some dope applications, and I'd love to create more demos using it. </p></body></html>
+<p>If you have questions about implementing this yourself, reach out via email or Twitter. BCC has some dope applications, and I'd love to create more demos using it. </p>
 
 
 

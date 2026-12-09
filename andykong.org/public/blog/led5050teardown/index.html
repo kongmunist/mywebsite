@@ -8,16 +8,21 @@
 <title>5050 LED Strip Teardown | Andy Kong</title>
 <meta name="description" content="Repurposing an LED light strip controller and power supply">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/led5050teardown/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="5050 LED Strip Teardown">
 <meta property="og:description" content="Repurposing an LED light strip controller and power supply">
 <meta property="og:url" content="https://andykong.org/blog/led5050teardown/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/led5050_lit.png">
-<meta property="og:image:secure_url" content="https://andykong.org/static/led5050_lit.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://andykong.org/static/og/led5050_lit-79bdb34d.jpg">
+<meta property="og:image:secure_url" content="https://andykong.org/static/og/led5050_lit-79bdb34d.jpg">
+<meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="842">
+<meta property="og:image:height" content="520">
 
 <meta property="og:image:alt" content="Let there be light">
 
@@ -33,7 +38,7 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="5050 LED Strip Teardown">
 <meta name="twitter:description" content="Repurposing an LED light strip controller and power supply">
-<meta name="twitter:image" content="https://andykong.org/static/led5050_lit.png">
+<meta name="twitter:image" content="https://andykong.org/static/og/led5050_lit-79bdb34d.jpg">
 <meta name="twitter:image:alt" content="Let there be light">
 
     
@@ -45,8 +50,8 @@
           "description": "Repurposing an LED light strip controller and power supply",
           "datePublished": "2021-02-20",
           "url": "https://andykong.org/blog/led5050teardown/",
-          "mainEntityOfPage": "https://andykong.org/blog/led5050teardown/",
-          "image": "https://andykong.org/static/led5050_lit.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/led5050teardown/"},
+          "image": [{"@type": "ImageObject", "caption": "Let there be light", "height": 520, "url": "https://andykong.org/static/led5050_lit.png", "width": 842}, {"@type": "ImageObject", "caption": "Unlit reel on my desk. Comes with backing and a nice rubber-y cover.", "height": 903, "url": "https://andykong.org/static/led5050_reel.jpg", "width": 1210}, {"@type": "ImageObject", "caption": "Power supply for the LED lights", "height": 1199, "url": "https://andykong.org/static/led5050_powersupply.jpg", "width": 2016}, {"@type": "ImageObject", "caption": "Controlling board for the LED light strip. Was previously just dangling in the power brick...", "height": 956, "url": "https://andykong.org/static/led5050_controlboard.jpg", "width": 1468}],
           "keywords": "LEDs, teardown, electronics",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -321,6 +326,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -396,9 +405,9 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">5050 LED Strip Teardown</h1>
             <p style="font-size:0.8em;"> Published February 20, 2021</p>
 <hr>
-            <html><body><p>Hello! I purchased some LED strips off Amazon. I've always wanted some more lighting, but more importantly, I also wanted to set up some interactive visuals in my room! </p>
+            <p>Hello! I purchased some LED strips off Amazon. I've always wanted some more lighting, but more importantly, I also wanted to set up some interactive visuals in my room! </p>
 <p class="caption">Let there be light</p>
-<p><img alt="Let there be light" height="520" loading="lazy" src="/static/led5050_lit.png" style="aspect-ratio: auto 842 / 520;" width="842"/></p>
+<p><img alt="Let there be light" fetchpriority="high" height="520" loading="eager" src="/static/led5050_lit.png" style="aspect-ratio: auto 842 / 520;" width="842"/></p>
 <p>Ideally, I'd create a few scripts that allow users to control the light strip in fun ways. For instance, I wanted to add an encoder dial that would control the position of a single LED, and then when turned, it would just move around strip in a big circle. Or a visual doorknob that would flash when pressed, so I could respond to people outside my door while listening to music. Or a clock that fills up or drains the LED strip as the day progresses, a visual indicator of daylight running out. There's a lot of ideas here.</p>
 <p>Anyway, the first step is to purchase a sufficiently long LED strip off Amazon. I measured my room, and need about 50 feet of lights to go all the way around. </p>
 <p>Buyer beware here, if the item description does not mention "chase effect" and is really cheap, it probably doesn't have individually addressable LEDs. They're referred to as 5050 LEDs, and instead of 3 wires have 4 wires — 12 V, R, G and B. Not sure why it's inverted like that. So since the strip is only addressable as a whole, I can't do the knob thing, but I can do some more fun things that I had planned.</p>
@@ -414,13 +423,13 @@
 <p>I couldn't find the transistor number online (X0GA 25), but if you apply 4V to the bottom-right pin of the SOT package, it lights. Good enough for me. I may also just turn all the transistors on and then put my own transistors on the output line.</p>
 <p class="caption">Controlling board for the LED light strip. Was previously just dangling in the power brick...</p>
 <p><img alt="Controlling board for the LED light strip. Was previously just dangling in the power brick..." height="956" loading="lazy" src="/static/led5050_controlboard.jpg" style="aspect-ratio: auto 1468 / 956;" width="1468"/></p>
-<p>Looks good. Next step, find a 5V microcontroller and hook it up! We'll see how hard the controls are, depending on the voltage-to-brightness conversion on the transistor.</p></body></html>
+<p>Looks good. Next step, find a 5V microcontroller and hook it up! We'll see how hard the controls are, depending on the voltage-to-brightness conversion on the transistor.</p>
 
 
 
     
         <p style="line-height:250%;">
-        <a class="btn btn-info" href="/tagged/LEDs/">LEDs</a>
+        <a class="btn btn-info" href="/tagged/leds/">LEDs</a>
 
         
             <a class="btn btn-info" href="/tagged/teardown/">teardown</a>

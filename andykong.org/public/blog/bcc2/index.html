@@ -8,16 +8,21 @@
 <title>Body Channel Communication Tutorial Pt. 2 | Andy Kong</title>
 <meta name="description" content="Look Ma, no shared ground!">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/bcc2/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Body Channel Communication Tutorial Pt. 2">
 <meta property="og:description" content="Look Ma, no shared ground!">
 <meta property="og:url" content="https://andykong.org/blog/bcc2/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/bcc1_connectedground.jpg">
-<meta property="og:image:secure_url" content="https://andykong.org/static/bcc1_connectedground.jpg">
+<meta property="og:image" content="https://andykong.org/static/og/bcc1_connectedground-cfb90cb2.jpg">
+<meta property="og:image:secure_url" content="https://andykong.org/static/og/bcc1_connectedground-cfb90cb2.jpg">
 <meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="716">
 
 <meta property="og:image:alt" content="Shared ground BCC setup from last post">
 
@@ -34,7 +39,7 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="Body Channel Communication Tutorial Pt. 2">
 <meta name="twitter:description" content="Look Ma, no shared ground!">
-<meta name="twitter:image" content="https://andykong.org/static/bcc1_connectedground.jpg">
+<meta name="twitter:image" content="https://andykong.org/static/og/bcc1_connectedground-cfb90cb2.jpg">
 <meta name="twitter:image:alt" content="Shared ground BCC setup from last post">
 
     
@@ -46,8 +51,8 @@
           "description": "Look Ma, no shared ground!",
           "datePublished": "2021-04-27",
           "url": "https://andykong.org/blog/bcc2/",
-          "mainEntityOfPage": "https://andykong.org/blog/bcc2/",
-          "image": "https://andykong.org/static/bcc1_connectedground.jpg",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/bcc2/"},
+          "image": [{"@type": "ImageObject", "caption": "Shared ground BCC setup from last post", "height": 922, "url": "https://andykong.org/static/bcc1_connectedground.jpg", "width": 1545}, {"@type": "ImageObject", "caption": "Graph of serial plotter. The little solid spikes are 60Hz noise, and the denser, thin spikes are periods of transmission.", "height": 666, "url": "https://andykong.org/static/bcc2_every50msIS.png", "width": 1368}, {"@type": "ImageObject", "caption": "Receiver readings. Spikes are 1s, and flat bits are 0s. Note the lack of 60Hz noise: when it\u0027s flat, it\u0027s flat.", "height": 658, "url": "https://andykong.org/static/bcc2_everyhalfsecondIR.png", "width": 1361}, {"@type": "ImageObject", "caption": "Receiver readings when touching through in-line capacitor", "height": 653, "url": "https://andykong.org/static/bcc2_withinlinecapIR.png", "width": 1370}, {"@type": "ImageObject", "caption": "Receiver readings when touching analog pin directly", "height": 662, "url": "https://andykong.org/static/bcc2_withoutinlinecapIR.png", "width": 1368}, {"@type": "ImageObject", "caption": "Short-term moving average", "height": 660, "url": "https://andykong.org/static/bcc2_withsmoothingIR.png", "width": 1365}, {"@type": "ImageObject", "caption": "Boolean filter of (num samples \u003e 100) \u003e 5", "height": 655, "url": "https://andykong.org/static/bcc2_countingfilterIS.png", "width": 1366}, {"@type": "ImageObject", "caption": "50Hz train of pulses transferring between the transmitter and reciever", "height": 658, "url": "https://andykong.org/static/bcc2_every10msIR.png", "width": 1363}],
           "keywords": "hci, bcc, microcontroller, biosig",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -322,6 +327,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -397,12 +406,12 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Body Channel Communication Tutorial Pt. 2</h1>
             <p style="font-size:0.8em;"> Published April 27, 2021</p>
 <hr>
-            <html><body><p>Continuing from <a href="../bcc1">last time</a>, I'm trying to make our body channel communication system work without requiring a shared ground between the two devices. And I got it working in a very bootstrapped way, which may be usable for our class demo. Read on for more!</p>
+            <p>Continuing from <a href="../bcc1">last time</a>, I'm trying to make our body channel communication system work without requiring a shared ground between the two devices. And I got it working in a very bootstrapped way, which may be usable for our class demo. Read on for more!</p>
 <hr/>
 <h1 id="recap">Recap</h1>
 <p>You may remember my two-Arduino setup from last time, using one as a transmitter and the other as a receiver. Ideally you'd want either uC to work for both functions, but that's easily tackled later. The previous setup utilized the shared ground of my computer's chassis to transmit signal reliably. I also showed some experiments I tried without shared ground, and they didn't work as well. The signals sent without shared ground had a lot of 60Hz noise, and the added signal square wave signal swamped the ADC's input range. </p>
 <p class="caption">Shared ground BCC setup from last post</p>
-<p><img alt="Shared ground BCC setup from last post" height="922" loading="lazy" src="/static/bcc1_connectedground.jpg" style="aspect-ratio: auto 1545 / 922;" width="1545"/></p>
+<p><img alt="Shared ground BCC setup from last post" fetchpriority="high" height="922" loading="eager" src="/static/bcc1_connectedground.jpg" style="aspect-ratio: auto 1545 / 922;" width="1545"/></p>
 <hr/>
 <h1 id="propagating-higher-frequency-signals-without-a-ground">Propagating higher frequency signals without a ground</h1>
 <p>Since it's impossible to transmit a voltage with one wire (a potential difference inherently relies on having two "wires"), I decided to fake a radio transmitter. Because the capacitance of the body has decreased impedance for higher frequencies, signals can couple through the body better at higher frequencies. Last time, I used frequencies under 1kHz because I wanted to be able to see it on the serial plotter. No longer!</p>
@@ -438,7 +447,7 @@
 <p class="caption">50Hz train of pulses transferring between the transmitter and reciever</p>
 <p><img alt="50Hz train of pulses transferring between the transmitter and reciever" height="658" loading="lazy" src="/static/bcc2_every10msIR.png" style="aspect-ratio: auto 1363 / 658;" width="1363"/></p>
 <h1 id="conclusion-and-next-steps">Conclusion and next steps</h1>
-<p>I just want to make it clear, this method sucks. It's really hacky, and the receiver needs to have a much better and faster analog-to-digital converter for it to properly receive the spikes. I'm trying it out with a better microcontroller soon, and we'll see if the spikes can be made even tighter. I want a data rate of at least 1000 bits/sec, and it would be <em>amazing</em> to hit 40 kilobits/sec since that's a typical RFID data transfer rate. But at least it works without a shared ground now!</p></body></html>
+<p>I just want to make it clear, this method sucks. It's really hacky, and the receiver needs to have a much better and faster analog-to-digital converter for it to properly receive the spikes. I'm trying it out with a better microcontroller soon, and we'll see if the spikes can be made even tighter. I want a data rate of at least 1000 bits/sec, and it would be <em>amazing</em> to hit 40 kilobits/sec since that's a typical RFID data transfer rate. But at least it works without a shared ground now!</p>
 
 
 

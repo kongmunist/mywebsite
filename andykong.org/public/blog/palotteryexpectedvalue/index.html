@@ -8,7 +8,9 @@
 <title>Calculating the expected value of the PA scratch offs | Andy Kong</title>
 <meta name="description" content="It&#39;s ok, all proceeds pay for the benefits of older residents of Pennsylvania">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/palotteryexpectedvalue/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Calculating the expected value of the PA scratch offs">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/palotterychances.png">
 <meta property="og:image:secure_url" content="https://andykong.org/static/palotterychances.png">
 <meta property="og:image:type" content="image/png">
+
+<meta property="og:image:width" content="461">
+<meta property="og:image:height" content="747">
 
 <meta property="og:image:alt" content="An example &#34;Chances of Winning&#34; pdf from a real active game in PA as of 2/4/21">
 
@@ -45,8 +50,8 @@
           "description": "It\u0027s ok, all proceeds pay for the benefits of older residents of Pennsylvania",
           "datePublished": "2021-02-04",
           "url": "https://andykong.org/blog/palotteryexpectedvalue/",
-          "mainEntityOfPage": "https://andykong.org/blog/palotteryexpectedvalue/",
-          "image": "https://andykong.org/static/palotterychances.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/palotteryexpectedvalue/"},
+          "image": [{"@type": "ImageObject", "caption": "An example \"Chances of Winning\" pdf from a real active game in PA as of 2/4/21", "height": 747, "url": "https://andykong.org/static/palotterychances.png", "width": 461}],
           "keywords": "lottery, wasteofmoney, probability",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -321,6 +326,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -396,11 +405,11 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Calculating the expected value of the PA scratch offs</h1>
             <p style="font-size:0.8em;"> Published February 4, 2021</p>
 <hr>
-            <html><body><p>Hi! Yesterday I had a dream where I won a math prize (unlikely) and received a prize of 200 million dollars (even more unlikely). I then woke up, and decided that I needed to lose 20 dollars immediately on the Pennsylvania lottery (I think the odds of this one are the most unlikely out of all three occurences). </p>
+            <p>Hi! Yesterday I had a dream where I won a math prize (unlikely) and received a prize of 200 million dollars (even more unlikely). I then woke up, and decided that I needed to lose 20 dollars immediately on the Pennsylvania lottery (I think the odds of this one are the most unlikely out of all three occurences). </p>
 <p>After getting a bunch of scratch off dust all over my bedroom carpet, I ended up $20 poorer, and decided to calculate the expected value of each game I played. The <a href="https://www.palottery.state.pa.us/Scratch-Offs/Active-Games.aspx">website</a> lists the chances of winning at all (usually around 1:3 to 1:5), then also has a pdf in each page that lists "Chances of Winning" for that game in particular. </p>
 <p>A brief aside, some lotteries will show your odds instead of chances. This is SIGNIFICANTLY different. Odds are wins:losses, instead of wins/(wins+losses), which in this case would change 1:3 to 1/4. </p>
 <p class="caption">An example "Chances of Winning" pdf from a real active game in PA as of 2/4/21</p>
-<p><img alt='An example "Chances of Winning" pdf from a real active game in PA as of 2/4/21' height="747" loading="lazy" src="/static/palotterychances.png" style="aspect-ratio: auto 461 / 747;" width="461"/></p>
+<p><img alt='An example "Chances of Winning" pdf from a real active game in PA as of 2/4/21' fetchpriority="high" height="747" loading="eager" src="/static/palotterychances.png" style="aspect-ratio: auto 461 / 747;" width="461"/></p>
 <p>PA Lottery offers scratch-offs that cost 1, 2, 3, 5, 10, 20, and 30 dollars. I took the most recent game of each value, and added up the expected values (prize amount * probability of winning prize). I know it doesn't generalize well since I'm only using one of each cost level, but YOU try to scrape a PDF with variable rows. Have fun with that. This data was collected on 2/3/21 from the <a href="https://www.palottery.state.pa.us/Scratch-Offs/Active-Games.aspx">PA Lottery site</a>.</p>
 <style type="text/css">
 .tg  {border-collapse:collapse;border-spacing:0;margin-left: auto; margin-right: auto;}
@@ -474,7 +483,7 @@
 </table>
 <p><br/></p>
 <p>Results seem as expected, the more you pay, the less you lose proportionally, though not in raw cash. And, of course, house always wins. The calculated chances also reflect this, with the $30 dollar games offering the highest chances of winning anything. </p>
-<p>Weirdly enough, it seems that the loss from $1 games is the same as loss from $5 games, which makes you feel like you should buy 5x 1$ games instead of 1x 5$ game. Whatever gets you going, I guess. You lose money either way.</p></body></html>
+<p>Weirdly enough, it seems that the loss from $1 games is the same as loss from $5 games, which makes you feel like you should buy 5x 1$ games instead of 1x 5$ game. Whatever gets you going, I guess. You lose money either way.</p>
 
 
 

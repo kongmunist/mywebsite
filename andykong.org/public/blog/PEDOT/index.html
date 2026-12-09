@@ -8,16 +8,21 @@
 <title>Everything I Know About PEDOT:PSS | Andy Kong</title>
 <meta name="description" content="For now...">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/PEDOT/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Everything I Know About PEDOT:PSS">
 <meta property="og:description" content="For now...">
 <meta property="og:url" content="https://andykong.org/blog/PEDOT/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/pedot_EGoverDEG.png">
-<meta property="og:image:secure_url" content="https://andykong.org/static/pedot_EGoverDEG.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://andykong.org/static/og/pedot_EGoverDEG-b91468b9.jpg">
+<meta property="og:image:secure_url" content="https://andykong.org/static/og/pedot_EGoverDEG-b91468b9.jpg">
+<meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="923">
+<meta property="og:image:height" content="589">
 
 <meta property="og:image:alt" content="Ethylene Glycol &gt; Diethylene Glycol">
 
@@ -31,7 +36,7 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="Everything I Know About PEDOT:PSS">
 <meta name="twitter:description" content="For now...">
-<meta name="twitter:image" content="https://andykong.org/static/pedot_EGoverDEG.png">
+<meta name="twitter:image" content="https://andykong.org/static/og/pedot_EGoverDEG-b91468b9.jpg">
 <meta name="twitter:image:alt" content="Ethylene Glycol &gt; Diethylene Glycol">
 
     
@@ -43,8 +48,8 @@
           "description": "For now...",
           "datePublished": "2021-08-05",
           "url": "https://andykong.org/blog/PEDOT/",
-          "mainEntityOfPage": "https://andykong.org/blog/PEDOT/",
-          "image": "https://andykong.org/static/pedot_EGoverDEG.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/PEDOT/"},
+          "image": [{"@type": "ImageObject", "caption": "Ethylene Glycol \u003e Diethylene Glycol", "height": 589, "url": "https://andykong.org/static/pedot_EGoverDEG.png", "width": 923}],
           "keywords": "knowledge",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -319,6 +324,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -394,7 +403,7 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Everything I Know About PEDOT:PSS</h1>
             <p style="font-size:0.8em;"> Published August 5, 2021</p>
 <hr>
-            <html><body><p>I've been reading about PEDOT, which is a conductive polymer. </p>
+            <p>I've been reading about PEDOT, which is a conductive polymer. </p>
 <p>I first heard about its use in making flexible, tissue-conforming electrodes for EMG and EEG, but it is apparently good for making electro-osmotic devices as well (as well as a whole host of other things).</p>
 <h2 id="conductivity">Conductivity</h2>
 <p>The conductivity is quite good relative to other organic polymers, with several papers reaching a sheet resistance of 20Ω/sq <a href="https://sci-hub.st/10.1016/j.orgel.2019.105451">[1]</a><a href="https://sci-hub.st/10.1002/elps.201000617">[2]</a>. Compare this to a 1oz sheet of copper's sheet resistance of 0.5Ω/sq, and it's about the resistivity of titanium or lead. Raw PEDOT:PSS is something like 100kΩ/sq, so the dopants are really necessary.</p>
@@ -412,9 +421,9 @@
 <li>Maybe since propylene glycol is even less poisonous than that, use it instead? It seems to work for conductvity if you soak PEDOT in it after drying it. </li>
 </ol>
 <p class="caption">Ethylene Glycol &gt; Diethylene Glycol</p>
-<p><img alt="Ethylene Glycol &gt; Diethylene Glycol" height="589" loading="lazy" src="/static/pedot_EGoverDEG.png" style="aspect-ratio: auto 923 / 589;" width="923"/></p>
+<p><img alt="Ethylene Glycol &gt; Diethylene Glycol" fetchpriority="high" height="589" loading="eager" src="/static/pedot_EGoverDEG.png" style="aspect-ratio: auto 923 / 589;" width="923"/></p>
 <h2 id="conclusions">Conclusions</h2>
-<p>Ok so it's not much, but I hope it gives you some good leads. </p></body></html>
+<p>Ok so it's not much, but I hope it gives you some good leads. </p>
 
 
 

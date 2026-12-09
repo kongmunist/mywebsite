@@ -10,7 +10,7 @@ A friend and I decided it'd be fun to do a real-time video art project that we c
 
 [Demo here!](https://karan-ahuja.com/fun_projects/eyecatcher/) [[Mirror]](https://eyecatcher.netlify.app/)
 
-<img class="d-block mx-auto" src="{{ url_for('static',filename='eyecatchergif.gif') }}"/>
+<img class="d-block mx-auto" src="{{ url_for('static',filename='eyecatchergif.gif') }}" alt="EyeCatcher real-time head-tracked 3D triple-torus rotating with viewer movement using Three.js and MediaPipe FaceMesh"/>
 
 
 ### Technical Implementation

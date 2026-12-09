@@ -8,16 +8,21 @@
 <title>Fast-charging capacitors | Andy Kong</title>
 <meta name="description" content="Who has time for 5RC?">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/superchargingcaps/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Fast-charging capacitors">
 <meta property="og:description" content="Who has time for 5RC?">
 <meta property="og:url" content="https://andykong.org/blog/superchargingcaps/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/sc1_setup.jpg">
-<meta property="og:image:secure_url" content="https://andykong.org/static/sc1_setup.jpg">
+<meta property="og:image" content="https://andykong.org/static/og/sc1_setup-539ee735.jpg">
+<meta property="og:image:secure_url" content="https://andykong.org/static/og/sc1_setup-539ee735.jpg">
 <meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="900">
 
 <meta property="og:image:alt" content="Arduino-enabled fast off switch">
 
@@ -31,7 +36,7 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="Fast-charging capacitors">
 <meta name="twitter:description" content="Who has time for 5RC?">
-<meta name="twitter:image" content="https://andykong.org/static/sc1_setup.jpg">
+<meta name="twitter:image" content="https://andykong.org/static/og/sc1_setup-539ee735.jpg">
 <meta name="twitter:image:alt" content="Arduino-enabled fast off switch">
 
     
@@ -43,8 +48,8 @@
           "description": "Who has time for 5RC?",
           "datePublished": "2021-08-09",
           "url": "https://andykong.org/blog/superchargingcaps/",
-          "mainEntityOfPage": "https://andykong.org/blog/superchargingcaps/",
-          "image": "https://andykong.org/static/sc1_setup.jpg",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/superchargingcaps/"},
+          "image": [{"@type": "ImageObject", "caption": "Arduino-enabled fast off switch", "height": 907, "url": "https://andykong.org/static/sc1_setup.jpg", "width": 1210}, {"@type": "ImageObject", "caption": "Charging with 5V", "height": 424, "url": "https://andykong.org/static/sc1_chargeto4with5.jpg", "width": 560}, {"@type": "ImageObject", "caption": "Charging with 10V", "height": 427, "url": "https://andykong.org/static/sc1_chargeto4with10.jpg", "width": 608}, {"@type": "ImageObject", "caption": "Charging with 20V", "height": 452, "url": "https://andykong.org/static/sc1_chargeto4with20.jpg", "width": 604}, {"@type": "ImageObject", "caption": "Charging with 30V", "height": 402, "url": "https://andykong.org/static/sc1_chargeto4with30.jpg", "width": 544}, {"@type": "ImageObject", "caption": "Capacitor voltage after some time t, charging with a voltage Vsource", "height": 65, "url": "https://andykong.org/static/sc1_chargeVeq.png", "width": 349}, {"@type": "ImageObject", "caption": "Above equation solved for time t", "height": 113, "url": "https://andykong.org/static/sc1_chargeTeq.png", "width": 438}],
           "keywords": "electronics",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -319,6 +324,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -394,14 +403,14 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Fast-charging capacitors</h1>
             <p style="font-size:0.8em;"> Published August 9, 2021</p>
 <hr>
-            <html><body><p>I recently thought about a way to charge capacitors really quickly. </p>
+            <p>I recently thought about a way to charge capacitors really quickly. </p>
 <p>If you think about it, capacitors are sort of like buckets that you can fill with electrons. Their peak level is their voltage rating, and if you keep filling them they explode. Usually this means you only charge capacitors using a voltage less than or equal to their max voltage, to avoid the explosion.</p>
 <p>But! This method sucks, and it's slow. As your cap fills up, the voltage difference between your source and the capacitor goes down, which makes your charging current go down too. Diminishing returns means that really big capacitors can take several seconds to charge up to a desired voltage. </p>
 <h1 id="better-method">Better method</h1>
 <p>Ideally, we'd use some massive voltage source for charging, and then turn it off immediately when our capacitor hits the final voltage. We only use the previous method because we humans have slow reaction times, and can't turn off the voltage source quickly enough to avoid a potential capacitor explosion.</p>
 <p>But I'm <em>pretty sure</em> we've invented faster voltage switches than the human hand.</p>
 <h1 id="enter-the-humble-microcontroller">Enter, the humble microcontroller</h1>
-<p><img alt="Arduino-enabled fast off switch" height="907" loading="lazy" src="/static/sc1_setup.jpg" style="aspect-ratio: auto 1210 / 907;" width="1210"/></p>
+<p><img alt="Arduino-enabled fast off switch" fetchpriority="high" height="907" loading="eager" src="/static/sc1_setup.jpg" style="aspect-ratio: auto 1210 / 907;" width="1210"/></p>
 <p>All I did was connect an Arduino-controlled MOSFET to a 2200µF capacitor. The Arduino reads the voltage of the capacitor, and shuts off the MOSFET when the voltage gets past our set point (4V). I used 5V, 10V, 20V, and 30V for charging. Here's how long each one took:</p>
 <p class="caption">Charging with 5V</p>
 <p><img alt="Charging with 5V" height="424" loading="lazy" src="/static/sc1_chargeto4with5.jpg" style="aspect-ratio: auto 560 / 424;" width="560"/></p>
@@ -470,7 +479,7 @@
 <h1 id="head-fake">Head Fake</h1>
 <p>This post is actually about supercapacitors. Why go through the trouble to find a high current 3V source when you could just use any old voltage source and turn it off in time? </p>
 <p>Hell, for a large supercap, it'd charge slowly enough that you could probably disconnect it yourself. Just make sure you don't exceed your source or capacitor's current limit. I AM NOT RESPONSIBLE FOR BURNT CAPACITORS / FINGERS / HOUSES. </p>
-<p>Be safe. Cya around!</p></body></html>
+<p>Be safe. Cya around!</p>
 
 
 

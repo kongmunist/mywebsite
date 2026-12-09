@@ -8,18 +8,23 @@
 <title>Digital Holograms | Andy Kong</title>
 <meta name="description" content="Displaying 3D images on a 2D computer screen">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/digitalholo1/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Digital Holograms">
 <meta property="og:description" content="Displaying 3D images on a 2D computer screen">
 <meta property="og:url" content="https://andykong.org/blog/digitalholo1/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/digitalholocube.png">
-<meta property="og:image:secure_url" content="https://andykong.org/static/digitalholocube.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://andykong.org/static/og/digitalholocube-f6b20565.jpg">
+<meta property="og:image:secure_url" content="https://andykong.org/static/og/digitalholocube-f6b20565.jpg">
+<meta property="og:image:type" content="image/jpeg">
 
-<meta property="og:image:alt" content="Digital Holograms">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="482">
+
+<meta property="og:image:alt" content="Illustration of a holographic cube shifting perspective from left and right viewing angles">
 
 <meta property="article:published_time" content="2020-06-18">
 <meta property="article:author" content="https://andykong.org/">
@@ -31,8 +36,8 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="Digital Holograms">
 <meta name="twitter:description" content="Displaying 3D images on a 2D computer screen">
-<meta name="twitter:image" content="https://andykong.org/static/digitalholocube.png">
-<meta name="twitter:image:alt" content="Digital Holograms">
+<meta name="twitter:image" content="https://andykong.org/static/og/digitalholocube-f6b20565.jpg">
+<meta name="twitter:image:alt" content="Illustration of a holographic cube shifting perspective from left and right viewing angles">
 
     
         <script type="application/ld+json">
@@ -43,8 +48,8 @@
           "description": "Displaying 3D images on a 2D computer screen",
           "datePublished": "2020-06-18",
           "url": "https://andykong.org/blog/digitalholo1/",
-          "mainEntityOfPage": "https://andykong.org/blog/digitalholo1/",
-          "image": "https://andykong.org/static/digitalholocube.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/digitalholo1/"},
+          "image": [{"@type": "ImageObject", "caption": "Illustration of a holographic cube shifting perspective from left and right viewing angles", "height": 543, "url": "https://andykong.org/static/digitalholocube.png", "width": 1351}],
           "keywords": "projectlog",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -319,6 +324,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -394,13 +403,13 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Digital Holograms</h1>
             <p style="font-size:0.8em;"> Published June 18, 2020</p>
 <hr>
-            <html><body><p>I was reading about holograms and realized that I could emulate it on a computer. Basically, screen objects don't shift perspective like real objects do (showing a different side when you look from the left vs. right, etc.) </p>
-<p><img class="d-block mx-auto" loading="lazy" src="/static/digitalholocube.png" style="aspect-ratio: auto 1351 / 543;" width="400"/></p>
+            <p>I was reading about holograms and realized that I could emulate it on a computer. Basically, screen objects don't shift perspective like real objects do (showing a different side when you look from the left vs. right, etc.) </p>
+<p><img alt="Illustration of a holographic cube shifting perspective from left and right viewing angles" class="d-block mx-auto" fetchpriority="high" loading="eager" src="/static/digitalholocube.png" style="aspect-ratio: auto 1351 / 543;" width="400"/></p>
 <p class="caption">[image credit](https://light2015blogdotorg.wordpress.com/2015/11/05/holography-art-with-light/)</p>
 <p>However, with head tracking, the computer can compute what new angle your eyes are looking from and recalculate the image view. This can be used for looking at CAD models, or on websites for a more 3D experience, or for hiding information on the sides of a usually unviewable object (like a scavenger hunt or something), or creating a head whose eyes literally follow you around. </p>
 <p>I made a little demo of this, and I'm going to do some more work with eye tracking in-browser soon. I know this concept has been done before, just not with a computer's built-in webcam.</p>
 <blockquote class="twitter-tweet"><p dir="ltr" lang="en">Hologram displayed on flat computer screen <a href="https://t.co/efOuGUr61W">pic.twitter.com/efOuGUr61W</a></p>— Andy (@redlightguru) <a href="https://twitter.com/redlightguru/status/1271007318927241216?ref_src=twsrc%5Etfw">June 11, 2020</a></blockquote>
-<script async="" charset="utf-8" src="https://platform.twitter.com/widgets.js"></script></body></html>
+<script async="" charset="utf-8" src="https://platform.twitter.com/widgets.js"></script>
 
 
 

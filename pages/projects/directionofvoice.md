@@ -11,7 +11,7 @@ description: A novel method for estimating speaker head direction from a single 
 	Direction-of-Voice (DoV) Estimation for Intuitive Speech Interaction with Smart Device Ecosystems
 	<a href="{{ url_for('static',filename='dov.pdf') }}" target="_blank">(PDF)</a> 
 </h3>
-<img style="margin-top:10px;" class="d-block mx-auto" src="{{ url_for('static',filename='dov_hero.png') }}"/>
+<img style="margin-top:10px;" class="d-block mx-auto" src="{{ url_for('static',filename='dov_hero.png') }}" alt="Direction-of-Voice (DoV) paper hero figure showing speaker head orientation estimation from a single microphone array"/>
 <hr>
 
 Welcome to my first paper! 

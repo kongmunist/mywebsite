@@ -8,7 +8,9 @@
 <title>Speed Check | Andy Kong</title>
 <meta name="description" content="What&#39;s the fastest way to record a stream of strings in Python?">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/speedcheckwritingstrings/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Speed Check">
@@ -19,7 +21,10 @@
 <meta property="og:image:secure_url" content="https://andykong.org/static/speedcheckStringWrite.png">
 <meta property="og:image:type" content="image/png">
 
-<meta property="og:image:alt" content="Speed Check">
+<meta property="og:image:width" content="282">
+<meta property="og:image:height" content="186">
+
+<meta property="og:image:alt" content="Python string-recording benchmark results comparing preallocated list assignment, list append, and file writing across 10,000 strings">
 
 <meta property="article:published_time" content="2020-05-10">
 <meta property="article:author" content="https://andykong.org/">
@@ -33,7 +38,7 @@
 <meta name="twitter:title" content="Speed Check">
 <meta name="twitter:description" content="What&#39;s the fastest way to record a stream of strings in Python?">
 <meta name="twitter:image" content="https://andykong.org/static/speedcheckStringWrite.png">
-<meta name="twitter:image:alt" content="Speed Check">
+<meta name="twitter:image:alt" content="Python string-recording benchmark results comparing preallocated list assignment, list append, and file writing across 10,000 strings">
 
     
         <script type="application/ld+json">
@@ -44,8 +49,8 @@
           "description": "What\u0027s the fastest way to record a stream of strings in Python?",
           "datePublished": "2020-05-10",
           "url": "https://andykong.org/blog/speedcheckwritingstrings/",
-          "mainEntityOfPage": "https://andykong.org/blog/speedcheckwritingstrings/",
-          "image": "https://andykong.org/static/speedcheckStringWrite.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/speedcheckwritingstrings/"},
+          "image": [{"@type": "ImageObject", "caption": "Python string-recording benchmark results comparing preallocated list assignment, list append, and file writing across 10,000 strings", "height": 186, "url": "https://andykong.org/static/speedcheckStringWrite.png", "width": 282}],
           "keywords": "projectlog, speedcheck",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -320,6 +325,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -395,12 +404,12 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Speed Check</h1>
             <p style="font-size:0.8em;"> Published May 10, 2020</p>
 <hr>
-            <html><body><p>I'm trying to record a stream of string data coming from a Teensy microcontroller over USB Serial. I chose a high baud rate so I can transfer and save the data quickly, but I don't want to drop any elements from the stream while I'm trying to write it down. So I wrote a little test script to see which method is fastest. </p>
+            <p>I'm trying to record a stream of string data coming from a Teensy microcontroller over USB Serial. I chose a high baud rate so I can transfer and save the data quickly, but I don't want to drop any elements from the stream while I'm trying to write it down. So I wrote a little test script to see which method is fastest. </p>
 <h3>Results</h3>
 <p>For each method, I wrote the string "yaga," 10,000 times. </p>
 <p>Setting elements of a prealloc'd Python list works the fastest. I thought writing to a file would take less time, but it's actually around 3x slower. Python append works pretty fast too, but has the overhead of a list of changing size</p>
-<p><img class="d-block mx-auto" loading="lazy" src="/static/speedcheckStringWrite.png" style="aspect-ratio: auto 282 / 186;" width="400"/></p>
-<p><a href="/static/speedcheckStringWrite.py">Link to code</a> </p></body></html>
+<p><img alt="Python string-recording benchmark results comparing preallocated list assignment, list append, and file writing across 10,000 strings" class="d-block mx-auto" fetchpriority="high" loading="eager" src="/static/speedcheckStringWrite.png" style="aspect-ratio: auto 282 / 186;" width="400"/></p>
+<p><a href="/static/speedcheckStringWrite.py">Link to code</a> </p>
 
 
 

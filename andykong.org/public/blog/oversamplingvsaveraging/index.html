@@ -8,7 +8,9 @@
 <title>Oversampling vs. Averaging for Noise Reduction | Andy Kong</title>
 <meta name="description" content="Spoiler: always oversample.">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/oversamplingvsaveraging/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Oversampling vs. Averaging for Noise Reduction">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/ovacombined.png">
 <meta property="og:image:secure_url" content="https://andykong.org/static/ovacombined.png">
 <meta property="og:image:type" content="image/png">
+
+<meta property="og:image:width" content="1126">
+<meta property="og:image:height" content="527">
 
 <meta property="og:image:alt" content="Graph of the original and corrupted signal. Orange is the original">
 
@@ -44,8 +49,8 @@
           "description": "Spoiler: always oversample.",
           "datePublished": "2021-01-24",
           "url": "https://andykong.org/blog/oversamplingvsaveraging/",
-          "mainEntityOfPage": "https://andykong.org/blog/oversamplingvsaveraging/",
-          "image": "https://andykong.org/static/ovacombined.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/oversamplingvsaveraging/"},
+          "image": [{"@type": "ImageObject", "caption": "Graph of the original and corrupted signal. Orange is the original", "height": 527, "url": "https://andykong.org/static/ovacombined.png", "width": 1126}, {"@type": "ImageObject", "caption": "Spectrum of the 200Hz sampled signal vs the 1kHz sampled signal. Blue is the 200Hz.", "height": 621, "url": "https://andykong.org/static/ova1kvs200zoomout.png", "width": 1162}, {"@type": "ImageObject", "caption": "Spectrum of the 200Hz sampled signal vs the 1kHz sampled signal, zoomed in to show the difference. Blue is the 200Hz, and much noisier.", "height": 485, "url": "https://andykong.org/static/ova1kvs200.png", "width": 566}, {"@type": "ImageObject", "caption": "Blue is the 1kHz signal downsampled to 200Hz, orange is the original 200Hz sampled signal. The downsampled data is much less noisy", "height": 798, "url": "https://andykong.org/static/ovadownsample.png", "width": 1279}, {"@type": "ImageObject", "caption": "Blue is the 4-channel average, each 200Hz. Orange is the downsampled 1kHz spectrum.", "height": 606, "url": "https://andykong.org/static/ovaavgvsdown.png", "width": 858}, {"@type": "ImageObject", "caption": "Same as the last graph, but with the original 200Hz sampled spectrum in green.", "height": 641, "url": "https://andykong.org/static/ovaavgvsdownplusorig.png", "width": 894}, {"@type": "ImageObject", "caption": "At a lower signal frequency, the downsampled 1kHz signal still has the lowest noise (green). The averaged 4-channel signal has even higher noise than the original 200Hz signal actually (orange vs. blue).", "height": 520, "url": "https://andykong.org/static/ovalowfreq.png", "width": 602}],
           "keywords": "dsp, eeg",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -320,6 +325,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -395,11 +404,11 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Oversampling vs. Averaging for Noise Reduction</h1>
             <p style="font-size:0.8em;"> Published January 24, 2021</p>
 <hr>
-            <html><body><p>Hi! Today I was curious about the effects of oversampling a single, high sample frequency channel of data vs 4 simultaneously sampling channels of the same data, and which would give better data. This ties into my work on EEG processing, where I have the chance to use up to 4 channels but don't want to just average all of them because that seems too simplistic. </p>
+            <p>Hi! Today I was curious about the effects of oversampling a single, high sample frequency channel of data vs 4 simultaneously sampling channels of the same data, and which would give better data. This ties into my work on EEG processing, where I have the chance to use up to 4 channels but don't want to just average all of them because that seems too simplistic. </p>
 <h2 id="what-did-i-try-then">What did I try then?</h2>
 <p>So, I generated a sine wave at a low-ish frequency (50Hz) of amplitude 1, then added Gaussian noise of power 10 to it. It has duration 1 second, but I created it using a 100kHz "sample frequency". Here's what it looks like. </p>
 <p class="caption">Graph of the original and corrupted signal. Orange is the original</p>
-<p><img alt="Graph of the original and corrupted signal. Orange is the original" height="527" loading="lazy" src="/static/ovacombined.png" style="aspect-ratio: auto 1126 / 527;" width="1126"/></p>
+<p><img alt="Graph of the original and corrupted signal. Orange is the original" fetchpriority="high" height="527" loading="eager" src="/static/ovacombined.png" style="aspect-ratio: auto 1126 / 527;" width="1126"/></p>
 <p>I then took 1 sample every n samples in order to create two downsampled data streams. One was sampled every 100 samples, giving a sample rate of 1kHz. The other took one point every 500 points, and had a sample rate of 200Hz. I then compared their FFTs.</p>
 <p class="caption">Spectrum of the 200Hz sampled signal vs the 1kHz sampled signal. Blue is the 200Hz.</p>
 <p><img alt="Spectrum of the 200Hz sampled signal vs the 1kHz sampled signal. Blue is the 200Hz." height="621" loading="lazy" src="/static/ova1kvs200zoomout.png" style="aspect-ratio: auto 1162 / 621;" width="1162"/></p>
@@ -423,7 +432,7 @@
 <p>I didn't think the effect would be so drastic, but it seems that sampling at a high rate then downsampling is a very effective strategy compared to averaging all your channels together. But then I don't know what to do with my 4 channels then...</p>
 <p>This result is counterintuitive because having 5, 200Hz channels and averaging them is equivalent to sampling at 1kHz and downsampling. </p>
 <p>If we imagine a 1kHz sampled signal, what we did to generate the 200Hz signal was take 1 of every five sample points. This means if we had 5 “channels” (each offset by 1 from the beginning), then its equivalent to down sampling the 1khz signal. But it’s weird that using 4 I didn’t have nearly the same effect, and I don't expect going to 5 channels to change much. </p>
-<p>It might be different because our 200Hz channels were taken from the original signal, which was created at a much higher sample rate (100kHz), instead of taking them frmo the 1kHz signal. But it seems like a minor difference, honestly. </p></body></html>
+<p>It might be different because our 200Hz channels were taken from the original signal, which was created at a much higher sample rate (100kHz), instead of taking them frmo the 1kHz signal. But it seems like a minor difference, honestly. </p>
 
 
 

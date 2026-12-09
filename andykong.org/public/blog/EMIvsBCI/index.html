@@ -8,7 +8,9 @@
 <title>EEG fails in the prescence of household EMI | Andy Kong</title>
 <meta name="description" content="I am beginning to have doubts on the feasibility of everday BCIs...">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/EMIvsBCI/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EEG fails in the prescence of household EMI">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/aptblinker.jpg">
 <meta property="og:image:secure_url" content="https://andykong.org/static/aptblinker.jpg">
 <meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="605">
+<meta property="og:image:height" content="806">
 
 <meta property="og:image:alt" content="Picture of the apartment-shaped blinker, Arduino controlled MOSFETs and a CC source made from 1W resistors and an LM317 to drive the big LEDs.">
 
@@ -46,8 +51,8 @@
           "description": "I am beginning to have doubts on the feasibility of everday BCIs...",
           "datePublished": "2021-01-17",
           "url": "https://andykong.org/blog/EMIvsBCI/",
-          "mainEntityOfPage": "https://andykong.org/blog/EMIvsBCI/",
-          "image": "https://andykong.org/static/aptblinker.jpg",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/EMIvsBCI/"},
+          "image": [{"@type": "ImageObject", "caption": "Picture of the apartment-shaped blinker, Arduino controlled MOSFETs and a CC source made from 1W resistors and an LM317 to drive the big LEDs.", "height": 806, "url": "https://andykong.org/static/aptblinker.jpg", "width": 605}, {"@type": "ImageObject", "caption": "Still from the video \"Removing RFI Noise from MacBook Power Supply \"", "height": 502, "url": "https://andykong.org/static/macbookrfi.jpg", "width": 676}, {"@type": "ImageObject", "caption": "The alpha wave spike when your eyes close is one of the strongest EEG signals", "height": 702, "url": "https://andykong.org/static/emialphaspike.png", "width": 1417}],
           "keywords": "eeg, bci, emi, thoughts",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -322,6 +327,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -397,10 +406,10 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">EEG fails in the prescence of household EMI</h1>
             <p style="font-size:0.8em;"> Published January 17, 2021</p>
 <hr>
-            <html><body><p>Hello!</p>
+            <p>Hello!</p>
 <p>Yesterday I ran several experiments on my EEG (electroencephalography) headset. You always start with something you know is working — in this case, I checked the impedance (low, 10kΩ instead of the usally 400kΩ), then performed the closed-eye alpha spike test (check <a href="../bcieyeclosedetection">here</a> if you don't know what I'm talking about). It worked, so I moved on to trying to evoke an SSVEP with a 15Hz flashing light. I had just built this structure for blinking 3W LEDs that looks vaguely like an apartment front architecture student would have to design in a class, and it worked wonderfully. The SSVEP is evoked most strongly from 10-20Hz, with a peak around 15Hz. I used 15Hz, and the peak was as large as the closed-eye alpha waves, which are the strongest EEG signal discovered. Basically, it was working fine. </p>
 <p class="caption">Picture of the apartment-shaped blinker, Arduino controlled MOSFETs and a CC source made from 1W resistors and an LM317 to drive the big LEDs.</p>
-<p><img alt="Picture of the apartment-shaped blinker, Arduino controlled MOSFETs and a CC source made from 1W resistors and an LM317 to drive the big LEDs." height="806" loading="lazy" src="/static/aptblinker.jpg" style="aspect-ratio: auto 605 / 806;" width="605"/></p>
+<p><img alt="Picture of the apartment-shaped blinker, Arduino controlled MOSFETs and a CC source made from 1W resistors and an LM317 to drive the big LEDs." fetchpriority="high" height="806" loading="eager" src="/static/aptblinker.jpg" style="aspect-ratio: auto 605 / 806;" width="605"/></p>
 <p>At this point my laptop began running low, so I plugged it into the wall. The next 2 hours I spent running experiments, trying new signal averaging techniques. However, none of them seemed to be working — there was this constant randomness to the signal. Since I had just checked whether the headset measured EEG properly, I thought for sure that new technique just didn't work. I made the experiments simpler and simpler, and eventually I went back to doing the closed-eye thing. Guess what? Our nice consistent graphs had tanked, and were now noisy as hell with the peak barely discernible. </p>
 <p>I started considering environmental factors, like EMI emission from the things near me. I knew the apartment blinker setup didn't throw off that much EMI — I had put it across the table, and checked to make sure that the 15Hz didn't just spike all the time. Since it had worked earlier, I knew the EMI pick-up was much lower than the SSVEP signal (which is very small, under 10 microvolts). My laptop finished charging, so I unplugged it and tried my alpha test again. And it worked perfectly :(. It was the charger! </p>
 <p class="caption">Still from the video "Removing RFI Noise from MacBook Power Supply
@@ -414,7 +423,7 @@
 <p>I started using the SSVEP because it's a stable, high bandwidth signal, but if the alpha spike can't even function in the presence of noise then I don't know what can. </p>
 <p class="caption">The alpha wave spike when your eyes close is one of the strongest EEG signals</p>
 <p><img alt="The alpha wave spike when your eyes close is one of the strongest EEG signals" height="702" loading="lazy" src="/static/emialphaspike.png" style="aspect-ratio: auto 1417 / 702;" width="1417"/></p>
-<p>Maybe if we shielded the board it'd be slightly better, but even then the cables have a decent amount of pickup, as does my conductive, sacks-of-saltwater body. Maybe shielded cables and boards will have to be the norm? But then if a person touches the box, it'll still couple noise into the whole system. It seems intractable, considering our power systems are too ingrained to change now, and our brain signals aren't getting any stronger (In fact, if you go on Facebook, they seem to be getting weaker... /s). The future of BCI may not last very long...</p></body></html>
+<p>Maybe if we shielded the board it'd be slightly better, but even then the cables have a decent amount of pickup, as does my conductive, sacks-of-saltwater body. Maybe shielded cables and boards will have to be the norm? But then if a person touches the box, it'll still couple noise into the whole system. It seems intractable, considering our power systems are too ingrained to change now, and our brain signals aren't getting any stronger (In fact, if you go on Facebook, they seem to be getting weaker... /s). The future of BCI may not last very long...</p>
 
 
 

@@ -8,7 +8,9 @@
 <title>Histogram Equalization | Andy Kong</title>
 <meta name="description" content="Using all your dynamic range to make black and white images look sick!">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/histogram/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Histogram Equalization">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/breadsong.jpg">
 <meta property="og:image:secure_url" content="https://andykong.org/static/breadsong.jpg">
 <meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="806">
+<meta property="og:image:height" content="605">
 
 <meta property="og:image:alt" content="Bread Music">
 
@@ -43,8 +48,8 @@
           "description": "Using all your dynamic range to make black and white images look sick!",
           "datePublished": "2020-11-20",
           "url": "https://andykong.org/blog/histogram/",
-          "mainEntityOfPage": "https://andykong.org/blog/histogram/",
-          "image": "https://andykong.org/static/breadsong.jpg",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/histogram/"},
+          "image": [{"@type": "ImageObject", "caption": "Bread Music", "height": 605, "url": "https://andykong.org/static/breadsong.jpg", "width": 806}, {"@type": "ImageObject", "caption": "Bread Music Histogram", "height": 127, "url": "https://andykong.org/static/breadsong_histogram.png", "width": 284}, {"@type": "ImageObject", "caption": "Overexposed Bread Music grayscale photo", "height": 605, "url": "https://andykong.org/static/breadsong_overexposed.jpg", "width": 806}, {"@type": "ImageObject", "caption": "Intensity histogram of the overexposed Bread Music photo bunched toward bright pixel values 100 to 255", "height": 140, "url": "https://andykong.org/static/breadsong_overexposed_histogram.png", "width": 300}, {"@type": "ImageObject", "caption": "Nature photography benefits greatly", "height": 203, "url": "https://andykong.org/static/histeqbeforeafter.png", "width": 611}, {"@type": "ImageObject", "caption": "Original close-up color photo of Andy\u0027s eye before RGB histogram equalization", "height": 128, "url": "https://andykong.org/static/histogram_eye.png", "width": 128}, {"@type": "ImageObject", "caption": "Close-up photo of Andy\u0027s eye after per-channel RGB histogram equalization producing bruised black-eye color distortion", "height": 129, "url": "https://andykong.org/static/histogram_blackeye.png", "width": 128}],
           "keywords": "CV",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -319,6 +324,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -394,32 +403,32 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Histogram Equalization</h1>
             <p style="font-size:0.8em;"> Published November 20, 2020</p>
 <hr>
-            <html><body><p>I recently found out about histogram equalization. Let me tell you about it! So first, </p>
+            <p>I recently found out about histogram equalization. Let me tell you about it! So first, </p>
 <h3>What's a histogram?</h3>
 <p>A histogram is just a graph of the intensity values within an image. To construct it, let's assume you have an 8-bit image whose intensities span 0-255. You create a 256-length array full of zeros. Then, you go through your image pixel by pixel. We use its value as an index, and increment the number in that array position. In the end, you'll have an array of the counts of how many times we've seen each pixel value. Here's an example. </p>
-<p><img alt="Bread Music" height="605" loading="lazy" src="/static/breadsong.jpg" style="aspect-ratio: auto 806 / 605;" width="806"/>
+<p><img alt="Bread Music" fetchpriority="high" height="605" loading="eager" src="/static/breadsong.jpg" style="aspect-ratio: auto 806 / 605;" width="806"/>
 <img alt="Bread Music Histogram" height="127" loading="lazy" src="/static/breadsong_histogram.png" style="aspect-ratio: auto 284 / 127;" width="284"/></p>
 <p>It allows you to visualize the relative range/span of the pixels in your image, whether the image is mostly darks or mostly lights. You can (hopefully) already see that with your eyes, but this is a more technical way of seeing it. </p>
 <h3>So what's histogram equalization?</h3>
 <p>Let's look at an overexposed image's histogram. </p>
-<p><img alt="Bread Music" height="605" loading="lazy" src="/static/breadsong_overexposed.jpg" style="aspect-ratio: auto 806 / 605;" width="806"/>
-<img alt="Bread Music" height="140" loading="lazy" src="/static/breadsong_overexposed_histogram.png" style="aspect-ratio: auto 300 / 140;" width="300"/></p>
+<p><img alt="Overexposed Bread Music grayscale photo" height="605" loading="lazy" src="/static/breadsong_overexposed.jpg" style="aspect-ratio: auto 806 / 605;" width="806"/>
+<img alt="Intensity histogram of the overexposed Bread Music photo bunched toward bright pixel values 100 to 255" height="140" loading="lazy" src="/static/breadsong_overexposed_histogram.png" style="aspect-ratio: auto 300 / 140;" width="300"/></p>
 <p>You'll see that the histogram is now bunched to the right, brighter side. More importantly, instead of spanning the entire image, the darkest single pixel is pretty far from the left edge. Our pixels now span 100-255. This is bad because we aren't using the entire dynamic range of the image format, but it's also bad because the image just <em>looks</em> bad! </p>
 <p>This is where histogram equalization comes in. We can fix this image by re-stretching out the histogram using <a href="https://en.wikipedia.org/wiki/Histogram_equalization#Implementation">this formula</a>. Now the image's pixel values will once again span 0-255 (like the image above). </p>
 <p>The results look amazing for large nature photos like this one <a href="https://bl.ocks.org/biovisualize/c31c5eb3bf1c5a72bde9">(source)</a>:</p>
 <p><img alt="Nature photography benefits greatly" height="203" loading="lazy" src="/static/histeqbeforeafter.png" style="aspect-ratio: auto 611 / 203;" width="611"/></p>
 <h3>But you said it's only for black and white images! That image earlier is clearly colored!</h3>
 <p>OK, you got me. For ordinary, nature images, you can perform the histogram equalization process for each color channel (RGB) separately, then put them back together into one image. However, for smaller images (100x100 pixels-ish), you may not get good results because the histogram distribution for the 3 colors won't line up well. Here's an example where I histogram equalized my eye, and it looks like I got a black eye. </p>
-<p><img height="128" loading="lazy" src="/static/histogram_eye.png" style="display:block; aspect-ratio: auto 128 / 128;" width="128"/>
-<img height="129" loading="lazy" src="/static/histogram_blackeye.png" style="display:block; aspect-ratio: auto 128 / 129;" width="128"/></p>
+<p><img alt="Original close-up color photo of Andy's eye before RGB histogram equalization" height="128" loading="lazy" src="/static/histogram_eye.png" style="display:block; aspect-ratio: auto 128 / 128;" width="128"/>
+<img alt="Close-up photo of Andy's eye after per-channel RGB histogram equalization producing bruised black-eye color distortion" height="129" loading="lazy" src="/static/histogram_blackeye.png" style="display:block; aspect-ratio: auto 128 / 129;" width="128"/></p>
 <p class="caption">You should see the other guy</p>
-<p>That's all for now. Cya!</p></body></html>
+<p>That's all for now. Cya!</p>
 
 
 
     
         <p style="line-height:250%;">
-        <a class="btn btn-info" href="/tagged/CV/">CV</a>
+        <a class="btn btn-info" href="/tagged/cv/">CV</a>
 
         
         </p> 

@@ -1,7 +1,8 @@
+import html as html_lib
 import re
 import mimetypes
-from urllib.parse import quote, unquote, urlsplit
-from media import prepare_media
+from urllib.parse import quote, unquote, urljoin, urlsplit
+from media import ensure_og_thumbnail, image_dimensions, prepare_media
 
 from flask import Flask, render_template, url_for, render_template_string, Markup, \
         redirect,make_response,send_from_directory,abort,request
@@ -67,10 +68,33 @@ def redirects_manifest():
     return response
 
 
+@app.route('/_headers')
+def headers_manifest():
+    """Freeze Cloudflare Pages' response headers for preview noindex and asset caching."""
+    body = (
+        'https://andykong-org.pages.dev/*\n'
+        '  X-Robots-Tag: noindex\n'
+        '\n'
+        'https://*.andykong-org.pages.dev/*\n'
+        '  X-Robots-Tag: noindex\n'
+        '\n'
+        '/static/*\n'
+        '  Cache-Control: public, max-age=604800, stale-while-revalidate=86400\n'
+    )
+    response = make_response(body)
+    response.mimetype = 'text/plain'
+    return response
+
+
 def canonical_url(path=None):
     """Use the routed path and one consistent encoding everywhere."""
     if path is None:
-        path = url_for('project', project='catherinewang') if request.endpoint == 'cwang' else request.path
+        if request.endpoint == 'cwang':
+            path = url_for('project', project='catherinewang')
+        elif request.endpoint == 'tag' and request.view_args and 'tag' in request.view_args:
+            path = url_for('tag', tag=request.view_args['tag'].lower())
+        else:
+            path = request.path
     return BASE_URL + quote(unquote(path), safe='/')
 
 
@@ -95,28 +119,58 @@ def not_found_document():
     return render_template('404.html')
 
 
+def _resolve_local_image(source):
+    if not source:
+        return None
+    parsed = urlsplit(source)
+    if parsed.scheme or parsed.netloc:
+        if parsed.netloc != urlsplit(BASE_URL).netloc:
+            return None
+    filename = unquote(parsed.path)
+    if filename.startswith('/static/'):
+        filename = filename[len('/static/'):]
+    filename = filename.lstrip('/')
+    image_type = mimetypes.guess_type(filename)[0]
+    if image_type not in ('image/jpeg', 'image/png', 'image/gif', 'image/webp'):
+        return None
+    full_path = os.path.join(app.static_folder, filename)
+    if not os.path.isfile(full_path):
+        return None
+    dims = image_dimensions(full_path)
+    return (filename, image_type, dims)
+
+
+def _clean_text(value):
+    return ' '.join(BeautifulSoup(str(value), 'lxml').get_text().split())
+
+
 def social_preview(page=None, title=None, description=None):
-    """Keep HTML, Open Graph, and Twitter metadata in sync for every page."""
+    """Keep HTML, Open Graph, Twitter, and ImageObject metadata in sync for every page."""
     default_description = "Projects, experiments, and writing by Andy Kong, building sensors to better understand the mind and body."
+    tag_name = ((request.view_args or {}).get('tag') or '').lower()
     route_metadata = {
         'mainproject': ('Projects', 'Sensors, biosensing hardware, human-computer interaction, and other projects by Andy Kong.'),
         'now': ('Now', 'Where Andy Kong is living and what he is working on now, with updates from past chapters.'),
         'maintag': ('Blog tags', 'Browse Andy Kong\'s writing and project logs by topic.'),
-        'tag': ("Posts tagged '{}'".format((request.view_args or {}).get('tag', '')), 'Writing and project logs by Andy Kong on this topic.'),
+        'tag': ("Posts tagged '{}'".format(tag_name), 'Writing and project logs by Andy Kong on this topic.'),
         'friends': ('Friends', 'A page dedicated to Andy Kong\'s friends.'),
         'vday2020': ("Happy Valentine's Day", 'A Valentine\'s Day page by Andy Kong.'),
     }
     route_title, route_description = route_metadata.get(request.endpoint, ('Andy Kong', default_description))
+    default_filename = 'holograms/hero.jpeg'
+    default_og = ensure_og_thumbnail(app.static_folder, default_filename)
+    og_rel, og_mime, og_w, og_h = default_og if default_og else (default_filename, 'image/jpeg', 959, 959)
     preview = {
         'title': title or route_title,
         'description': description or route_description,
         'url': canonical_url(),
         'type': 'website',
-        'image': BASE_URL + url_for('static', filename='holograms/hero.jpeg'),
+        'image': BASE_URL + url_for('static', filename=og_rel),
         'image_alt': 'Green and yellow laser hologram fragments held in Andy Kong\'s hand',
-        'image_type': 'image/jpeg',
-        'image_width': 959,
-        'image_height': 959,
+        'image_type': og_mime,
+        'image_width': og_w,
+        'image_height': og_h,
+        'page_images': [],
     }
     if page is not None:
         preview['title'] = page.meta.get('title') or preview['title']
@@ -126,38 +180,83 @@ def social_preview(page=None, title=None, description=None):
             preview['published'] = page.meta['date'].isoformat()
             preview['tags'] = page.meta.get('tags', [])
 
-        # An explicit choice wins, then a project hero, then a content image.
-        # Parse HTML so single-quoted URLs and filenames with spaces also work.
-        candidates = [(page.meta.get('ogimage'), preview['title']),
-                      (page.meta.get('pic'), preview['title'])]
+        # Collect structured ImageObjects (full-resolution on-page URLs) for Google Images JSON-LD.
+        seen_schema_files = set()
+        schema_candidates = []
+        if page.meta.get('pic'):
+            schema_candidates.append((page.meta.get('pic'), f"{preview['title']}: {preview['description']}"))
+        parsed_imgs = []
         for img in BeautifulSoup(page.html, 'lxml').find_all('img', src=True):
-            candidates.append((img['src'], img.get('alt') or preview['title']))
-        for source, alt in candidates:
-            if not source:
+            alt_text = _clean_text(img.get('alt') or '')
+            parsed_imgs.append((img['src'], alt_text or preview['title']))
+            schema_candidates.append((img['src'], alt_text))
+
+        for source, caption in schema_candidates:
+            resolved = _resolve_local_image(source)
+            if not resolved:
                 continue
-            parsed = urlsplit(source)
-            if parsed.scheme or parsed.netloc:
-                # Use local assets whose availability we can check at build time.
-                if parsed.netloc != urlsplit(BASE_URL).netloc:
-                    continue
-            filename = unquote(parsed.path)
-            if filename.startswith('/static/'):
-                filename = filename[len('/static/'):]
-            filename = filename.lstrip('/')
-            image_type = mimetypes.guess_type(filename)[0]
-            if image_type not in ('image/jpeg', 'image/png', 'image/gif', 'image/webp'):
+            fname, _mime, dims = resolved
+            if fname in seen_schema_files:
                 continue
-            if not os.path.isfile(os.path.join(app.static_folder, filename)):
-                continue
-            preview.update(image=BASE_URL + url_for('static', filename=filename),
-                           image_alt=alt, image_type=image_type)
-            if filename != 'holograms/hero.jpeg':
-                preview.pop('image_width')
-                preview.pop('image_height')
-            break
+            seen_schema_files.add(fname)
+            img_obj = {
+                '@type': 'ImageObject',
+                'url': BASE_URL + url_for('static', filename=fname),
+            }
+            if dims and all(v > 0 for v in dims):
+                img_obj['width'] = int(dims[0])
+                img_obj['height'] = int(dims[1])
+            clean_cap = _clean_text(caption) if caption else ''
+            if clean_cap:
+                img_obj['caption'] = clean_cap
+            preview['page_images'].append(img_obj)
+
+        # Choose the best OG image: explicit ogimage -> project pic -> best-sized content image.
+        chosen = None
+        for explicit_source in (page.meta.get('ogimage'), page.meta.get('pic')):
+            resolved = _resolve_local_image(explicit_source)
+            if resolved:
+                chosen = (resolved[0], preview['title'])
+                break
+
+        if chosen is None:
+            resolved_content = []
+            for source, alt in parsed_imgs:
+                resolved = _resolve_local_image(source)
+                if resolved:
+                    resolved_content.append((resolved[0], resolved[1], resolved[2], alt))
+            # Pass 1: first well-proportioned static image suitable for social cards.
+            for fname, mime, dims, alt in resolved_content:
+                if mime != 'image/gif' and dims and dims[0] >= 400 and dims[1] >= 200:
+                    ratio = dims[0] / dims[1]
+                    if 0.4 <= ratio <= 3.0:
+                        chosen = (fname, alt)
+                        break
+            # Pass 2: largest non-GIF image by pixel area.
+            if chosen is None:
+                non_gifs = [c for c in resolved_content if c[1] != 'image/gif' and c[2]]
+                if non_gifs:
+                    best = max(non_gifs, key=lambda c: c[2][0] * c[2][1])
+                    chosen = (best[0], best[3])
+            # Pass 3: any valid local image (GIFs get converted to a static JPEG thumbnail).
+            if chosen is None and resolved_content:
+                chosen = (resolved_content[0][0], resolved_content[0][3])
+
+        if chosen is not None:
+            fname, alt = chosen
+            og_info = ensure_og_thumbnail(app.static_folder, fname)
+            if og_info:
+                og_rel, og_mime, og_w, og_h = og_info
+                preview.update(
+                    image=BASE_URL + url_for('static', filename=og_rel),
+                    image_alt=alt,
+                    image_type=og_mime,
+                    image_width=og_w,
+                    image_height=og_h,
+                )
 
     for field in ('title', 'description', 'image_alt'):
-        preview[field] = ' '.join(BeautifulSoup(str(preview[field]), 'lxml').get_text().split())
+        preview[field] = _clean_text(preview[field])
     return preview
 
 
@@ -223,7 +322,7 @@ def prerender_jinja(text):
         tmph2 = re.sub(r'[^\w\s]', '', h2.text)
         tmph2 = tmph2.strip().lower().replace(" ", "-")
         h2["id"] = tmph2
-    return str(page)
+    return page.body.decode_contents() if page.body else str(page)
     # return pygmented_markdown(prerendered_body)
 app.config['FLATPAGES_HTML_RENDERER'] = prerender_jinja
 
@@ -234,33 +333,30 @@ app.jinja_env.globals.update(dateconvert=dateconvert)
 @app.context_processor
 def utility_processor():
     def add_pic(filename, captionalt, center=True, width=100, alt=""):
-        # format for image:
-        # < p class ="caption" > Desc < / p > ![Caption]({{url_for('static', filename='badglasses.png')}})
+        # Explicit alt= overrides the caption for the img alt attribute (with HTML stripped);
+        # otherwise a non-empty captionalt is used for both visible figcaption and alt.
+        caption_body = ''
+        if len(captionalt.strip()) > 0:
+            rendered = BeautifulSoup(pygmented_markdown(captionalt), 'lxml')
+            if rendered.body:
+                children = [c for c in rendered.body.contents if str(c).strip()]
+                if len(children) == 1 and getattr(children[0], 'name', None) == 'p':
+                    caption_body = children[0].decode_contents()
+                else:
+                    caption_body = rendered.body.decode_contents()
+            else:
+                caption_body = captionalt
 
-        # alt= sets the img alt text without rendering a visible caption;
-        # a non-empty captionalt still wins for both caption and alt.
-        imgalt = captionalt if len(captionalt.strip()) > 0 else alt
-        overallString = ""
-        mdstuff = "![%s]({{url_for(\"static\", filename=\"%s\")}})" % (imgalt, filename)
+        raw_alt = alt if len(alt.strip()) > 0 else caption_body
+        clean_alt = html_lib.escape(_clean_text(raw_alt), quote=True)
+        src_url = url_for("static", filename=filename)
+        class_attr = ' class="addpic"' if center else ''
+        img_tag = f'<img{class_attr} alt="{clean_alt}" src="{src_url}" />'
 
-        # don't add caption if it's empty string
-        if not len(captionalt.strip()) == 0:
-            pstuff = "<p class =\"caption\"> %s </p>" % captionalt
-            overallString += Markup(pstuff) + "\n" + render_template_string(mdstuff)
-        else:
-            overallString += render_template_string(mdstuff)
-
-        # Cursed double conversion because I don't know how to add html attributes to a markdown string.
-        if (center):
-            pyg = pygmented_markdown(overallString)
-            if ("<img" in pyg):
-                imgInd = pyg.find("<img") + 4
-                centerHTML = ' class="addpic" '
-                # centerHTML += f' style="display: block; margin-left: auto;margin-right: auto; max-width: {width}%; transform: scale(1.02); transition: all .2s;  " '
-                overallString = Markup(pyg[:imgInd] + centerHTML + pyg[imgInd:])
-                # print(pyg[:imgInd], "AIDNWIN", pyg[imgInd:])
-
-        return overallString
+        if caption_body:
+            caption_html = f'<figcaption class="caption"> {caption_body} </figcaption>'
+            return Markup(f'<figure class="addpic-figure">{caption_html}\n{img_tag}</figure>')
+        return Markup(f'<figure class="addpic-figure">{img_tag}</figure>')
 
     def add_vid(filename, width="75%", speed=1.0, autoplay=False):
         srcName = " src=\"{{url_for(\"static\", filename=\"%s\")}}\"" % filename
@@ -388,19 +484,23 @@ def sitemap():
     posts = list(blogPosts) + list(projPosts)
     posts.sort(reverse=True, key=lambda x: x['date'])
 
-    # Add images to sitemap
+    # Add images to sitemap (deduplicated per page)
     for i,post in enumerate(posts):
         ims = [unquote(urlsplit(img['src']).path[len('/static/'):])
                for img in BeautifulSoup(post.html, 'lxml').find_all('img', src=True)
                if urlsplit(img['src']).path.startswith('/static/')]
         # Include project hero pic when it's an image
         pic = post.meta.get('pic')
-        if post.meta.get('label') == 'project' and pic and not pic.endswith(('.mp4', '.mov')) and pic not in ims:
+        if post.meta.get('label') == 'project' and pic and not pic.endswith(('.mp4', '.mov')):
             ims.append(pic)
-        post.meta['images'] = ims
-        # print(ims)
+        post.meta['images'] = list(dict.fromkeys(ims))
 
-    temp = render_template("sitemap.xml", posts=posts, baseURL=BASE_URL)
+    home_images = ['meiceland1.jpg']
+    now_entries = [x.split("\n") for x in open(os.path.join(app.root_path, "pages", "now.md"), "r").read().split("\n\n")][1:]
+    now_images = list(dict.fromkeys(entry[0][7:].strip() for entry in now_entries if entry and entry[0][7:].strip()))
+
+    temp = render_template("sitemap.xml", posts=posts, baseURL=BASE_URL,
+                           home_images=home_images, now_images=now_images)
     response = make_response(temp)
     response.headers["Content-Type"] = "application/xml"
 
@@ -425,11 +525,19 @@ def rss():
 
     for article in blogPages:  # get_news() returns a list of articles from somewhere
         article_url = BASE_URL + url_for('blog', title=article.path.split('/', 1)[1])
+        rss_soup = BeautifulSoup(article.html, 'lxml')
+        for tag_el in rss_soup.find_all(src=True):
+            tag_el['src'] = urljoin(article_url, tag_el['src'])
+        for tag_el in rss_soup.find_all(href=True):
+            href = tag_el['href']
+            if not href.startswith('#') and not href.startswith('mailto:'):
+                tag_el['href'] = urljoin(article_url, href)
+        rss_html = rss_soup.body.decode_contents() if rss_soup.body else str(rss_soup)
         fe = fg.add_entry(order='append')
         fe.title(article.meta['title'])
         fe.link(href=article_url)
         fe.guid(article_url, permalink=True)
-        fe.content(article.html, type='CDATA')
+        fe.content(rss_html, type='CDATA')
         fe.description(article.meta['snippet'], isSummary=True)
         fe.author(name="Andy Kong")
         dt = datetime.combine(article.meta['date'], datetime.min.time())

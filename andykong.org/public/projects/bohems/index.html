@@ -8,7 +8,9 @@
 <title>Electroshock VR Haptics | Andy Kong</title>
 <meta name="description" content="Through-Hand Electrical Nerve Stimulation">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/projects/bohems/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Electroshock VR Haptics">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/bohems/boh_nella_fullhand_hero.jpeg">
 <meta property="og:image:secure_url" content="https://andykong.org/static/bohems/boh_nella_fullhand_hero.jpeg">
 <meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="621">
+<meta property="og:image:height" content="626">
 
 <meta property="og:image:alt" content="Electroshock VR Haptics">
 
@@ -41,8 +46,8 @@
       "description": "Through-Hand Electrical Nerve Stimulation",
       "datePublished": "2024-05-28",
       "url": "https://andykong.org/projects/bohems/",
-      "mainEntityOfPage": "https://andykong.org/projects/bohems/",
-      "image": "https://andykong.org/static/bohems/boh_nella_fullhand_hero.jpeg",
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/projects/bohems/"},
+      "image": [{"@type": "ImageObject", "caption": "Electroshock VR Haptics: Through-Hand Electrical Nerve Stimulation", "height": 626, "url": "https://andykong.org/static/bohems/boh_nella_fullhand_hero.jpeg", "width": 621}, {"@type": "ImageObject", "caption": "Paper title card: person in a VR headset grips a rope, for full-hand electro-tactile feedback research at UChicago", "height": 1080, "url": "https://andykong.org/static/bohems/boh_hero.jpeg", "width": 1920}, {"@type": "ImageObject", "caption": "Administering my TENS unit on innocent partygoers", "height": 703, "url": "https://andykong.org/static/bohems/andyelectrocuting.jpg", "width": 548}, {"@type": "ImageObject", "caption": "Yudai enjoying the Chicago summer", "height": 1212, "url": "https://andykong.org/static/bohems/boh_yudai3.jpeg", "width": 1484}, {"@type": "ImageObject", "caption": "Nella stimulator boards, assembled", "height": 4032, "url": "https://andykong.org/static/bohems/boh_nella_assembled1.jpeg", "width": 3024}, {"@type": "ImageObject", "caption": "10 Nella stimulator boards, ready for full-hand stimulation", "height": 3024, "url": "https://andykong.org/static/bohems/boh_nella10boards.jpeg", "width": 4032}, {"@type": "ImageObject", "caption": "GUI for participants, basically drawing canvas overlaid on hand image", "height": 309, "url": "https://andykong.org/static/bohems/boh_gui.png", "width": 806}, {"@type": "ImageObject", "caption": "Pad placement for eliciting sensations on the front of the hand", "height": 1156, "url": "https://andykong.org/static/bohems/boh_padplacement.jpeg", "width": 1664}, {"@type": "ImageObject", "caption": "Full-hand setup for back-of-hand stimulation. Yeowch!", "height": 4032, "url": "https://andykong.org/static/bohems/boh_nella_fullhand2.jpeg", "width": 3024}, {"@type": "ImageObject", "caption": "Very sensitive to position and strength, but somewhere near 8Hz this feels like pressure ONLY", "height": 409, "url": "https://andykong.org/static/bohems/boh_pressure_placement.jpeg", "width": 407}, {"@type": "ImageObject", "caption": "Breadboard driver circuit wired to a small black voicecoil actuator for testing the Traxion effect", "height": 1202, "url": "https://andykong.org/static/bohems/boh_traxion1.jpeg", "width": 1376}, {"@type": "ImageObject", "caption": "Paper figure of asymmetric sawtooth current pulses that create a directional pulling sensation in voicecoil actuators", "height": 1828, "url": "https://andykong.org/static/bohems/boh_traxion2.png", "width": 2576}, {"@type": "ImageObject", "caption": "Tingly fingers device. Taught me principles of high voltage w/ high voltage shift register", "height": 864, "url": "https://andykong.org/static/bohems/boh_kaji1.jpeg", "width": 1209}],
       "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
       "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
     }
@@ -205,6 +210,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -276,58 +285,58 @@
                 <p style="margin-bottom: 5px; margin-top: 0px">Published: 2024-05-28</p>
 
                 <hr>
-            <html><body><p><a href="https://dl.acm.org/doi/full/10.1145/3544548.3581382"><h1 id="paper-link-here">Paper Link Here!</h1></a></p>
+            <p><a href="https://dl.acm.org/doi/full/10.1145/3544548.3581382"><h1 id="paper-link-here">Paper Link Here!</h1></a></p>
 <p>Welcome to my writeup for some research I worked on in 2021! </p>
-<p><img alt="Paper title card: person in a VR headset grips a rope, for full-hand electro-tactile feedback research at UChicago" class="addpic" height="1080" loading="lazy" src="/static/bohems/boh_hero.jpeg" style="aspect-ratio: auto 1920 / 1080;" width="1920"/></p>
+<figure class="addpic-figure"><img alt="Paper title card: person in a VR headset grips a rope, for full-hand electro-tactile feedback research at UChicago" class="addpic" fetchpriority="high" height="1080" loading="eager" src="/static/bohems/boh_hero.jpeg" style="aspect-ratio: auto 1920 / 1080;" width="1920"/></figure>
 <p>For COVID summer 2021, I worked with Prof. Pedro Lopes and the Human-Computer Integration lab at UChicago. I ran small electrical currents through my hands in order to find interesting touch sensations. We wanted to reproduce the feeling of touching real stuff using electricity so we could feel virtual objects the same way we feel real ones. </p>
 <h1 id="background">Background</h1>
 <p>Around 2020, I bought a TENS unit because I was curious what it felt like to have a device override control of your muscles, and discovered that it was also a fun device to bring to parties. When I showed it to my friend Cathy, she suggested I reach out to Prof. Pedro since his PhD explored electrical muscle stimulation for HCI. </p>
-<p class="caption"> Administering my TENS unit on innocent partygoers </p>
-<p><img alt="Administering my TENS unit on innocent partygoers" class="addpic" height="703" loading="lazy" src="/static/bohems/andyelectrocuting.jpg" style="aspect-ratio: auto 548 / 703;" width="548"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> Administering my TENS unit on innocent partygoers </figcaption>
+<img alt="Administering my TENS unit on innocent partygoers" class="addpic" height="703" loading="lazy" src="/static/bohems/andyelectrocuting.jpg" style="aspect-ratio: auto 548 / 703;" width="548"/></figure>
 <p>My own explorations were unstructured but broad. I activated big and small muscle groups, and tried to target single muscles for more precise control. I did a few group sessions, and learned anatomy by seeing what fingers jumped for a given electrode position. But I hadz hit a cap in what could be explored with my little TENS unit since it could only do continuous pulse trains at frequencies from 2-100Hz. I definitely still had curiosities to satisfy. </p>
 <p>I met with Pedro a few times online and we got along pretty well, so we decided it could be viable for me to come to Chicago that summer to work on something. His lab had more electrode pads than I could ever need, and cool digitally-controlled precision muscle stimulation devices to play with</p>
 <h1 id="things-that-happened">Things that happened</h1>
 <ul>
 <li>Worked closely with Yudai</li>
 </ul>
-<p class="caption"> Yudai enjoying the Chicago summer </p>
-<p><img alt="Yudai enjoying the Chicago summer" class="addpic" height="1212" loading="lazy" src="/static/bohems/boh_yudai3.jpeg" style="aspect-ratio: auto 1484 / 1212;" width="1484"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> Yudai enjoying the Chicago summer </figcaption>
+<img alt="Yudai enjoying the Chicago summer" class="addpic" height="1212" loading="lazy" src="/static/bohems/boh_yudai3.jpeg" style="aspect-ratio: auto 1484 / 1212;" width="1484"/></figure>
 <ul>
 <li>Developed a high-voltage constant current board named after a restaurant we frequented after work</li>
 </ul>
-<p class="caption"> Nella stimulator boards, assembled </p>
-<p><img alt="Nella stimulator boards, assembled" class="addpic" height="4032" loading="lazy" src="/static/bohems/boh_nella_assembled1.jpeg" style="aspect-ratio: auto 3024 / 4032;" width="3024"/></p>
-<p class="caption"> 10 Nella stimulator boards, ready for full-hand stimulation </p>
-<p><img alt="10 Nella stimulator boards, ready for full-hand stimulation" class="addpic" height="3024" loading="lazy" src="/static/bohems/boh_nella10boards.jpeg" style="aspect-ratio: auto 4032 / 3024;" width="4032"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> Nella stimulator boards, assembled </figcaption>
+<img alt="Nella stimulator boards, assembled" class="addpic" height="4032" loading="lazy" src="/static/bohems/boh_nella_assembled1.jpeg" style="aspect-ratio: auto 3024 / 4032;" width="3024"/></figure>
+<figure class="addpic-figure"><figcaption class="caption"> 10 Nella stimulator boards, ready for full-hand stimulation </figcaption>
+<img alt="10 Nella stimulator boards, ready for full-hand stimulation" class="addpic" height="3024" loading="lazy" src="/static/bohems/boh_nella10boards.jpeg" style="aspect-ratio: auto 4032 / 3024;" width="4032"/></figure>
 <ul>
 <li>Wrote a Processing GUI for participants to report hand sensation location</li>
 </ul>
-<p class="caption"> GUI for participants, basically drawing canvas overlaid on hand image </p>
-<p><img alt="GUI for participants, basically drawing canvas overlaid on hand image" class="addpic" height="309" loading="lazy" src="/static/bohems/boh_gui.png" style="aspect-ratio: auto 806 / 309;" width="806"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> GUI for participants, basically drawing canvas overlaid on hand image </figcaption>
+<img alt="GUI for participants, basically drawing canvas overlaid on hand image" class="addpic" height="309" loading="lazy" src="/static/bohems/boh_gui.png" style="aspect-ratio: auto 806 / 309;" width="806"/></figure>
 <ul>
 <li>Found electrode pad placement on the back of the hand which resulted in sensation on the front</li>
 </ul>
-<p class="caption"> Pad placement for eliciting sensations on the front of the hand </p>
-<p><img alt="Pad placement for eliciting sensations on the front of the hand" class="addpic" height="1156" loading="lazy" src="/static/bohems/boh_padplacement.jpeg" style="aspect-ratio: auto 1664 / 1156;" width="1664"/></p>
-<p class="caption"> Full-hand setup for back-of-hand stimulation. Yeowch! </p>
-<p><img alt="Full-hand setup for back-of-hand stimulation. Yeowch!" class="addpic" height="4032" loading="lazy" src="/static/bohems/boh_nella_fullhand2.jpeg" style="aspect-ratio: auto 3024 / 4032;" width="3024"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> Pad placement for eliciting sensations on the front of the hand </figcaption>
+<img alt="Pad placement for eliciting sensations on the front of the hand" class="addpic" height="1156" loading="lazy" src="/static/bohems/boh_padplacement.jpeg" style="aspect-ratio: auto 1664 / 1156;" width="1664"/></figure>
+<figure class="addpic-figure"><figcaption class="caption"> Full-hand setup for back-of-hand stimulation. Yeowch! </figcaption>
+<img alt="Full-hand setup for back-of-hand stimulation. Yeowch!" class="addpic" height="4032" loading="lazy" src="/static/bohems/boh_nella_fullhand2.jpeg" style="aspect-ratio: auto 3024 / 4032;" width="3024"/></figure>
 <ul>
 <li>Found a location + waveform which created pressure sensations without "vibrating" sensations, required per-user per-session tuning into the microamps</li>
 </ul>
-<p class="caption"> Very sensitive to position and strength, but somewhere near 8Hz this feels like pressure ONLY  </p>
-<p><img alt="Very sensitive to position and strength, but somewhere near 8Hz this feels like pressure ONLY " class="addpic" height="409" loading="lazy" src="/static/bohems/boh_pressure_placement.jpeg" style="aspect-ratio: auto 407 / 409;" width="407"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> Very sensitive to position and strength, but somewhere near 8Hz this feels like pressure ONLY  </figcaption>
+<img alt="Very sensitive to position and strength, but somewhere near 8Hz this feels like pressure ONLY" class="addpic" height="409" loading="lazy" src="/static/bohems/boh_pressure_placement.jpeg" style="aspect-ratio: auto 407 / 409;" width="407"/></figure>
 <ul>
 <li>Tried out the <a href="../../blog/traxionreproduction/">Traxion effect</a></li>
 </ul>
-<p><img alt="Breadboard driver circuit wired to a small black voicecoil actuator for testing the Traxion effect" class="addpic" height="1202" loading="lazy" src="/static/bohems/boh_traxion1.jpeg" style="aspect-ratio: auto 1376 / 1202;" width="1376"/></p>
-<p><img alt="Paper figure of asymmetric sawtooth current pulses that create a directional pulling sensation in voicecoil actuators" class="addpic" height="1828" loading="lazy" src="/static/bohems/boh_traxion2.png" style="aspect-ratio: auto 2576 / 1828;" width="2576"/></p>
+<figure class="addpic-figure"><img alt="Breadboard driver circuit wired to a small black voicecoil actuator for testing the Traxion effect" class="addpic" height="1202" loading="lazy" src="/static/bohems/boh_traxion1.jpeg" style="aspect-ratio: auto 1376 / 1202;" width="1376"/></figure>
+<figure class="addpic-figure"><img alt="Paper figure of asymmetric sawtooth current pulses that create a directional pulling sensation in voicecoil actuators" class="addpic" height="1828" loading="lazy" src="/static/bohems/boh_traxion2.png" style="aspect-ratio: auto 2576 / 1828;" width="2576"/></figure>
 <ul>
 <li>Tried out the Kajimoto high-density fingertip stimulator</li>
 </ul>
-<p class="caption"> Tingly fingers device. Taught me principles of high voltage w/ high voltage shift register </p>
-<p><img alt="Tingly fingers device. Taught me principles of high voltage w/ high voltage shift register" class="addpic" height="864" loading="lazy" src="/static/bohems/boh_kaji1.jpeg" style="aspect-ratio: auto 1209 / 864;" width="1209"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> Tingly fingers device. Taught me principles of high voltage w/ high voltage shift register </figcaption>
+<img alt="Tingly fingers device. Taught me principles of high voltage w/ high voltage shift register" class="addpic" height="864" loading="lazy" src="/static/bohems/boh_kaji1.jpeg" style="aspect-ratio: auto 1209 / 864;" width="1209"/></figure>
 <h1 id="conclusion">Conclusion</h1>
-<p>It was a blessing to work with such cool and interesting people during a summer where everyone else was alone. I learned so much about how the human body's sensory system works, and it still comes in handy now. </p></body></html>
+<p>It was a blessing to work with such cool and interesting people during a summer where everyone else was alone. I learned so much about how the human body's sensory system works, and it still comes in handy now. </p>
         </div>
         <p style="line-height:300%;">&nbsp;</p>
 </div>

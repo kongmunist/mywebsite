@@ -8,7 +8,9 @@
 <title>How To Set ATtiny Fuses (with Arduino as ISP) | Andy Kong</title>
 <meta name="description" content="Change clocks, reduce startup delay, and more!">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/attinyfuses/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="How To Set ATtiny Fuses (with Arduino as ISP)">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/attinyfuses/0.png">
 <meta property="og:image:secure_url" content="https://andykong.org/static/attinyfuses/0.png">
 <meta property="og:image:type" content="image/png">
+
+<meta property="og:image:width" content="996">
+<meta property="og:image:height" content="448">
 
 <meta property="og:image:alt" content="The incomplete fuse options offered by the Arduino IDE">
 
@@ -45,8 +50,8 @@
           "description": "Change clocks, reduce startup delay, and more!",
           "datePublished": "2024-04-23",
           "url": "https://andykong.org/blog/attinyfuses/",
-          "mainEntityOfPage": "https://andykong.org/blog/attinyfuses/",
-          "image": "https://andykong.org/static/attinyfuses/0.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/attinyfuses/"},
+          "image": [{"@type": "ImageObject", "caption": "The incomplete fuse options offered by the Arduino IDE", "height": 448, "url": "https://andykong.org/static/attinyfuses/0.png", "width": 996}, {"@type": "ImageObject", "caption": "60ms delay after startup on the ATtiny. Blue is power rail, yellow is the signal out", "height": 656, "url": "https://andykong.org/static/attinyfuses/1.png", "width": 858}, {"@type": "ImageObject", "caption": "ATtiny datasheet table of start-up times with the default 64 ms additional delay highlighted", "height": 460, "url": "https://andykong.org/static/attinyfuses/2.png", "width": 1632}, {"@type": "ImageObject", "caption": "String to steal from the Arduino IDE stdout", "height": 102, "url": "https://andykong.org/static/attinyfuses/3.png", "width": 2888}, {"@type": "ImageObject", "caption": "Pretty-printed Burn Bootloader command from the previous image", "height": 396, "url": "https://andykong.org/static/attinyfuses/4.png", "width": 2100}, {"@type": "ImageObject", "caption": "Fuse Low Byte datasheet table with the SUT1 and SUT0 start-up time bits highlighted", "height": 670, "url": "https://andykong.org/static/attinyfuses/5.png", "width": 1638}, {"@type": "ImageObject", "caption": "Online AVR fuse calculator with preset dropdowns and per-bit checkboxes generating the fuse byte values", "height": 1460, "url": "https://andykong.org/static/attinyfuses/6.png", "width": 1684}, {"@type": "ImageObject", "caption": "No more startup delay", "height": 680, "url": "https://andykong.org/static/attinyfuses/7.png", "width": 1058}],
           "keywords": "electronics, arduino, attiny",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -321,6 +326,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -396,33 +405,33 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">How To Set ATtiny Fuses (with Arduino as ISP)</h1>
             <p style="font-size:0.8em;"> Published April 23, 2024</p>
 <hr>
-            <html><body><p>Hello! This post will show you how to set the fuses on an ATtiny using the Arduino IDE and an Arduino as ISP. You'll need to do this to configure some new options on the ATtiny that aren't available in the Arduino IDE dropdown. We're gonna start off where we left off in the <a href="../ard2attiny">previous blog post</a>, so be sure to follow that through if you haven't yet.</p>
-<p class="caption"> The incomplete fuse options offered by the Arduino IDE </p>
-<p><img alt="The incomplete fuse options offered by the Arduino IDE" class="addpic" height="448" loading="lazy" src="/static/attinyfuses/0.png" style="aspect-ratio: auto 996 / 448;" width="996"/></p>
+            <p>Hello! This post will show you how to set the fuses on an ATtiny using the Arduino IDE and an Arduino as ISP. You'll need to do this to configure some new options on the ATtiny that aren't available in the Arduino IDE dropdown. We're gonna start off where we left off in the <a href="../ard2attiny">previous blog post</a>, so be sure to follow that through if you haven't yet.</p>
+<figure class="addpic-figure"><figcaption class="caption"> The incomplete fuse options offered by the Arduino IDE </figcaption>
+<img alt="The incomplete fuse options offered by the Arduino IDE" class="addpic" fetchpriority="high" height="448" loading="eager" src="/static/attinyfuses/0.png" style="aspect-ratio: auto 996 / 448;" width="996"/></figure>
 <h1 id="motivation">Motivation</h1>
 <p>Recently, I wanted to use energy harvesting to power an ATtiny. Every electron is precious in such a scenario, so I had none to waste. However, on startup, I noticed my ATtiny was actually just doing nothing for around 60ms after power-on!</p>
-<p class="caption"> 60ms delay after startup on the ATtiny. Blue is power rail, yellow is the signal out </p>
-<p><img alt="60ms delay after startup on the ATtiny. Blue is power rail, yellow is the signal out" class="addpic" height="656" loading="lazy" src="/static/attinyfuses/1.png" style="aspect-ratio: auto 858 / 656;" width="858"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> 60ms delay after startup on the ATtiny. Blue is power rail, yellow is the signal out </figcaption>
+<img alt="60ms delay after startup on the ATtiny. Blue is power rail, yellow is the signal out" class="addpic" height="656" loading="lazy" src="/static/attinyfuses/1.png" style="aspect-ratio: auto 858 / 656;" width="858"/></figure>
 <p>Digging into the datasheet, I found that by default the ATtiny waits 64ms after startup to give the clock time to stabilize. While this is all nice and good, I don't have that kind of power to waste! This could be changed to 4ms or 0ms by setting the LFUSE (datasheet page 26), but I had no idea how — all I knew were the options on the Arduino IDE. From more reading, I learned that the fuses were what changed every time I altered the clock frequency or other pre-code options then hit Burn Bootloader, but I still didn't know how to upload non-common options.</p>
-<p><img alt="ATtiny datasheet table of start-up times with the default 64 ms additional delay highlighted" class="addpic" height="460" loading="lazy" src="/static/attinyfuses/2.png" style="aspect-ratio: auto 1632 / 460;" width="1632"/></p>
+<figure class="addpic-figure"><img alt="ATtiny datasheet table of start-up times with the default 64 ms additional delay highlighted" class="addpic" height="460" loading="lazy" src="/static/attinyfuses/2.png" style="aspect-ratio: auto 1632 / 460;" width="1632"/></figure>
 <h1 id="custom-fuses">Custom fuses</h1>
 <h2 id="burn-bootloader-command-from-the-cli">Burn Bootloader command from the CLI</h2>
 <p>On a forum post someone mentioned you could burn the fuses from the command line using the same command that the Arduino IDE used to burn the bootloader (fuses included). To get the starter command, you can go to Settings-&gt;verbose output and turn it on for upload. Next time you hit the Tools-&gt;Burn Bootloader button, at the very top of the stdout box will be the command that the IDE tried to run.</p>
-<p class="caption"> String to steal from the Arduino IDE stdout </p>
-<p><img alt="String to steal from the Arduino IDE stdout" class="addpic" height="102" loading="lazy" src="/static/attinyfuses/3.png" style="aspect-ratio: auto 2888 / 102;" width="2888"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> String to steal from the Arduino IDE stdout </figcaption>
+<img alt="String to steal from the Arduino IDE stdout" class="addpic" height="102" loading="lazy" src="/static/attinyfuses/3.png" style="aspect-ratio: auto 2888 / 102;" width="2888"/></figure>
 <p>When we copy this line elsewhere, we can see exactly where the fuses are in the command. They're towards the end, and encoded as bytes. If you ran this in the terminal, it would do the same thing that hitting "Burn Bootloader" in the IDE does. </p>
-<p class="caption"> Pretty-printed Burn Bootloader command from the previous image </p>
-<p><img alt="Pretty-printed Burn Bootloader command from the previous image" class="addpic" height="396" loading="lazy" src="/static/attinyfuses/4.png" style="aspect-ratio: auto 2100 / 396;" width="2100"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> Pretty-printed Burn Bootloader command from the previous image </figcaption>
+<img alt="Pretty-printed Burn Bootloader command from the previous image" class="addpic" height="396" loading="lazy" src="/static/attinyfuses/4.png" style="aspect-ratio: auto 2100 / 396;" width="2100"/></figure>
 <h2 id="determining-fuse-byte-values">Determining fuse byte values</h2>
 <p>One way to set the fuses is to figure out exactly which bits of the LFUSE bytes alter the startup time. In my case, SUT should be 00 for 0ms delay, meaning the right byte should be changed in LFUSE (0x62 above). This approach is possible albeit annoying, and I worried that I had the wrong endian-ness all the time.</p>
-<p><img alt="Fuse Low Byte datasheet table with the SUT1 and SUT0 start-up time bits highlighted" class="addpic" height="670" loading="lazy" src="/static/attinyfuses/5.png" style="aspect-ratio: auto 1638 / 670;" width="1638"/></p>
+<figure class="addpic-figure"><img alt="Fuse Low Byte datasheet table with the SUT1 and SUT0 start-up time bits highlighted" class="addpic" height="670" loading="lazy" src="/static/attinyfuses/5.png" style="aspect-ratio: auto 1638 / 670;" width="1638"/></figure>
 <p>The second time, I realized there were several fuse calculators webpages (like <a href="https://eleccelerator.com/fusecalc/fusecalc.php?chip=attiny85">this</a> or <a href="https://www.engbedded.com/fusecalc/">this</a>) where you could pick the options and it would auto-generate the correct fuse value. Super!</p>
-<p><img alt="Online AVR fuse calculator with preset dropdowns and per-bit checkboxes generating the fuse byte values" class="addpic" height="1460" loading="lazy" src="/static/attinyfuses/6.png" style="aspect-ratio: auto 1684 / 1460;" width="1684"/></p>
+<figure class="addpic-figure"><img alt="Online AVR fuse calculator with preset dropdowns and per-bit checkboxes generating the fuse byte values" class="addpic" height="1460" loading="lazy" src="/static/attinyfuses/6.png" style="aspect-ratio: auto 1684 / 1460;" width="1684"/></figure>
 <p>Once you figure out the fuse bytes, just edit the original Arduino IDE string to include the new values for the appropriate fuses. You can then just run the command in your computer's terminal to set the new fuses on your ATtiny. </p>
 <p>In my case, I just changed the 0x62 in -Ulfuse to 0x42. Now my startup time is &lt;1ms!</p>
-<p class="caption"> No more startup delay </p>
-<p><img alt="No more startup delay" class="addpic" height="680" loading="lazy" src="/static/attinyfuses/7.png" style="aspect-ratio: auto 1058 / 680;" width="1058"/></p>
-<p>Alright, that's all. Cya around!</p></body></html>
+<figure class="addpic-figure"><figcaption class="caption"> No more startup delay </figcaption>
+<img alt="No more startup delay" class="addpic" height="680" loading="lazy" src="/static/attinyfuses/7.png" style="aspect-ratio: auto 1058 / 680;" width="1058"/></figure>
+<p>Alright, that's all. Cya around!</p>
 
 
 

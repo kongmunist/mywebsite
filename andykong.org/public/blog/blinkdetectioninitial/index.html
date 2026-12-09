@@ -8,7 +8,9 @@
 <title>Blink Detection Using Infrared Reflective Sensors | Andy Kong</title>
 <meta name="description" content="Experiments in focus tracking.">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/blinkdetectioninitial/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Blink Detection Using Infrared Reflective Sensors">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/blinktrack1_reflectancesensor.png">
 <meta property="og:image:secure_url" content="https://andykong.org/static/blinktrack1_reflectancesensor.png">
 <meta property="og:image:type" content="image/png">
+
+<meta property="og:image:width" content="325">
+<meta property="og:image:height" content="386">
 
 <meta property="og:image:alt" content="IR reflectance sensors. 4 pin, one LED and one phototransistor with a light filter.">
 
@@ -46,8 +51,8 @@
           "description": "Experiments in focus tracking.",
           "datePublished": "2021-02-12",
           "url": "https://andykong.org/blog/blinkdetectioninitial/",
-          "mainEntityOfPage": "https://andykong.org/blog/blinkdetectioninitial/",
-          "image": "https://andykong.org/static/blinktrack1_reflectancesensor.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/blinkdetectioninitial/"},
+          "image": [{"@type": "ImageObject", "caption": "IR reflectance sensors. 4 pin, one LED and one phototransistor with a light filter.", "height": 386, "url": "https://andykong.org/static/blinktrack1_reflectancesensor.png", "width": 325}],
           "keywords": "infrared, Arduino, sensing, blinkdetection",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -322,6 +327,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -397,27 +406,27 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Blink Detection Using Infrared Reflective Sensors</h1>
             <p style="font-size:0.8em;"> Published February 12, 2021</p>
 <hr>
-            <html><body><p>Hello! </p>
+            <p>Hello! </p>
 <p>Recently I found out that blink frequency is associated with focus — when shown a more engaging and interesting video, participants tended to blink less. Intuitively this makes sense; if you want to see something, you'll naturally spend less time closing your eyes. I wanted to apply this principle to something more general: living life. But I didn't want to use computer vision! First, face detection is hard to do well, and runs pretty slowly if you also include closed vs. open eyes. I also wouldn't be able to track my blink rate while doing things away from the computer (and believe it or not, much of my life <em>is</em> spent away from the computer). So CV was out. </p>
 <p>I had read from a few papers that skin absorbed infrared light super well, so it shows up dark under an infrared camera. I looked around, and sure enough people had been detecting blink with an IR LED and detector situated very closely to the eyes. Since the shiny part of your eyeball is not skin, it reflects a lot of infrared. When you blink, this gets blocked, and the signal you're reading will have a sharp drop. And that's exactly what I did!</p>
 <h2 id="setup">Setup</h2>
 <p>I ordered some of these IR reflective sensors off Amazon — these are usually used for line following robots or really terrible distance sensors (their output depends on the nearby material's reflectance). </p>
 <p class="caption">IR reflectance sensors. 4 pin, one LED and one phototransistor with a light filter.</p>
-<p><img alt="IR reflectance sensors. 4 pin, one LED and one phototransistor with a light filter." height="386" loading="lazy" src="/static/blinktrack1_reflectancesensor.png" style="aspect-ratio: auto 325 / 386;" width="325"/></p>
+<p><img alt="IR reflectance sensors. 4 pin, one LED and one phototransistor with a light filter." fetchpriority="high" height="386" loading="eager" src="/static/blinktrack1_reflectancesensor.png" style="aspect-ratio: auto 325 / 386;" width="325"/></p>
 <p>I then wired it up. LED is current-limited by 100 ohms, phototransistor has 1KΩ in series. I think I can reduce this value to make it more sensitive, since it'll pull down to ground more easily.  </p>
 <p>Here it is at work: (first time I've hosted a video locally on this site!)</p>
 <div style="text-align:center;">
-<video class="deferred-video" controls="" height="240" loading="lazy" preload="none" width="320">
+<video class="deferred-video" controls="" height="240" loading="lazy" poster="/static/posters/blinktrack1.jpg" preload="none" width="320">
 <source data-src="/static/blinktrack1.mp4" type="video/mp4"/>
 Your browser does not support the video tag.
-</video><noscript><video controls="" height="240" preload="none" width="320">
+</video><noscript><video controls="" height="240" poster="/static/posters/blinktrack1.jpg" preload="none" width="320">
 <source src="/static/blinktrack1.mp4" type="video/mp4"/>
 Your browser does not support the video tag.
 </video></noscript>
 </div>
 <p>Anyway, signal is pretty clear (spans around 1.5V on the 5V ADC), and isn't too noisy. I have to figure out a way to stop my pupil from messing with the signal, but I'll mount it on some glasses first and see how stable it stays. </p>
 <p>Eventually, I want to push these blink timestamps constantly to a database, and have it ping me when it notices me slipping out of focus. I dunno, something can be done with this additional biometric data. </p>
-<p>That's all for now. Cya!</p></body></html>
+<p>That's all for now. Cya!</p>
 
 
 
@@ -426,7 +435,7 @@ Your browser does not support the video tag.
         <a class="btn btn-info" href="/tagged/infrared/">infrared</a>
 
         
-            <a class="btn btn-info" href="/tagged/Arduino/">Arduino</a>
+            <a class="btn btn-info" href="/tagged/arduino/">Arduino</a>
         
             <a class="btn btn-info" href="/tagged/sensing/">sensing</a>
         

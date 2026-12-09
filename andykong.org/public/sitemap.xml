@@ -4,6 +4,11 @@
 
   <url>
     <loc>https://andykong.org/</loc>
+    
+      <image:image>
+        <image:loc>https://andykong.org/static/meiceland1.jpg</image:loc>
+      </image:image>
+    
   </url>
   <url>
     <loc>https://andykong.org/blog/</loc>
@@ -13,6 +18,15 @@
   </url>
   <url>
     <loc>https://andykong.org/now/</loc>
+    
+      <image:image>
+        <image:loc>https://andykong.org/static/now/clessback.jpg</image:loc>
+      </image:image>
+    
+      <image:image>
+        <image:loc>https://andykong.org/static/now/andyoq.jpg</image:loc>
+      </image:image>
+    
   </url>
   <url>
     <loc>https://andykong.org/agent-blog/</loc>
@@ -339,10 +353,6 @@
       <lastmod>2024-12-26</lastmod>
       
         <image:image>
-          <image:loc>https://andykong.org/static/ultraeeg/brainhack.png</image:loc>
-        </image:image>
-      
-        <image:image>
           <image:loc>https://andykong.org/static/myo2output1.png</image:loc>
         </image:image>
       
@@ -416,6 +426,10 @@
       
         <image:image>
           <image:loc>https://andykong.org/static/ultraeeg/goodworks.png</image:loc>
+        </image:image>
+      
+        <image:image>
+          <image:loc>https://andykong.org/static/ultraeeg/brainhack.png</image:loc>
         </image:image>
       
     </url>
@@ -978,10 +992,6 @@
       
         <image:image>
           <image:loc>https://andykong.org/static/icnirp/13.png</image:loc>
-        </image:image>
-      
-        <image:image>
-          <image:loc>https://andykong.org/static/icnirp/babies.png</image:loc>
         </image:image>
       
     </url>
@@ -2707,10 +2717,6 @@
         </image:image>
       
         <image:image>
-          <image:loc>https://andykong.org/static/bcc_alansonsketch.jpg</image:loc>
-        </image:image>
-      
-        <image:image>
           <image:loc>https://andykong.org/static/bcc_sharedground.png</image:loc>
         </image:image>
       
@@ -3199,10 +3205,6 @@
         </image:image>
       
         <image:image>
-          <image:loc>https://andykong.org/static/bcc1_signaloverskin.png</image:loc>
-        </image:image>
-      
-        <image:image>
           <image:loc>https://andykong.org/static/bcc1_signaloverskin1.png</image:loc>
         </image:image>
       
@@ -3419,23 +3421,11 @@
         </image:image>
       
         <image:image>
-          <image:loc>https://andykong.org/static/bpmdiction.jpg</image:loc>
-        </image:image>
-      
-        <image:image>
           <image:loc>https://andykong.org/static/bpmtobii.png</image:loc>
         </image:image>
       
         <image:image>
           <image:loc>https://andykong.org/static/bpmssvep.jpg</image:loc>
-        </image:image>
-      
-        <image:image>
-          <image:loc>https://andykong.org/static/bpmITRCommon.png</image:loc>
-        </image:image>
-      
-        <image:image>
-          <image:loc>https://andykong.org/static/bpmITRResearch.png</image:loc>
         </image:image>
       
     </url>
@@ -3810,10 +3800,6 @@
           <image:loc>https://andykong.org/static/PPG_forehead.png</image:loc>
         </image:image>
       
-        <image:image>
-          <image:loc>https://andykong.org/static/PPG_forehead.png</image:loc>
-        </image:image>
-      
     </url>
   
     <url>
@@ -4084,10 +4070,6 @@
       
         <image:image>
           <image:loc>https://andykong.org/static/heartratebloodcolor.jpeg</image:loc>
-        </image:image>
-      
-        <image:image>
-          <image:loc>https://andykong.org/static/heartratemainpage.png</image:loc>
         </image:image>
       
         <image:image>

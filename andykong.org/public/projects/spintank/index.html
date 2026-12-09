@@ -8,7 +8,9 @@
 <title>Spin Tank | Andy Kong</title>
 <meta name="description" content="Testing a novel reactive tank armor that spins to deflect projectiles">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/projects/spintank/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Spin Tank">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/spintankabrams.png">
 <meta property="og:image:secure_url" content="https://andykong.org/static/spintankabrams.png">
 <meta property="og:image:type" content="image/png">
+
+<meta property="og:image:width" content="417">
+<meta property="og:image:height" content="275">
 
 <meta property="og:image:alt" content="Spin Tank">
 
@@ -41,8 +46,8 @@
       "description": "Testing a novel reactive tank armor that spins to deflect projectiles",
       "datePublished": "2019-08-30",
       "url": "https://andykong.org/projects/spintank/",
-      "mainEntityOfPage": "https://andykong.org/projects/spintank/",
-      "image": "https://andykong.org/static/spintankabrams.png",
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/projects/spintank/"},
+      "image": [{"@type": "ImageObject", "caption": "Spin Tank: Testing a novel reactive tank armor that spins to deflect projectiles", "height": 275, "url": "https://andykong.org/static/spintankabrams.png", "width": 417}],
       "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
       "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
     }
@@ -205,6 +210,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -276,9 +285,9 @@
                 <p style="margin-bottom: 5px; margin-top: 0px">Published: 2019-08-30</p>
 
                 <hr>
-            <html><body><div class="d-block mx-auto" style="text-align:center;"><iframe allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" frameborder="0" height="315" loading="lazy" src="https://www.youtube.com/embed/Mt7v1JGItN0" width="560"></iframe></div>
+            <div class="d-block mx-auto" style="text-align:center;"><iframe allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" frameborder="0" height="315" loading="lazy" src="https://www.youtube.com/embed/Mt7v1JGItN0" width="560"></iframe></div>
 <p>"The problem with modern day tank armor is that it relies too heavily on brute strength for defense. Armor can be made to actively resist attacks by means of a light, rapidly rotating hull that deflects projectiles instead of the heavy armor plates used today that simply endure every hit thrown at them."</p>
-<p>Click <a href="https://andykong.org/blog/spintank1/">here</a> to read more about my motivation and reasoning behind the Spin Tank</p></body></html>
+<p>Click <a href="https://andykong.org/blog/spintank1/">here</a> to read more about my motivation and reasoning behind the Spin Tank</p>
         </div>
         <p style="line-height:300%;">&nbsp;</p>
 </div>

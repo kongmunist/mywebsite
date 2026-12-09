@@ -8,16 +8,21 @@
 <title>Replacing Timing.app | Andy Kong</title>
 <meta name="description" content="Doing self-logging">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/replacingtiming/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Replacing Timing.app">
 <meta property="og:description" content="Doing self-logging">
 <meta property="og:url" content="https://andykong.org/blog/replacingtiming/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/rt_timingdashboard.png">
-<meta property="og:image:secure_url" content="https://andykong.org/static/rt_timingdashboard.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://andykong.org/static/og/rt_timingdashboard-72e6b5f8.jpg">
+<meta property="og:image:secure_url" content="https://andykong.org/static/og/rt_timingdashboard-72e6b5f8.jpg">
+<meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="1196">
+<meta property="og:image:height" content="1024">
 
 <meta property="og:image:alt" content="Screencap of my Timing history for the past year">
 
@@ -33,7 +38,7 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="Replacing Timing.app">
 <meta name="twitter:description" content="Doing self-logging">
-<meta name="twitter:image" content="https://andykong.org/static/rt_timingdashboard.png">
+<meta name="twitter:image" content="https://andykong.org/static/og/rt_timingdashboard-72e6b5f8.jpg">
 <meta name="twitter:image:alt" content="Screencap of my Timing history for the past year">
 
     
@@ -45,8 +50,8 @@
           "description": "Doing self-logging",
           "datePublished": "2022-01-09",
           "url": "https://andykong.org/blog/replacingtiming/",
-          "mainEntityOfPage": "https://andykong.org/blog/replacingtiming/",
-          "image": "https://andykong.org/static/rt_timingdashboard.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/replacingtiming/"},
+          "image": [{"@type": "ImageObject", "caption": "Screencap of my Timing history for the past year", "height": 1024, "url": "https://andykong.org/static/rt_timingdashboard.png", "width": 1196}, {"@type": "ImageObject", "caption": "CPU time for Timing", "height": 164, "url": "https://andykong.org/static/rt_cputesttiming.png", "width": 811}, {"@type": "ImageObject", "caption": "CPU time for Casey", "height": 199, "url": "https://andykong.org/static/rt_cputestcasey.png", "width": 824}, {"@type": "ImageObject", "caption": "Compressed and uncompressed log sizes for Casey, Finder screenshot", "height": 46, "url": "https://andykong.org/static/rt_stotestcasey.png", "width": 346}, {"@type": "ImageObject", "caption": "My Timing records and how much space they take up", "height": 374, "url": "https://andykong.org/static/rt_stotimingrecords.png", "width": 566}],
           "keywords": "quantifiedself, applescript, python",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -321,6 +326,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -396,9 +405,9 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Replacing Timing.app</h1>
             <p style="font-size:0.8em;"> Published January 9, 2022</p>
 <hr>
-            <html><body><p>I have been working on replacing a piece of software I use on a weekly basis. The Mac app <a href="https://timingapp.com/">Timing</a> is a computer context tracker, which is to say it logs what windows have been open as long as you're using it. It even offers you a beautiful interface to interact with your data through.</p>
+            <p>I have been working on replacing a piece of software I use on a weekly basis. The Mac app <a href="https://timingapp.com/">Timing</a> is a computer context tracker, which is to say it logs what windows have been open as long as you're using it. It even offers you a beautiful interface to interact with your data through.</p>
 <p class="caption">My Timing history for the past year</p>
-<p><img alt="Screencap of my Timing history for the past year" height="1024" loading="lazy" src="/static/rt_timingdashboard.png" style="aspect-ratio: auto 1196 / 1024;" width="1196"/></p>
+<p><img alt="Screencap of my Timing history for the past year" fetchpriority="high" height="1024" loading="eager" src="/static/rt_timingdashboard.png" style="aspect-ratio: auto 1196 / 1024;" width="1196"/></p>
 <p>Timing has cost me $8.50 a month for the past 6 months, and they primarily target freelancers who bill clients by the hour. Unfortunately, I am not a contractor, and Timing does not help me track hours. Timing just offers me a cool composite of time as I've spent it on my laptop in the past day/week/month. And though I can't justify its cost,  I still love the functionality. So I've been trying to replace it. </p>
 <h1 id="general-plan">General plan</h1>
 <p>Timing calls itself a time tracker, but I don't think that's really what I want. I want to know how I'm using my laptop during the course of a day, and make adjustments based on whatever I happen to want to change.</p>
@@ -432,7 +441,7 @@
 <h1 id="conclusion">Conclusion</h1>
 <p>I want to conclude by saying that Timing is a beautifully polished piece of software. I applaud the Timing team for making such a smooth application that does one job and does it well. But it isn't what I wanted, and it's a bit expensive for me. </p>
 <p>The storage and performance don't matter so much since we're talking about such small beans (7 secs on 16 minutes is around 0.7%, 320MB vs 3.2GB is not such a big swing for a year of data), but this is my current optimization. </p>
-<p>More progress tomorrow. </p></body></html>
+<p>More progress tomorrow. </p>
 
 
 

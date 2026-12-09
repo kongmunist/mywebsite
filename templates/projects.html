@@ -28,8 +28,8 @@
       "description": {{ preview.description|tojson }},
       "datePublished": {{ page.meta.date.isoformat()|tojson }},
       "url": {{ preview.url|tojson }},
-      "mainEntityOfPage": {{ preview.url|tojson }},
-      "image": {{ preview.image|tojson }},
+      "mainEntityOfPage": {"@type": "WebPage", "@id": {{ preview.url|tojson }}},
+      "image": {{ (preview.page_images if preview.page_images else preview.image)|tojson }},
       "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
       "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
     }

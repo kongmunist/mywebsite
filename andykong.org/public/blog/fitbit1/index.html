@@ -8,7 +8,9 @@
 <title>How to get access to your Fitbit data (API tutorial) | Andy Kong</title>
 <meta name="description" content="Navigating a slightly complicated process for API noobs">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/fitbit1/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="How to get access to your Fitbit data (API tutorial)">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/fitbit1_register.png">
 <meta property="og:image:secure_url" content="https://andykong.org/static/fitbit1_register.png">
 <meta property="og:image:type" content="image/png">
+
+<meta property="og:image:width" content="990">
+<meta property="og:image:height" content="561">
 
 <meta property="og:image:alt" content="Register a Fitbit app page">
 
@@ -45,8 +50,8 @@
           "description": "Navigating a slightly complicated process for API noobs",
           "datePublished": "2021-07-26",
           "url": "https://andykong.org/blog/fitbit1/",
-          "mainEntityOfPage": "https://andykong.org/blog/fitbit1/",
-          "image": "https://andykong.org/static/fitbit1_register.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/fitbit1/"},
+          "image": [{"@type": "ImageObject", "caption": "Register a Fitbit app page", "height": 561, "url": "https://andykong.org/static/fitbit1_register.png", "width": 990}, {"@type": "ImageObject", "caption": "Successful heartrate output from the terminal", "height": 324, "url": "https://andykong.org/static/fitbit1_heartrateout.png", "width": 984}],
           "keywords": "tutorial, API, fitbit",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -321,6 +326,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -396,20 +405,20 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">How to get access to your Fitbit data (API tutorial)</h1>
             <p style="font-size:0.8em;"> Published July 26, 2021</p>
 <hr>
-            <html><body><p>I bought a Fitbit to access my heartrate live, or at least to track the way it changes over time. After wearing it for about two weeks, I figured I had enough data to begin requesting it through their API. However, I got confused because there's a bunch of different API names and webpages. I figured it out, and here's how you do the same.</p>
+            <p>I bought a Fitbit to access my heartrate live, or at least to track the way it changes over time. After wearing it for about two weeks, I figured I had enough data to begin requesting it through their API. However, I got confused because there's a bunch of different API names and webpages. I figured it out, and here's how you do the same.</p>
 <p>My end goal is a command line GET request that dumps my heartrate logs, for use in Python scripts or a website. To get there, we will use the Web API.</p>
 <h1 id="1-sign-in-and-register-your-app-here">1. Sign in and register your app <a href="https://dev.fitbit.com/apps/new">here</a></h1>
 <p>Any URL will do for every URL they ask you for. For every URL I just used my personal website (the one you're sitting on now!). This is meant for external users, so when they agree to let you access their data you can get their authorization token. However, I'm just setting it up once, so I'm ok with manually snipping out my keys and such from the URL redirect. </p>
 <p>I also selected "Personal" while registering my app, so I can get higher fidelity heartrate data.</p>
 <p class="caption">Register a Fitbit app page</p>
-<p><img alt="Register a Fitbit app page" height="561" loading="lazy" src="/static/fitbit1_register.png" style="aspect-ratio: auto 990 / 561;" width="990"/></p>
+<p><img alt="Register a Fitbit app page" fetchpriority="high" height="561" loading="eager" src="/static/fitbit1_register.png" style="aspect-ratio: auto 990 / 561;" width="990"/></p>
 <h1 id="2-head-to-manage-my-apps-and-click-on-oath-20-tutorial-page-link-here">2. Head to "Manage My Apps" and click on "Oath 2.0 tutorial page" <a href="https://dev.fitbit.com/apps/oauthinteractivetutorial">[link here]</a></h1>
 <p>I left all the settings default and clicked the link under step 1. Accept the agreement, and you will be redirected to the page you filled in earlier, with a bunch of params after a "#". Copy everything past the "#" and paste it in the "2. Parse response"</p>
 <p>After pasting, the site should auto-generate you an "API endpoint URL: <code>https://api.fitbit.com/1/user/-/profile.json</code>" as a <code>curl</code> command. It redirects to your own profile though. To ask for more useful information, you can check out the Web API reference <a href="https://dev.fitbit.com/build/reference/web-api/heart-rate/">here</a>. For instance, to get heartrate, the API endpoint is <code>https://api.fitbit.com/1/user/-/activities/heart/date/today/1d.json</code>. Paste this in, and you should see the command change. </p>
 <p>I'm not going to show you any commands I ran, that would give away my Auth token. Here's the results of the heartrate one though. Granularity goes down to 1 second, though I'm not sure why you would need that. </p>
 <p class="caption">Successful heartrate output from the terminal</p>
 <p><img alt="Successful heartrate output from the terminal" height="324" loading="lazy" src="/static/fitbit1_heartrateout.png" style="aspect-ratio: auto 984 / 324;" width="984"/></p>
-<p>This is a short post, but I wasn't sure what else needed to be done while I was navigating the process. Turns out it's just two things. Cya next time!</p></body></html>
+<p>This is a short post, but I wasn't sure what else needed to be done while I was navigating the process. Turns out it's just two things. Cya next time!</p>
 
 
 
@@ -418,7 +427,7 @@
         <a class="btn btn-info" href="/tagged/tutorial/">tutorial</a>
 
         
-            <a class="btn btn-info" href="/tagged/API/">API</a>
+            <a class="btn btn-info" href="/tagged/api/">API</a>
         
             <a class="btn btn-info" href="/tagged/fitbit/">fitbit</a>
         

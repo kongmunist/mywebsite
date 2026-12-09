@@ -8,18 +8,23 @@
 <title>MonoChrome: In Defense Of Using One Chrome Window At A Time | Andy Kong</title>
 <meta name="description" content="Browser meta-war">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/monochrome/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="MonoChrome: In Defense Of Using One Chrome Window At A Time">
 <meta property="og:description" content="Browser meta-war">
 <meta property="og:url" content="https://andykong.org/blog/monochrome/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/monochrome/0.jpeg">
-<meta property="og:image:secure_url" content="https://andykong.org/static/monochrome/0.jpeg">
+<meta property="og:image" content="https://andykong.org/static/og/monochrome-3-e6b60d47.jpg">
+<meta property="og:image:secure_url" content="https://andykong.org/static/og/monochrome-3-e6b60d47.jpg">
 <meta property="og:image:type" content="image/jpeg">
 
-<meta property="og:image:alt" content="macOS Mission Control showing many app windows crowded onto a single desktop">
+<meta property="og:image:width" content="467">
+<meta property="og:image:height" content="1200">
+
+<meta property="og:image:alt" content="Sidebar of stale saved tab collections, every one created 3 years ago">
 
 <meta property="article:published_time" content="2024-06-12">
 <meta property="article:author" content="https://andykong.org/">
@@ -33,8 +38,8 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="MonoChrome: In Defense Of Using One Chrome Window At A Time">
 <meta name="twitter:description" content="Browser meta-war">
-<meta name="twitter:image" content="https://andykong.org/static/monochrome/0.jpeg">
-<meta name="twitter:image:alt" content="macOS Mission Control showing many app windows crowded onto a single desktop">
+<meta name="twitter:image" content="https://andykong.org/static/og/monochrome-3-e6b60d47.jpg">
+<meta name="twitter:image:alt" content="Sidebar of stale saved tab collections, every one created 3 years ago">
 
     
         <script type="application/ld+json">
@@ -45,8 +50,8 @@
           "description": "Browser meta-war",
           "datePublished": "2024-06-12",
           "url": "https://andykong.org/blog/monochrome/",
-          "mainEntityOfPage": "https://andykong.org/blog/monochrome/",
-          "image": "https://andykong.org/static/monochrome/0.jpeg",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/monochrome/"},
+          "image": [{"@type": "ImageObject", "caption": "macOS Mission Control showing many app windows crowded onto a single desktop", "height": 177, "url": "https://andykong.org/static/monochrome/0.jpeg", "width": 284}, {"@type": "ImageObject", "caption": "Single Chrome tab strip holding about a dozen tabs for email, docs, and papers", "height": 68, "url": "https://andykong.org/static/monochrome/1.png", "width": 2468}, {"@type": "ImageObject", "caption": "Saved tab collection named before apple with 55 links, created 3 years ago", "height": 184, "url": "https://andykong.org/static/monochrome/2.png", "width": 524}, {"@type": "ImageObject", "caption": "Sidebar of stale saved tab collections, every one created 3 years ago", "height": 1332, "url": "https://andykong.org/static/monochrome/3.png", "width": 518}],
           "keywords": "internet, chrome, browsers",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -321,6 +326,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -396,20 +405,20 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">MonoChrome: In Defense Of Using One Chrome Window At A Time</h1>
             <p style="font-size:0.8em;"> Published June 12, 2024</p>
 <hr>
-            <html><body><p>Hello. Today I'm going to tell you about a work-style switch I made about a year ago. First, a tangent.</p>
+            <p>Hello. Today I'm going to tell you about a work-style switch I made about a year ago. First, a tangent.</p>
 <h1 id="tangent">Tangent</h1>
-<p><img alt="macOS Mission Control showing many app windows crowded onto a single desktop" class="addpic" height="177" loading="lazy" src="/static/monochrome/0.jpeg" style="aspect-ratio: auto 284 / 177;" width="284"/></p>
+<figure class="addpic-figure"><img alt="macOS Mission Control showing many app windows crowded onto a single desktop" class="addpic" fetchpriority="high" height="177" loading="eager" src="/static/monochrome/0.jpeg" style="aspect-ratio: auto 284 / 177;" width="284"/></figure>
 <p>In 2021, I watched a coworker swipe up their Mission Control page to reveal ~20 different applications all on the same desktop. Extremely surprised, I asked why they did that, and they said it was faster. At the time, thought of only using 1 desktop was alien to me because I segregated each work subject into a different desktop (PCBs, software, messenger apps).</p>
 <p>Later I realized multiple desktops actually do suck — there's a 0.5-1 second delay when switching desktops which cannot be reduced, and my ProMotion 120Hz screen never turns on when I have multiple desktops. This is, I think, a hard limitation meant to guarantee the OS has enough time to shift memory around and load up the main apps in the new window. But it slowed me down, and then I started using a single desktop. </p>
 <h1 id="main-point">Main point</h1>
 <p>I used to do the same thing with my Chrome tabs. 100 tabs spread across 4 windows, constantly alt-tabbing through to find the right one. One for electronics, one for articles and blog posts, one for wikipedia pages to read, etc. This was a bad strat, but at the time I felt "organized". </p>
 <p>But the same thing was true for multiple Desktops, why not apply the same lessons? Now I just keep one window open. If it gets cluttered, I go through and clear it out. Article? Read and close it. Personal blog you want to correspond with? Write them an email and close it. If you don't have time now, just save it in a Google doc or the Notes app, I'm sure you'll get back to it, if it's so important <em>wink wink</em></p>
-<p><img alt="Single Chrome tab strip holding about a dozen tabs for email, docs, and papers" class="addpic" height="68" loading="lazy" src="/static/monochrome/1.png" style="aspect-ratio: auto 2468 / 68;" width="2468"/></p>
+<figure class="addpic-figure"><img alt="Single Chrome tab strip holding about a dozen tabs for email, docs, and papers" class="addpic" height="68" loading="lazy" src="/static/monochrome/1.png" style="aspect-ratio: auto 2468 / 68;" width="2468"/></figure>
 <p>As an example, my current window (above) is just stuff I need to take notes on. These are all the tabs I have open. Contrast with my old "Session Buddy" saved tab lists which I've never ever looked twice at:</p>
-<p><img alt="Saved tab collection named before apple with 55 links, created 3 years ago" class="addpic" height="184" loading="lazy" src="/static/monochrome/2.png" style="aspect-ratio: auto 524 / 184;" width="524"/></p>
-<p><img alt="Sidebar of stale saved tab collections, every one created 3 years ago" class="addpic" height="1332" loading="lazy" src="/static/monochrome/3.png" style="aspect-ratio: auto 518 / 1332;" width="518"/></p>
+<figure class="addpic-figure"><img alt="Saved tab collection named before apple with 55 links, created 3 years ago" class="addpic" height="184" loading="lazy" src="/static/monochrome/2.png" style="aspect-ratio: auto 524 / 184;" width="524"/></figure>
+<figure class="addpic-figure"><img alt="Sidebar of stale saved tab collections, every one created 3 years ago" class="addpic" height="1332" loading="lazy" src="/static/monochrome/3.png" style="aspect-ratio: auto 518 / 1332;" width="518"/></figure>
 <p>Imagine, I have hundreds of these lists, totally rotting in there. </p>
-<p>Seize the day, close those tabs, and take back the RAM for the important stuff: your buttery-smooth 120Hz screen refresh rate </p></body></html>
+<p>Seize the day, close those tabs, and take back the RAM for the important stuff: your buttery-smooth 120Hz screen refresh rate </p>
 
 
 

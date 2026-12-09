@@ -8,7 +8,9 @@
 <title>Body Channel Communication Tutorial Pt. 1 | Andy Kong</title>
 <meta name="description" content="Harnessing the body&#39;s conductivity as a signal path">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/bcc1/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Body Channel Communication Tutorial Pt. 1">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/bcc1_signaloverskin.png">
 <meta property="og:image:secure_url" content="https://andykong.org/static/bcc1_signaloverskin.png">
 <meta property="og:image:type" content="image/png">
+
+<meta property="og:image:width" content="683">
+<meta property="og:image:height" content="344">
 
 <meta property="og:image:alt" content="Serial plotter transmitting signal over the skin">
 
@@ -45,8 +50,8 @@
           "description": "Harnessing the body\u0027s conductivity as a signal path",
           "datePublished": "2021-04-17",
           "url": "https://andykong.org/blog/bcc1/",
-          "mainEntityOfPage": "https://andykong.org/blog/bcc1/",
-          "image": "https://andykong.org/static/bcc1_signaloverskin.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/bcc1/"},
+          "image": [{"@type": "ImageObject", "caption": "Serial plotter transmitting signal over the skin", "height": 344, "url": "https://andykong.org/static/bcc1_signaloverskin.png", "width": 683}, {"@type": "ImageObject", "caption": "Arduino with jumper wire outputting the digital signal", "height": 1118, "url": "https://andykong.org/static/bcc1_sender.jpg", "width": 1832}, {"@type": "ImageObject", "caption": "Arduino with jumper wire on analog pin, which is connected to the ground by resistor", "height": 1214, "url": "https://andykong.org/static/bcc1_receiver.jpg", "width": 1796}, {"@type": "ImageObject", "caption": "Serial plotter of baseline analog pin readings", "height": 229, "url": "https://andykong.org/static/bcc1_baselineanalognoise.png", "width": 412}, {"@type": "ImageObject", "caption": "Serial plotter of analog pin readings with jumper wire attached", "height": 225, "url": "https://andykong.org/static/bcc1_baselinewithwire.png", "width": 422}, {"@type": "ImageObject", "caption": "Serial plotter of analog pin readings with human holding jumper wire", "height": 221, "url": "https://andykong.org/static/bcc1_baselinetouchinganalognoise.png", "width": 408}, {"@type": "ImageObject", "caption": "Shared ground setup (technically they\u0027re already connected through the laptop\u0027s ground)", "height": 922, "url": "https://andykong.org/static/bcc1_connectedground.jpg", "width": 1545}, {"@type": "ImageObject", "caption": "Square wave being transferred over human touch without reference", "height": 341, "url": "https://andykong.org/static/bcc1_signaloverskin1.png", "width": 683}, {"@type": "ImageObject", "caption": "Noise when touching receiver pin without touching signal pin", "height": 342, "url": "https://andykong.org/static/bcc1_nosignaloverskin.png", "width": 682}, {"@type": "ImageObject", "caption": "No shared ground setup", "height": 822, "url": "https://andykong.org/static/bcc1_connectednoground.jpg", "width": 1486}, {"@type": "ImageObject", "caption": "Unconnected vs. connected ground BCC signal", "height": 345, "url": "https://andykong.org/static/bcc1_ngvsg.png", "width": 685}, {"@type": "ImageObject", "caption": "Received signal while I hold the signal wire vs when I don\u0027t", "height": 345, "url": "https://andykong.org/static/bcc1_ng_touchvsnotouch.png", "width": 684}, {"@type": "ImageObject", "caption": "Received signal while I hold the receiving wire then release it", "height": 347, "url": "https://andykong.org/static/bcc1_ng_touchvsnotouch2.png", "width": 685}],
           "keywords": "hci, microcontroller, bcc",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -321,6 +326,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -396,9 +405,9 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Body Channel Communication Tutorial Pt. 1</h1>
             <p style="font-size:0.8em;"> Published April 17, 2021</p>
 <hr>
-            <html><body><p>Hello! Today I'm going to be talking about some preliminary experiments I did involving body channel communication, or BCC. BCC is a technique that uses the body's natural conductivity as a signal path, allowing your devices to talk to anything you touch. I implemented a basic version that requires a shared ground, some experiments from an implementation without a shared ground, and show practical techniques that worked for me. </p>
+            <p>Hello! Today I'm going to be talking about some preliminary experiments I did involving body channel communication, or BCC. BCC is a technique that uses the body's natural conductivity as a signal path, allowing your devices to talk to anything you touch. I implemented a basic version that requires a shared ground, some experiments from an implementation without a shared ground, and show practical techniques that worked for me. </p>
 <p class="caption">Transmitting signal over the skin</p>
-<p><img alt="Serial plotter transmitting signal over the skin" height="344" loading="lazy" src="/static/bcc1_signaloverskin.png" style="aspect-ratio: auto 683 / 344;" width="683"/></p>
+<p><img alt="Serial plotter transmitting signal over the skin" fetchpriority="high" height="344" loading="eager" src="/static/bcc1_signaloverskin.png" style="aspect-ratio: auto 683 / 344;" width="683"/></p>
 <p><br/></p>
 <h1 id="background">Background</h1>
 <hr/>
@@ -460,7 +469,7 @@
 <p>The detection is sizing up to be fairly tricky, but I think that we should be able to detect the signal even when the grounds are not shared. There's already a clear difference between touching signal and not, but we need to do some work on conditioning the signal to better cross the human-pin divide.</p>
 <h1 id="next-steps">Next steps</h1>
 <p>This is a 10Hz signal, which is fairly slow. We can make it much higher, but I needed to go low to show the plots properly on the serial plotter. However, we're limited by the ADC time, which is middling on an Arduino. We may need to switch to another microcontroller if we want more speed. With a higher frequency, we also get better coupling to ground, which hopefully gives us a better transferred signal.</p>
-<p>We're gonna try bits next! Cya then!</p></body></html>
+<p>We're gonna try bits next! Cya then!</p>
 
 
 

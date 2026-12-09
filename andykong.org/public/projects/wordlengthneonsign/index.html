@@ -8,7 +8,9 @@
 <title>Physical Word Length Calculator | Andy Kong</title>
 <meta name="description" content="Calculator to determine how much string you need to spell a word">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/projects/wordlengthneonsign/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Physical Word Length Calculator">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/physicalwordlength.png">
 <meta property="og:image:secure_url" content="https://andykong.org/static/physicalwordlength.png">
 <meta property="og:image:type" content="image/png">
+
+<meta property="og:image:width" content="415">
+<meta property="og:image:height" content="266">
 
 <meta property="og:image:alt" content="Physical Word Length Calculator">
 
@@ -41,8 +46,8 @@
       "description": "Calculator to determine how much string you need to spell a word",
       "datePublished": "2021-02-01",
       "url": "https://andykong.org/projects/wordlengthneonsign/",
-      "mainEntityOfPage": "https://andykong.org/projects/wordlengthneonsign/",
-      "image": "https://andykong.org/static/physicalwordlength.png",
+      "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/projects/wordlengthneonsign/"},
+      "image": [{"@type": "ImageObject", "caption": "Physical Word Length Calculator: Calculator to determine how much string you need to spell a word", "height": 266, "url": "https://andykong.org/static/physicalwordlength.png", "width": 415}],
       "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
       "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
     }
@@ -205,6 +210,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -276,7 +285,7 @@
                 <p style="margin-bottom: 5px; margin-top: 0px">Published: 2021-02-01</p>
 
                 <hr>
-            <html><body><p>Hi! I'm making a neon sign with cursive on it, and wanted to know how much neon I'd need to spell out all the letters. To do this in real life, you'd need to cover each letter in string and measure the string, or draw it on a computer and count how long the curve was. </p>
+            <p>Hi! I'm making a neon sign with cursive on it, and wanted to know how much neon I'd need to spell out all the letters. To do this in real life, you'd need to cover each letter in string and measure the string, or draw it on a computer and count how long the curve was. </p>
 <p>I wasn't able to find the latter calculator anywhere, so I wrote this little p5.js sketch that you draw a letter onto and it tells you how many pixels long it is. Using this total pixel length and your neon wire length, you can calculate the inches/pixel and figure out how large your letters can be. </p>
 <h2 id="instructions">Instructions</h2>
 <p>Draw on this canvas and when you release the letter it'll tell you how many pixels long you drew. It doesn't matter how fast you draw, it'll be about the same length either way.</p>
@@ -348,7 +357,7 @@
         }
     }
 
-</script></body></html>
+</script>
         </div>
         <p style="line-height:300%;">&nbsp;</p>
 </div>

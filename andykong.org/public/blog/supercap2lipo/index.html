@@ -8,16 +8,21 @@
 <title>Supercapacitor To Lithium Battery Converter | Andy Kong</title>
 <meta name="description" content="To enable powering all lithium battery devices with chunky supercaps instead">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/supercap2lipo/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Supercapacitor To Lithium Battery Converter">
 <meta property="og:description" content="To enable powering all lithium battery devices with chunky supercaps instead">
 <meta property="og:url" content="https://andykong.org/blog/supercap2lipo/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/cap2lipo_capsize.jpg">
-<meta property="og:image:secure_url" content="https://andykong.org/static/cap2lipo_capsize.jpg">
+<meta property="og:image" content="https://andykong.org/static/og/cap2lipo_capsize-4a8ecb9d.jpg">
+<meta property="og:image:secure_url" content="https://andykong.org/static/og/cap2lipo_capsize-4a8ecb9d.jpg">
 <meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="936">
+<meta property="og:image:height" content="1200">
 
 <meta property="og:image:alt" content="Size of the supercap, here charging my FitBit">
 
@@ -34,7 +39,7 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="Supercapacitor To Lithium Battery Converter">
 <meta name="twitter:description" content="To enable powering all lithium battery devices with chunky supercaps instead">
-<meta name="twitter:image" content="https://andykong.org/static/cap2lipo_capsize.jpg">
+<meta name="twitter:image" content="https://andykong.org/static/og/cap2lipo_capsize-4a8ecb9d.jpg">
 <meta name="twitter:image:alt" content="Size of the supercap, here charging my FitBit">
 
     
@@ -46,8 +51,8 @@
           "description": "To enable powering all lithium battery devices with chunky supercaps instead",
           "datePublished": "2022-02-14",
           "url": "https://andykong.org/blog/supercap2lipo/",
-          "mainEntityOfPage": "https://andykong.org/blog/supercap2lipo/",
-          "image": "https://andykong.org/static/cap2lipo_capsize.jpg",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/supercap2lipo/"},
+          "image": [{"@type": "ImageObject", "caption": "Size of the supercap, here charging my FitBit", "height": 1772, "url": "https://andykong.org/static/cap2lipo_capsize.jpg", "width": 1382}, {"@type": "ImageObject", "caption": "Supercap board alone", "height": 633, "url": "https://andykong.org/static/cap2lipo_board.jpg", "width": 645}, {"@type": "ImageObject", "caption": "Setup for testing the board", "height": 1367, "url": "https://andykong.org/static/cap2lipo_testsetup.jpg", "width": 1210}, {"@type": "ImageObject", "caption": "Maximum continuous current out at 4V output", "height": 1010, "url": "https://andykong.org/static/cap2lipo_currentout.png", "width": 1652}, {"@type": "ImageObject", "caption": "Efficiency at 4V for various input voltages", "height": 1008, "url": "https://andykong.org/static/cap2lipo_efficiency.png", "width": 1636}],
           "keywords": "electronics, pcb, supercapacitor, build18",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -322,6 +327,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -397,9 +406,9 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Supercapacitor To Lithium Battery Converter</h1>
             <p style="font-size:0.8em;"> Published February 14, 2022</p>
 <hr>
-            <html><body><p>This past weekend, I attended my last Build18 as an undergrad. Build18 is a hardware hackathon at CMU which gives student teams a $300 budget to buy any parts they want, to build any project they'd like. This time around, I decided to convert a smartphone to use a supercapacitor instead of its lithium battery. The benefit of a supercapacitor is that it's easier to hold, and that it can charge around 100x faster than a lithium battery. The only downside is that it's massive. </p>
+            <p>This past weekend, I attended my last Build18 as an undergrad. Build18 is a hardware hackathon at CMU which gives student teams a $300 budget to buy any parts they want, to build any project they'd like. This time around, I decided to convert a smartphone to use a supercapacitor instead of its lithium battery. The benefit of a supercapacitor is that it's easier to hold, and that it can charge around 100x faster than a lithium battery. The only downside is that it's massive. </p>
 <p class="caption">Size of the supercap, here charging my FitBit</p>
-<p><img alt="Size of the supercap, here charging my FitBit" height="1772" loading="lazy" src="/static/cap2lipo_capsize.jpg" style="aspect-ratio: auto 1382 / 1772;" width="1382"/></p>
+<p><img alt="Size of the supercap, here charging my FitBit" fetchpriority="high" height="1772" loading="eager" src="/static/cap2lipo_capsize.jpg" style="aspect-ratio: auto 1382 / 1772;" width="1382"/></p>
 <p>To replace the lipo, I needed to convert supercapacitor voltages (0-3V) to lithium battery voltages (3.7-4.2V). The most common boost/buck-boost circuits online start working at 3V, which is just out of reach of all supercaps, so I made custom boost converter board based on an application note from the <a href="https://www.analog.com/en/products/ltc3124.html">LTC3124</a>. This post tests a few metrics of this board. </p>
 <p>Most consumer electronics use lipos, and by making this board, I hope to make any future device supercap conversions easy to do. The boost converter circuit keeps working down to 0.5V, and only kicks in around 1.7V. </p>
 <p class="caption">Supercap board alone</p>
@@ -421,7 +430,7 @@
 <p>Crudely, the efficiency cuts down the capacity by 75%, and it only works (for smartphones, depends on current load) down to around 1.25V. At peak, the supercap is 2.85V, so we can use 1.25^2/2.85^2 = 80.7% of the power in the cap. This means when we calculate the equivalent lipo capacity of a supercap, we need to downrate it to 60% of total capacity. Ouch!</p>
 <p>Could another boost converter be better? Well, the 80% downgrade is inherent to the supercapacitor at certain current output needs, and I don't think many boards can boost and output &gt;0.5A below 1.25V. I did see one more TI part which was out of stock for two years though, and it can do a bit higher current. The 75% efficiency can be better, but not at high current draws, and is capped at 90%. A realistically perfect converter would yield around 90%x90% = 80% of the supercapacitor power, which is a lot more than this board's 60%. However, this converter board works pretty well, and it's not like supercapacitors don't already have a supply issue already. </p>
 <h1 id="conclusion">Conclusion</h1>
-<p>One day I will get my hands on that TPS chip, but until next time, cya!</p></body></html>
+<p>One day I will get my hands on that TPS chip, but until next time, cya!</p>
 
 
 

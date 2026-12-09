@@ -40,13 +40,13 @@ There's a lot of recommendations on the datasheet for where to place everything,
 
 # Embedded / Software
 
-{{ add_pic("rp2040_bringup/5.jpg", "My board") }}
+{{ add_pic("rp2040_bringup/5.jpg", "My board", alt="Custom soldered RP2040 microcontroller PCB board ready for USB BOOTSEL bring-up") }}
 
 When you first plug it in, the RP2040 will not show up as a progammable device port in the Arduino IDE, instead your computer will beep and tell you about the new USB flash drive you just plugged in. The USB device that shows up is the RP2040 in BOOTSEL mode, which by default exposes itself as a USB stick which you can program via drag n' drop with a .uf2 file. The IC saves the program to flash and unplugs itself (in software). After you upload a valid uf2, the RP2040 stops showing up as a USB mass storage device, and if you want to upload another UF2 (instead of through the IDE) you'll need to power cycle it while holding down the BOOTSEL button. 
 
 If it doesn't show up as a USB device, that sucks (you may have forgotten to route the power (I did this), just probe stuff and look at the schematic until it makes sense. 
 
-{{ add_pic("rp2040_bringup/6.png", "from [here](https://th.cytron.io/tutorial/setting-up-maker-uno-rp2040-arduino)") }}
+{{ add_pic("rp2040_bringup/6.png", "from [here](https://th.cytron.io/tutorial/setting-up-maker-uno-rp2040-arduino)", alt="RP2040 appearing as a removable RPI-RP2 USB mass storage drive in BOOTSEL mode") }}
 
 Now you might be thinking to yourself, where do I get a .uf2 file? Ok so three ways I know of. 
 

@@ -12,7 +12,7 @@ A friend recently complained that there was no product that could take in an ele
 	<li>Easily wire-able inputs</li>
 </ul>
 
-<img class="d-block mx-auto" src="{{ url_for("static",filename="ampbox.png") }}"/>
+<img class="d-block mx-auto" src="{{ url_for("static",filename="ampbox.png") }}" alt="Amp Box battery-powered adjustable-gain portable analog signal amplifier with clippable inputs"/>
 
 ### Rundown
 
@@ -22,7 +22,7 @@ To turn it on, simply flick the power button on the left to the on position. Thi
 
 The red and black inputs and solid wires allow you to plug in components or alligator clip them to the input solid cores. To see the amplified signal, simply clip onto the left half of the feedback resistor. 
 
-<img class="d-block mx-auto" src="{{ url_for("static",filename="ampboxcircuit.png") }}"/>
+<img class="d-block mx-auto" src="{{ url_for("static",filename="ampboxcircuit.png") }}" alt="Close-up of the Amp Box internal op-amp amplifier circuit, 5k voltage divider, feedback resistor, and gain potentiometer"/>
 
 The potentiometer leads to ground, meaning the gain can be dialed as high as you want it (or at least until your signal hits the supply rails, around 2V for this battery). The low power op amp will last a while, at which point you just need to replace it with another 18650 which isn't too hard to find. 
 

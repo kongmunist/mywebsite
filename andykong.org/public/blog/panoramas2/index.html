@@ -8,7 +8,9 @@
 <title>Creating panorama images manually, pt 2! | Andy Kong</title>
 <meta name="description" content="Better stitching by doing something really easy I just forgot to consider">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/panoramas2/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Creating panorama images manually, pt 2!">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/panorama2_betterstitch.jpg">
 <meta property="og:image:secure_url" content="https://andykong.org/static/panorama2_betterstitch.jpg">
 <meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="490">
+<meta property="og:image:height" content="499">
 
 <meta property="og:image:alt" content="Improved stitching">
 
@@ -44,8 +49,8 @@
           "description": "Better stitching by doing something really easy I just forgot to consider",
           "datePublished": "2020-11-18",
           "url": "https://andykong.org/blog/panoramas2/",
-          "mainEntityOfPage": "https://andykong.org/blog/panoramas2/",
-          "image": "https://andykong.org/static/panorama2_betterstitch.jpg",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/panoramas2/"},
+          "image": [{"@type": "ImageObject", "caption": "Improved stitching", "height": 499, "url": "https://andykong.org/static/panorama2_betterstitch.jpg", "width": 490}, {"@type": "ImageObject", "caption": "Keypoints comparison across the new method", "height": 499, "url": "https://andykong.org/static/panorama2_keypointcrossanalysis.jpg", "width": 547}],
           "keywords": "CV, OpenCV",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -320,6 +325,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -395,20 +404,20 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Creating panorama images manually, pt 2!</h1>
             <p style="font-size:0.8em;"> Published November 18, 2020</p>
 <hr>
-            <html><body><p>Late last night I was greeted in my dreams by a green, ghastly spectre, who said unto me: "Instead of adding 1 image at a time, did you try stitching 2 and 2, then the two composites? This would greatly reduce the distortion suffered by the latter images," in a spooky voice. I said "No I didn't think of that," then woke up and tried it. It immediately looked way better. Here's the results</p>
-<p><img alt="Improved stitching" height="499" loading="lazy" src="/static/panorama2_betterstitch.jpg" style="aspect-ratio: auto 490 / 499;" width="490"/></p>
+            <p>Late last night I was greeted in my dreams by a green, ghastly spectre, who said unto me: "Instead of adding 1 image at a time, did you try stitching 2 and 2, then the two composites? This would greatly reduce the distortion suffered by the latter images," in a spooky voice. I said "No I didn't think of that," then woke up and tried it. It immediately looked way better. Here's the results</p>
+<p><img alt="Improved stitching" fetchpriority="high" height="499" loading="eager" src="/static/panorama2_betterstitch.jpg" style="aspect-ratio: auto 490 / 499;" width="490"/></p>
 <p>I think due to the distortion being lessened, the total features being found are much better for the two pairs than for adding one image at a time. Here's an example of the keypoints being connected across. </p>
 <p><img alt="Keypoints comparison across the new method" height="499" loading="lazy" src="/static/panorama2_keypointcrossanalysis.jpg" style="aspect-ratio: auto 547 / 499;" width="547"/></p>
-<p>I guess divide and conquer really has its merits. </p></body></html>
+<p>I guess divide and conquer really has its merits. </p>
 
 
 
     
         <p style="line-height:250%;">
-        <a class="btn btn-info" href="/tagged/CV/">CV</a>
+        <a class="btn btn-info" href="/tagged/cv/">CV</a>
 
         
-            <a class="btn btn-info" href="/tagged/OpenCV/">OpenCV</a>
+            <a class="btn btn-info" href="/tagged/opencv/">OpenCV</a>
         
         </p> 
     

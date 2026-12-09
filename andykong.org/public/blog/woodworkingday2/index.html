@@ -8,16 +8,21 @@
 <title>Outro to Intro to Woodworking | Andy Kong</title>
 <meta name="description" content="Crate, shelf, stool">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/woodworkingday2/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Outro to Intro to Woodworking">
 <meta property="og:description" content="Crate, shelf, stool">
 <meta property="og:url" content="https://andykong.org/blog/woodworkingday2/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/wood2_breadshelfwithoutbread.jpg">
-<meta property="og:image:secure_url" content="https://andykong.org/static/wood2_breadshelfwithoutbread.jpg">
+<meta property="og:image" content="https://andykong.org/static/og/wood2_breadshelfwithoutbread-e341a7fa.jpg">
+<meta property="og:image:secure_url" content="https://andykong.org/static/og/wood2_breadshelfwithoutbread-e341a7fa.jpg">
 <meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="918">
 
 <meta property="og:image:alt" content="Bread shelf without bread">
 
@@ -32,7 +37,7 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="Outro to Intro to Woodworking">
 <meta name="twitter:description" content="Crate, shelf, stool">
-<meta name="twitter:image" content="https://andykong.org/static/wood2_breadshelfwithoutbread.jpg">
+<meta name="twitter:image" content="https://andykong.org/static/og/wood2_breadshelfwithoutbread-e341a7fa.jpg">
 <meta name="twitter:image:alt" content="Bread shelf without bread">
 
     
@@ -44,8 +49,8 @@
           "description": "Crate, shelf, stool",
           "datePublished": "2021-04-29",
           "url": "https://andykong.org/blog/woodworkingday2/",
-          "mainEntityOfPage": "https://andykong.org/blog/woodworkingday2/",
-          "image": "https://andykong.org/static/wood2_breadshelfwithoutbread.jpg",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/woodworkingday2/"},
+          "image": [{"@type": "ImageObject", "caption": "Bread shelf without bread", "height": 926, "url": "https://andykong.org/static/wood2_breadshelfwithoutbread.jpg", "width": 1210}, {"@type": "ImageObject", "caption": "Bread shelf with bread", "height": 1320, "url": "https://andykong.org/static/wood2_breadshelfwithbread.jpg", "width": 1056}, {"@type": "ImageObject", "caption": "Crate assembled", "height": 805, "url": "https://andykong.org/static/wood2_crate.jpg", "width": 907}, {"@type": "ImageObject", "caption": "Crate holding Yerba Mate", "height": 1089, "url": "https://andykong.org/static/wood2_crate2.jpg", "width": 1188}, {"@type": "ImageObject", "caption": "Pieces of the stool", "height": 1366, "url": "https://andykong.org/static/wood2_stool1.jpg", "width": 1210}, {"@type": "ImageObject", "caption": "Stool parts fit check", "height": 866, "url": "https://andykong.org/static/wood2_stool2.jpg", "width": 907}, {"@type": "ImageObject", "caption": "Completed seat!", "height": 1094, "url": "https://andykong.org/static/wood2_stool3.jpg", "width": 1210}, {"@type": "ImageObject", "caption": "Completed seat!", "height": 1578, "url": "https://andykong.org/static/wood2_roboclublogo.jpg", "width": 1512}],
           "keywords": "woodworking, cmu",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -320,6 +325,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -395,7 +404,7 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Outro to Intro to Woodworking</h1>
             <p style="font-size:0.8em;"> Published April 29, 2021</p>
 <hr>
-            <html><body><p>Hello! I have finished up this class (and with it, the last semester of junior year ;(). In the past 3-4 weeks, I have learned how to use many other woodworking implements, some of which I could've figured out and some of which I couldn't've. The wood glue and nailgun were pretty intuitive, but the flush saw and forstner bits less so. </p>
+            <p>Hello! I have finished up this class (and with it, the last semester of junior year ;(). In the past 3-4 weeks, I have learned how to use many other woodworking implements, some of which I could've figured out and some of which I couldn't've. The wood glue and nailgun were pretty intuitive, but the flush saw and forstner bits less so. </p>
 <p>I have messed up a few times, and I'm putting these mistakes in public so you know what I won't mess up on again. </p>
 <ul>
 <li>
@@ -419,7 +428,7 @@
 <h2 id="bread-shelf">Bread Shelf</h2>
 <p>This shelf was made so we could stop keeping bread on top of the fridge, where it blocked some cabinets. We had some preexisting screws in the wall which I measured, and then I made the decorative wall legs too short :(. I could only put one set of screws so the shelf is very weak. Holds bread good though. </p>
 <p class="caption">Bread shelf without bread</p>
-<p><img alt="Bread shelf without bread" height="926" loading="lazy" src="/static/wood2_breadshelfwithoutbread.jpg" style="aspect-ratio: auto 1210 / 926;" width="1210"/></p>
+<p><img alt="Bread shelf without bread" fetchpriority="high" height="926" loading="eager" src="/static/wood2_breadshelfwithoutbread.jpg" style="aspect-ratio: auto 1210 / 926;" width="1210"/></p>
 <p class="caption">Bread shelf with bread</p>
 <p><img alt="Bread shelf with bread" height="1320" loading="lazy" src="/static/wood2_breadshelfwithbread.jpg" style="aspect-ratio: auto 1056 / 1320;" width="1056"/></p>
 <h2 id="crate">Crate</h2>
@@ -440,7 +449,7 @@
 <p>Me and Elio also redesigned our club logo, and made it out of wood. Looks better on paper, but worth a shot.</p>
 <p class="caption">Completed seat!</p>
 <p><img alt="Completed seat!" height="1578" loading="lazy" src="/static/wood2_roboclublogo.jpg" style="aspect-ratio: auto 1512 / 1578;" width="1512"/></p>
-<p>Cya around next time I make stuff out of wood!</p></body></html>
+<p>Cya around next time I make stuff out of wood!</p>
 
 
 

@@ -8,15 +8,17 @@
 <title>Learning AppleScript | Andy Kong</title>
 <meta name="description" content="Several examples of AppleScripts for Spotify, current app, etc.">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/applescripts1/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Learning AppleScript">
 <meta property="og:description" content="Several examples of AppleScripts for Spotify, current app, etc.">
 <meta property="og:url" content="https://andykong.org/blog/applescripts1/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/holograms/hero.jpeg">
-<meta property="og:image:secure_url" content="https://andykong.org/static/holograms/hero.jpeg">
+<meta property="og:image" content="https://andykong.org/static/og/holograms-hero-e727a610.jpg">
+<meta property="og:image:secure_url" content="https://andykong.org/static/og/holograms-hero-e727a610.jpg">
 <meta property="og:image:type" content="image/jpeg">
 
 <meta property="og:image:width" content="959">
@@ -36,7 +38,7 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="Learning AppleScript">
 <meta name="twitter:description" content="Several examples of AppleScripts for Spotify, current app, etc.">
-<meta name="twitter:image" content="https://andykong.org/static/holograms/hero.jpeg">
+<meta name="twitter:image" content="https://andykong.org/static/og/holograms-hero-e727a610.jpg">
 <meta name="twitter:image:alt" content="Green and yellow laser hologram fragments held in Andy Kong&#39;s hand">
 
     
@@ -48,8 +50,8 @@
           "description": "Several examples of AppleScripts for Spotify, current app, etc.",
           "datePublished": "2022-01-05",
           "url": "https://andykong.org/blog/applescripts1/",
-          "mainEntityOfPage": "https://andykong.org/blog/applescripts1/",
-          "image": "https://andykong.org/static/holograms/hero.jpeg",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/applescripts1/"},
+          "image": "https://andykong.org/static/og/holograms-hero-e727a610.jpg",
           "keywords": "applescript, scripting, quantifiedself",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -324,6 +326,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -399,7 +405,7 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Learning AppleScript</h1>
             <p style="font-size:0.8em;"> Published January 5, 2022</p>
 <hr>
-            <html><body><p>Hello. I've always wanted to learn AppleScript in order to replace my Mac tracking apps and save a bit of money. Over this break, I had time to do that. And it seems to be about as hard as I expected it to be, which is to say it's simple to the point of being hard to learn. Here's an example</p>
+            <p>Hello. I've always wanted to learn AppleScript in order to replace my Mac tracking apps and save a bit of money. Over this break, I had time to do that. And it seems to be about as hard as I expected it to be, which is to say it's simple to the point of being hard to learn. Here's an example</p>
 <p>Applescripts is written in this natural language sort of format. You expect that makes it easier to learn and read and write, but it doesn't unless you know the syntax. Much like how a Python aficionado would find it difficult to explain to a newbie how they know of all the different built-in functions, I find it similarly hard to learn the types and values that variables can take on in an AppleScript. </p>
 <p>I've written a few atomic scripts and tips I wanted to share, and I'll show them in this post. Like usual, examples of other scripts helped me learn how to write my own. For Applescripts, I had an interesting problem that my example code wouldn't work when I began to switch in my own variables. This leads me to tip #1</p>
 <h1 id="tip-1-do-not-name-your-variables-yes">Tip #1: Do not name your variables "yes"</h1>
@@ -476,7 +482,7 @@
 <span style="color: #008800; font-weight: bold">end</span> <span style="color: #008800; font-weight: bold">if</span>
 </pre></div>
 <h1 id="conclusion">Conclusion</h1>
-<p>That's all I got for now. I'm going to try to run a continuous log of my current laptop's "context", so I need file appending eventually. Until then, cya later!</p></body></html>
+<p>That's all I got for now. I'm going to try to run a continuous log of my current laptop's "context", so I need file appending eventually. Until then, cya later!</p>
 
 
 

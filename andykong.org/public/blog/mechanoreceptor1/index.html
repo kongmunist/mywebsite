@@ -8,7 +8,9 @@
 <title>Stimulating the Merkel Discs: selective nerve stimulation with a TENS unit | Andy Kong</title>
 <meta name="description" content="The Firm Handshake-inator 3000">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/mechanoreceptor1/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Stimulating the Merkel Discs: selective nerve stimulation with a TENS unit">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/mr1_elecplacement.png">
 <meta property="og:image:secure_url" content="https://andykong.org/static/mr1_elecplacement.png">
 <meta property="og:image:type" content="image/png">
+
+<meta property="og:image:width" content="455">
+<meta property="og:image:height" content="243">
 
 <meta property="og:image:alt" content="Stimulating the Merkel Discs: selective nerve stimulation with a TENS unit">
 
@@ -44,8 +49,8 @@
           "description": "The Firm Handshake-inator 3000",
           "datePublished": "2021-05-23",
           "url": "https://andykong.org/blog/mechanoreceptor1/",
-          "mainEntityOfPage": "https://andykong.org/blog/mechanoreceptor1/",
-          "image": "https://andykong.org/static/mr1_elecplacement.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/mechanoreceptor1/"},
+          "image": [{"@type": "ImageObject", "caption": "Pacinian corpuscle skin mechanoreceptor anatomical diagram from Wikipedia", "height": 433, "url": "https://andykong.org/static/mr1_pacinian.png", "width": 234}, {"@type": "ImageObject", "caption": "Off-the-shelf TENS unit I used", "height": 275, "url": "https://andykong.org/static/mr1_tens.jpg", "width": 360}, {"@type": "ImageObject", "caption": "One electrode on the back of my hand, one on the front bottom pad of a finger", "height": 243, "url": "https://andykong.org/static/mr1_elecplacement.png", "width": 455}],
           "keywords": "EMS, TENS",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -320,6 +325,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -395,13 +404,13 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Stimulating the Merkel Discs: selective nerve stimulation with a TENS unit</h1>
             <p style="font-size:0.8em;"> Published May 23, 2021</p>
 <hr>
-            <html><body><p>Hello! As you may know, there are 4 mechanoreceptors in the skin.</p>
+            <p>Hello! As you may know, there are 4 mechanoreceptors in the skin.</p>
 <p>I wanted to create a specific sort of sensation on my skin, and I thought the best way would be to <strong>target one of these specific mechanoreceptors</strong>. </p>
 <h2 id="background">Background</h2>
 <p>These mechanoreceptors are like a biological equivalent of electronic sensors; cleverly shaped bits of nerve tissue that are sensitive to specific vibrations, sustained or brief pressure, etc, and report back to the brain what they feel. Through these sensors, you learn what textures feel like, what shapes you're touching, and all that cool tactile stuff we rely on every day. You can read more about them on <a href="https://en.wikipedia.org/wiki/Mechanoreceptor#Types">Wikipedia</a>. </p>
 <p>While each receptor is most sensitive to a range of frequencies as stimulation (running your hand over a cloth for example), this tells me nothing about the way the receptors send this message back to the brain. </p>
 <p class="caption">Pacinian corpuscle image I got from <a href="https://en.wikipedia.org/wiki/Pacinian_corpuscle">Wikipedia</a></p>
-<p><img alt='Pacinian corpuscle image I got from &lt;a href="https://en.wikipedia.org/wiki/Pacinian_corpuscle"&gt;Wikipedia&lt;/a&gt;' height="433" loading="lazy" src="/static/mr1_pacinian.png" style="aspect-ratio: auto 234 / 433;" width="234"/></p>
+<p><img alt="Pacinian corpuscle skin mechanoreceptor anatomical diagram from Wikipedia" fetchpriority="high" height="433" loading="eager" src="/static/mr1_pacinian.png" style="aspect-ratio: auto 234 / 433;" width="234"/></p>
 <p>For example, the Pacinian corpuscles are these bulb-like things which leak calcium ions when they are deformed. This leaked Ca causes nerves to fire at the base of the bulb, and the more deformation, the more Ca, and the faster the nerves can fire. Therefore this receptor bulb sends its info in a frequency-encoded fashion. But how fast? What electrical stimulation speed would I need to "pretend" to be a Pacinian corpuscle that's feeling a vibration?</p>
 <p class="caption">Off-the-shelf TENS unit I used for this testing</p>
 <p><img alt="Off-the-shelf TENS unit I used" height="275" loading="lazy" src="/static/mr1_tens.jpg" style="aspect-ratio: auto 360 / 275;" width="360"/></p>
@@ -413,16 +422,16 @@
 <h2 id="applications">Applications</h2>
 <p>Ideally we get all the mechanoreceptors stimulating separately, since this would let us produce a whole world of different textures when we touch objects in VR. Side note, does anyone want to make a VR game together? We can call it Firm Handshake Simulator 2022.</p>
 <p>We could also use it for finger-specific tasks like learning piano and guitar, or sign language. This could be used as a finger indicator. Besides that, I dunno.</p>
-<p>Cya next time!</p></body></html>
+<p>Cya next time!</p>
 
 
 
     
         <p style="line-height:250%;">
-        <a class="btn btn-info" href="/tagged/EMS/">EMS</a>
+        <a class="btn btn-info" href="/tagged/ems/">EMS</a>
 
         
-            <a class="btn btn-info" href="/tagged/TENS/">TENS</a>
+            <a class="btn btn-info" href="/tagged/tens/">TENS</a>
         
         </p> 
     

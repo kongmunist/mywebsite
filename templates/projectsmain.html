@@ -107,7 +107,7 @@
         <video class="img mx-auto d-block" src="{{ url_for("static", filename= p.pic) }}" height="400vw" loading="lazy" autoplay muted loop playsinline>
         </video>
         {% else %}
-        <img class="img mx-auto d-block" src="{{ url_for("static", filename= p.pic) }}" height="400vw" loading="lazy">
+        <img class="img mx-auto d-block" src="{{ url_for("static", filename= p.pic) }}" alt="{{ p.title }}: {{ p.description }}" height="400vw" loading="lazy">
         {% endif %}
 
         <div class="overlay">

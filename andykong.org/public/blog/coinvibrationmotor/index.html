@@ -8,7 +8,9 @@
 <title>Coin vibration motors arrived! | Andy Kong</title>
 <meta name="description" content="Now I can do &#34;haptic feedback&#34;">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/coinvibrationmotor/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Coin vibration motors arrived!">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/surroundhaptics.png">
 <meta property="og:image:secure_url" content="https://andykong.org/static/surroundhaptics.png">
 <meta property="og:image:type" content="image/png">
+
+<meta property="og:image:width" content="875">
+<meta property="og:image:height" content="575">
 
 <meta property="og:image:alt" content="Image from the Disney Paper &#34;Surround Haptics: Sending Shivers Down Your Spine&#34;">
 
@@ -45,8 +50,8 @@
           "description": "Now I can do \"haptic feedback\"",
           "datePublished": "2020-12-14",
           "url": "https://andykong.org/blog/coinvibrationmotor/",
-          "mainEntityOfPage": "https://andykong.org/blog/coinvibrationmotor/",
-          "image": "https://andykong.org/static/surroundhaptics.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/coinvibrationmotor/"},
+          "image": [{"@type": "ImageObject", "caption": "Image from the Disney Paper \"Surround Haptics: Sending Shivers Down Your Spine\"", "height": 575, "url": "https://andykong.org/static/surroundhaptics.png", "width": 875}, {"@type": "ImageObject", "caption": "Me holding one of the tiny coin vibration motors I ordered, foamy side up", "height": 375, "url": "https://andykong.org/static/coinvibrationmotors.png", "width": 394}],
           "keywords": "hardware, motor, haptic",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -321,6 +326,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -396,16 +405,16 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Coin vibration motors arrived!</h1>
             <p style="font-size:0.8em;"> Published December 14, 2020</p>
 <hr>
-            <html><body><p>We were going over a <a href="https://la.disneyresearch.com/publication/surround-haptics-sending-shivers-down-your-spine/">paper by Disney Research</a> in class last week that said two sufficiently close vibration motors on someone's skin created a sensation in a single spot in between them. Then, you could just vary the power to one or the other and "move" the phantom dot back and forth between the two, essentially creating a vibrating line for the price of two motors!</p>
+            <p>We were going over a <a href="https://la.disneyresearch.com/publication/surround-haptics-sending-shivers-down-your-spine/">paper by Disney Research</a> in class last week that said two sufficiently close vibration motors on someone's skin created a sensation in a single spot in between them. Then, you could just vary the power to one or the other and "move" the phantom dot back and forth between the two, essentially creating a vibrating line for the price of two motors!</p>
 <p class="caption">Image from the Disney Paper "Surround Haptics: Sending Shivers Down Your Spine"</p>
-<p><img alt='Image from the Disney Paper "Surround Haptics: Sending Shivers Down Your Spine"' height="575" loading="lazy" src="/static/surroundhaptics.png" style="aspect-ratio: auto 875 / 575;" width="875"/></p>
+<p><img alt='Image from the Disney Paper "Surround Haptics: Sending Shivers Down Your Spine"' fetchpriority="high" height="575" loading="eager" src="/static/surroundhaptics.png" style="aspect-ratio: auto 875 / 575;" width="875"/></p>
 <p>This even extends to two 'virtual' spots, which can create a second phantom vibration spot in their centroid. How cool!</p>
 <h3>I had to try it!</h3>
 <p>So I ordered these tiny coin cell haptics motors off Amazon. 10 for $6, smaller than my pinky fingernail, and powered off 3 volts. Adhesive side and a foamy side. Nominal resistance is 36Ω, I powered them off my Arduino's 3.3V and it worked well. Not insane vibration, but very noticeable! </p>
 <p>The thing started warming up pretty quickly, so I may have to deal with that, but it could just be a lack of current limiting hardware in the way. It also might self-regulate when it gets hot enough, but I don't want it strapped to my arm when I find that out. I'm probably pulling too much current from the Arduino as-is. </p>
 <p class="caption">Me holding one of the tiny coin vibration motors I ordered, foamy side up</p>
 <p><img alt="Me holding one of the tiny coin vibration motors I ordered, foamy side up" height="375" loading="lazy" src="/static/coinvibrationmotors.png" style="aspect-ratio: auto 394 / 375;" width="394"/></p>
-<p>I'm gonna try it and let you know how it goes! Be safe!</p></body></html>
+<p>I'm gonna try it and let you know how it goes! Be safe!</p>
 
 
 

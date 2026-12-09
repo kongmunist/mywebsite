@@ -8,16 +8,21 @@
 <title>My new favorite EEG technique: Phase-rectified signal averaging | Andy Kong</title>
 <meta name="description" content="Basic method of aligning waves helps when averaging out noise from long time-series">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/PRSAhighlight/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="My new favorite EEG technique: Phase-rectified signal averaging">
 <meta property="og:description" content="Basic method of aligning waves helps when averaging out noise from long time-series">
 <meta property="og:url" content="https://andykong.org/blog/PRSAhighlight/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/prsaoriginal.png">
-<meta property="og:image:secure_url" content="https://andykong.org/static/prsaoriginal.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://andykong.org/static/og/prsaoriginal-57b78d92.jpg">
+<meta property="og:image:secure_url" content="https://andykong.org/static/og/prsaoriginal-57b78d92.jpg">
+<meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="671">
+<meta property="og:image:height" content="815">
 
 <meta property="og:image:alt" content="Graphs from original PRSA paper">
 
@@ -34,7 +39,7 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="My new favorite EEG technique: Phase-rectified signal averaging">
 <meta name="twitter:description" content="Basic method of aligning waves helps when averaging out noise from long time-series">
-<meta name="twitter:image" content="https://andykong.org/static/prsaoriginal.png">
+<meta name="twitter:image" content="https://andykong.org/static/og/prsaoriginal-57b78d92.jpg">
 <meta name="twitter:image:alt" content="Graphs from original PRSA paper">
 
     
@@ -46,8 +51,8 @@
           "description": "Basic method of aligning waves helps when averaging out noise from long time-series",
           "datePublished": "2021-01-13",
           "url": "https://andykong.org/blog/PRSAhighlight/",
-          "mainEntityOfPage": "https://andykong.org/blog/PRSAhighlight/",
-          "image": "https://andykong.org/static/prsaoriginal.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/PRSAhighlight/"},
+          "image": [{"@type": "ImageObject", "caption": "Graphs from original PRSA paper", "height": 815, "url": "https://andykong.org/static/prsaoriginal.png", "width": 671}],
           "keywords": "ssvep, bci, eeg, paperhighlight",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -322,6 +327,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -397,13 +406,13 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">My new favorite EEG technique: Phase-rectified signal averaging</h1>
             <p style="font-size:0.8em;"> Published January 13, 2021</p>
 <hr>
-            <html><body><p>Today I'm going to tell you about the technique of phase-rectified signal averaging, or PRSA, applied to EEG signals. I stumbled upon <a href="http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.160.879&amp;rep=rep1&amp;type=pdf">this</a> paper talking about it. Originally the technique was applied to like astronomy data or something, you can find that here, <a href="https://www.sciencedirect.com/science/article/pii/S037843710501006X">"Phase-rectified signal averaging detects quasi-periodicities in non-stationary
+            <p>Today I'm going to tell you about the technique of phase-rectified signal averaging, or PRSA, applied to EEG signals. I stumbled upon <a href="http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.160.879&amp;rep=rep1&amp;type=pdf">this</a> paper talking about it. Originally the technique was applied to like astronomy data or something, you can find that here, <a href="https://www.sciencedirect.com/science/article/pii/S037843710501006X">"Phase-rectified signal averaging detects quasi-periodicities in non-stationary
 data"</a>. This guy who used to be at Philips Research wrote it, he now works at some Mattress company's research department doing sleep EEG to determine how comfy their products are. Interesting career path.</p>
 <h2 id="whats-all-this-prsa-stuff-anyway">What's all this PRSA stuff anyway?</h2>
 <p>Anyway, onto the good stuff. Basically, sometimes your SSVEP signal is dispersed along a time series — maybe it's not always coherent, and it comes and goes and the phase is not directly sequential. When you average your data, you find that a lot of the signal was overlapping, and not in the good way. It averages to zero, and your signal is worse than the noise previously was. </p>
-<p><img alt="Graphs from original PRSA paper" height="815" loading="lazy" src="/static/prsaoriginal.png" style="aspect-ratio: auto 671 / 815;" width="671"/></p>
+<p><img alt="Graphs from original PRSA paper" fetchpriority="high" height="815" loading="eager" src="/static/prsaoriginal.png" style="aspect-ratio: auto 671 / 815;" width="671"/></p>
 <p>This technique relies on the waveform <em>usually</em> lining up within the noisy signal. Which is to say, when the waveform of interest goes up, the noise+signal overall should go up too, at least for a majority of the times you check it. So you average a big window around all "up" or "down" points, and might be able to pull out the original signal. The original paper uses some jank original signal, so it looks atrocious even after averaging. I'm told this was on purpose. Why couldn't they just use a sine wave?</p>
-<p>I can't wait to try it. Looks like it won't work, but it seems stupid enough that it just might.</p></body></html>
+<p>I can't wait to try it. Looks like it won't work, but it seems stupid enough that it just might.</p>
 
 
 

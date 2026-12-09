@@ -8,7 +8,9 @@
 <title>How to stop noisy NeoPixels | Andy Kong</title>
 <meta name="description" content="Audible annoyance from WS2812B LEDs">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/noisyneopixels/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="How to stop noisy NeoPixels">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/nn_ferritebead.jpg">
 <meta property="og:image:secure_url" content="https://andykong.org/static/nn_ferritebead.jpg">
 <meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="540">
+<meta property="og:image:height" content="340">
 
 <meta property="og:image:alt" content="Big chunky cylinder on a charging cable">
 
@@ -43,8 +48,8 @@
           "description": "Audible annoyance from WS2812B LEDs",
           "datePublished": "2023-05-31",
           "url": "https://andykong.org/blog/noisyneopixels/",
-          "mainEntityOfPage": "https://andykong.org/blog/noisyneopixels/",
-          "image": "https://andykong.org/static/nn_ferritebead.jpg",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/noisyneopixels/"},
+          "image": [{"@type": "ImageObject", "caption": "Big chunky cylinder on a charging cable", "height": 340, "url": "https://andykong.org/static/nn_ferritebead.jpg", "width": 540}, {"@type": "ImageObject", "caption": "Graph of NeoPixel noise in dB as brightness increases", "height": 1306, "url": "https://andykong.org/static/nn_dbvslight.png", "width": 2114}, {"@type": "ImageObject", "caption": "The three noisiest frequencies are all much lower than the PWM frequency of the NeoPixels. Vertical lines are the whining, and horizontal ones are me dropping my phone", "height": 439, "url": "https://andykong.org/static/nn_points.png", "width": 867}],
           "keywords": "electronics",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -319,6 +324,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -394,9 +403,9 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">How to stop noisy NeoPixels</h1>
             <p style="font-size:0.8em;"> Published May 31, 2023</p>
 <hr>
-            <html><body><p><em>When I was small, I visited my friend whose dad was an electrical engineer. I got to talking with him, and asked "Hey, what's the point of that thick bit on my cables?"</em></p>
-<p class="caption"> Big chunky cylinder on a charging cable </p>
-<p><img alt="Big chunky cylinder on a charging cable" class="addpic" height="340" loading="lazy" src="/static/nn_ferritebead.jpg" style="aspect-ratio: auto 540 / 340;" width="540"/></p>
+            <p><em>When I was small, I visited my friend whose dad was an electrical engineer. I got to talking with him, and asked "Hey, what's the point of that thick bit on my cables?"</em></p>
+<figure class="addpic-figure"><figcaption class="caption"> Big chunky cylinder on a charging cable </figcaption>
+<img alt="Big chunky cylinder on a charging cable" class="addpic" fetchpriority="high" height="340" loading="eager" src="/static/nn_ferritebead.jpg" style="aspect-ratio: auto 540 / 340;" width="540"/></figure>
 <p><em>He said "that's a ferrite bead, it reduces noise," and I nodded in understanding — that explained why my cables never made noise.</em></p>
 <p><em>About a decade later, I learned about electrical noise.</em></p>
 <hr/>
@@ -408,18 +417,18 @@
 <p>As it turns out, electrical oscillation often creates audible noise. Most people are probably familiar with electronics or wall warts that start whining or <a href="https://product.tdk.com/system/files/contents/faq/capacitors-0031/singing_capacitors_piezoelectric_effect.pdf">singing</a> when plugged into the wall. Usually it comes from a high frequency physical oscillation caused by the electrical oscillation. </p>
 <p>I'm quite sensitive to noise, and I noticed a slight buzzing coming from my Neopixels when setting the brightness higher than 5/255. Since I'm making a desktop doohickey, I wanted to learn more about the noise, particularly how it changes with brightness. </p>
 <p>In a stroke of luck, the Circuit Playground board comes with a microphone! I wrote a small script to vary the brightness and recorded sound pressure levels (SPL) for a 0.5 second window at each level. My board has a small cover which probably amplified the measured noise. </p>
-<p class="caption"> Graph of NeoPixel noise in dB as brightness increases </p>
-<p><img alt="Graph of NeoPixel noise in dB as brightness increases" class="addpic" height="1306" loading="lazy" src="/static/nn_dbvslight.png" style="aspect-ratio: auto 2114 / 1306;" width="2114"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> Graph of NeoPixel noise in dB as brightness increases </figcaption>
+<img alt="Graph of NeoPixel noise in dB as brightness increases" class="addpic" height="1306" loading="lazy" src="/static/nn_dbvslight.png" style="aspect-ratio: auto 2114 / 1306;" width="2114"/></figure>
 <p>Each line is represented by the LED color that produced it. Since white is produced by keeping all three LEDs on, it makes sense for it to be higher than all the others. </p>
 <p>Now I could target low and high brightness to cause the least amount of noise.</p>
 <h1 id="future-work">Future Work</h1>
 <p>One factor I forgot to test is the pitch of the whining at each brightness. Some brightness levels sound more annoying than other levels, even with a lower SPL. This is probably related to the nonlinearity of human hearing. </p>
 <p>With my NeoPixels on, I recorded the audio spectra to see where the whining lay. It turns out to be much lower than the PWM frequency of the Neopixels, which means I do not understand the root causes of the noise very well. </p>
-<p class="caption"> The three noisiest frequencies are all much lower than the PWM frequency of the NeoPixels. Vertical lines are the whining, and horizontal ones are me dropping my phone </p>
-<p><img alt="The three noisiest frequencies are all much lower than the PWM frequency of the NeoPixels. Vertical lines are the whining, and horizontal ones are me dropping my phone" class="addpic" height="439" loading="lazy" src="/static/nn_points.png" style="aspect-ratio: auto 867 / 439;" width="867"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> The three noisiest frequencies are all much lower than the PWM frequency of the NeoPixels. Vertical lines are the whining, and horizontal ones are me dropping my phone </figcaption>
+<img alt="The three noisiest frequencies are all much lower than the PWM frequency of the NeoPixels. Vertical lines are the whining, and horizontal ones are me dropping my phone" class="addpic" height="439" loading="lazy" src="/static/nn_points.png" style="aspect-ratio: auto 867 / 439;" width="867"/></figure>
 <h1 id="conclusion">Conclusion</h1>
 <p>The Circuit Playground mic also has an FFT function, and someday I will get around to recording the spectrum along with the SPL. For now, I have minimized the overall sound, and that is enough. </p>
-<p>Cya later!</p></body></html>
+<p>Cya later!</p>
 
 
 

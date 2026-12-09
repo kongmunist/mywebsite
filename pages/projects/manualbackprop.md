@@ -11,7 +11,7 @@ Also, for whatever reason, implementing machine learning in PyTorch was trivial 
 
 I started by watching 3Blue1Brown's video on the backprop [algorithm](https://www.youtube.com/watch?v=Ilg3gGewQ5U&t=709s), which really helped me understand what order to do the math in. I wrote a ReLU function in Python, then either imported or created all the variables (a', z, etc.) and multiplied a bunch of matrices together. I trained on the MNIST handwritten digits dataset, and got 86% accuracy on the test set after validating on a 20% subset. 
 
-<img class="d-block mx-auto" src="{{ url_for("static",filename="manualbackpropcode.png") }}"/>
+<img class="d-block mx-auto" src="{{ url_for("static",filename="manualbackpropcode.png") }}" alt="Python and NumPy source code manually implementing neural network backpropagation with ReLU for MNIST"/>
 
 This post is short because the code is not very neat to look at or think about. Machine learning really is just a bunch of matrices multiplying themselves. I meant to implement gradient checking to make sure I had taken the derivatives properly, but I was much too lazy. This whole project took about 8 hours, and doing the same thing in PyTorch would have taken less than 1. I just thought it was a fun, personal challenge, and now will never take PyTorch for granted again.
 

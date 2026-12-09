@@ -7,7 +7,7 @@ snippet: Making flat lenses using special surface ridging
 Hi! Today I'm going to tell you a bit about these really cool lenses that use angled surfaces to achieve magnification and other lens effects in a flat form factor instead of a curved one. I also show you some big ones I bought, and what they're useful for. We're talking about [Fresnel Lenses](https://en.wikipedia.org/wiki/Fresnel_lens)!
 
 <p class="caption">Fresnel lens versus regular convex lens</p>
-![Caption](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Fresnel_lens.svg/242px-Fresnel_lens.svg.png)
+![Diagram comparing a flat ridged Fresnel lens cross-section versus a conventional convex lens](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Fresnel_lens.svg/242px-Fresnel_lens.svg.png)
 
 ## Lighthouses and Firemaking
 

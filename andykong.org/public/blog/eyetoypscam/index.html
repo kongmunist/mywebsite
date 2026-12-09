@@ -8,18 +8,23 @@
 <title>Playstation Eye does not work for MacOS! | Andy Kong</title>
 <meta name="description" content="Mac doesn&#39;t play nice with weird USB webcams :(">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/eyetoypscam/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Playstation Eye does not work for MacOS!">
 <meta property="og:description" content="Mac doesn&#39;t play nice with weird USB webcams :(">
 <meta property="og:url" content="https://andykong.org/blog/eyetoypscam/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/playstationeye.jpg">
-<meta property="og:image:secure_url" content="https://andykong.org/static/playstationeye.jpg">
+<meta property="og:image" content="https://andykong.org/static/og/playstationeye-6ff97ecc.jpg">
+<meta property="og:image:secure_url" content="https://andykong.org/static/og/playstationeye-6ff97ecc.jpg">
 <meta property="og:image:type" content="image/jpeg">
 
-<meta property="og:image:alt" content="Playstation Eye does not work for MacOS!">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="647">
+
+<meta property="og:image:alt" content="Sony PlayStation 3 PlayStation Eye USB webcam">
 
 <meta property="article:published_time" content="2020-11-15">
 <meta property="article:author" content="https://andykong.org/">
@@ -32,8 +37,8 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="Playstation Eye does not work for MacOS!">
 <meta name="twitter:description" content="Mac doesn&#39;t play nice with weird USB webcams :(">
-<meta name="twitter:image" content="https://andykong.org/static/playstationeye.jpg">
-<meta name="twitter:image:alt" content="Playstation Eye does not work for MacOS!">
+<meta name="twitter:image" content="https://andykong.org/static/og/playstationeye-6ff97ecc.jpg">
+<meta name="twitter:image:alt" content="Sony PlayStation 3 PlayStation Eye USB webcam">
 
     
         <script type="application/ld+json">
@@ -44,8 +49,8 @@
           "description": "Mac doesn\u0027t play nice with weird USB webcams :(",
           "datePublished": "2020-11-15",
           "url": "https://andykong.org/blog/eyetoypscam/",
-          "mainEntityOfPage": "https://andykong.org/blog/eyetoypscam/",
-          "image": "https://andykong.org/static/playstationeye.jpg",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/eyetoypscam/"},
+          "image": [{"@type": "ImageObject", "caption": "Sony PlayStation 3 PlayStation Eye USB webcam", "height": 809, "url": "https://andykong.org/static/playstationeye.jpg", "width": 1500}],
           "keywords": "problems, hardware",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -320,6 +325,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -395,13 +404,13 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Playstation Eye does not work for MacOS!</h1>
             <p style="font-size:0.8em;"> Published November 15, 2020</p>
 <hr>
-            <html><body><p>I wasted like an hour and a half today trying to get this Playstation 3 camera working on my Mac:</p>
-<p><img class="d-block mx-auto" loading="lazy" src="/static/playstationeye.jpg" style="aspect-ratio: auto 1500 / 809;" width="300"/></p>
+            <p>I wasted like an hour and a half today trying to get this Playstation 3 camera working on my Mac:</p>
+<p><img alt="Sony PlayStation 3 PlayStation Eye USB webcam" class="d-block mx-auto" fetchpriority="high" loading="eager" src="/static/playstationeye.jpg" style="aspect-ratio: auto 1500 / 809;" width="300"/></p>
 <p>Let me tell you how I debugged it.</p>
 <p>After plugging in, the USB name identifies it as a USB Webcam, but simply refuses to recognize its data like one. Apparently this is a problem with many USB webcams and Mac, necessitating the invention of the <a href="http://webcam-osx.sourceforge.net/">macam project</a>, which exists specifically for installing drivers for USB webcams. It was only maintained from 2006-2007, explaining why it doesn't have a github repo (git was invented 2005), but good thing those drivers don't change! </p>
 <p>Except I'm running Catalina, and they wrote their code in 32-bit :(. Someone has been kind enough to port it to GitHub as <a href="https://github.com/smokris/macam64">macam64</a>. </p>
 <p>I tried to follow their steps but my CMake version was out of date. I then tried to use homebrew to update my CMake. It took 20 minutes, updating and installing all sorts of other things, and even had the audacity to tell me it had agreed to qt's user agreement on my behalf (threatening that if I disagreed with its decision, I should uninstall QT immediately). When I ran CMake again, I found that the original CMake location was not the one Homebrew had updated. </p>
-<p>I stopped here. I hate dealing with pathing issues. If I have it, just go find it!!! Maybe one day I will muster the vernacular to venture forth, but today I sighed, and gave up on this webcam. </p></body></html>
+<p>I stopped here. I hate dealing with pathing issues. If I have it, just go find it!!! Maybe one day I will muster the vernacular to venture forth, but today I sighed, and gave up on this webcam. </p>
 
 
 

@@ -8,7 +8,9 @@
 <title>Infoglobe Tutorial Pt. 3 — Software | Andy Kong</title>
 <meta name="description" content="Adding bits to our atoms">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/infoglobetutorial3/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Infoglobe Tutorial Pt. 3 — Software">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/igt1_hero.jpeg">
 <meta property="og:image:secure_url" content="https://andykong.org/static/igt1_hero.jpeg">
 <meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="804">
+<meta property="og:image:height" content="749">
 
 <meta property="og:image:alt" content="Olympia Infoglobe with a clear blue dome displaying the scrolling message Hey Hackaday">
 
@@ -46,8 +51,8 @@
           "description": "Adding bits to our atoms",
           "datePublished": "2023-04-09",
           "url": "https://andykong.org/blog/infoglobetutorial3/",
-          "mainEntityOfPage": "https://andykong.org/blog/infoglobetutorial3/",
-          "image": "https://andykong.org/static/igt1_hero.jpeg",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/infoglobetutorial3/"},
+          "image": [{"@type": "ImageObject", "caption": "Olympia Infoglobe with a clear blue dome displaying the scrolling message Hey Hackaday", "height": 749, "url": "https://andykong.org/static/igt1_hero.jpeg", "width": 804}, {"@type": "ImageObject", "caption": "Wemos D1 mini breakout board with its metal-shielded ESP8266 WiFi module", "height": 627, "url": "https://andykong.org/static/igt3_wemos.png", "width": 885}, {"@type": "ImageObject", "caption": "Arduino IDE Library Manager showing the IRremoteESP8266 library installed", "height": 244, "url": "https://andykong.org/static/igt3_irlib.png", "width": 283}, {"@type": "ImageObject", "caption": "Website to connect digital friends to my physical environment", "height": 664, "url": "https://andykong.org/static/igt3_example1.png", "width": 616}],
           "keywords": "infoglobe, software, gist, tutorial",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -322,6 +327,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -397,30 +406,23 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Infoglobe Tutorial Pt. 3 — Software</h1>
             <p style="font-size:0.8em;"> Published April 9, 2023</p>
 <hr>
-            <html><head><style>
-    /* Limit height. Show scrollbars when exceeding height */
-.gist .blob-wrapper.data {
-   max-height:40vh;
-   overflow:auto;
-}
-    </style>
-</head><body><p>Ok, welcome back for our final installment of the infoglobe tutorial series. If you've not been following along, here's links to the hardware mods that you'll need to have done before this post will be useful to you — <a href="../infoglobetutorial1">part 1</a> and <a href="../infoglobetutorial2">part 2</a>.</p>
-<p><img alt="Olympia Infoglobe with a clear blue dome displaying the scrolling message Hey Hackaday" class="addpic" height="749" loading="lazy" src="/static/igt1_hero.jpeg" style="aspect-ratio: auto 804 / 749;" width="804"/></p>
+            <p>Ok, welcome back for our final installment of the infoglobe tutorial series. If you've not been following along, here's links to the hardware mods that you'll need to have done before this post will be useful to you — <a href="../infoglobetutorial1">part 1</a> and <a href="../infoglobetutorial2">part 2</a>.</p>
+<figure class="addpic-figure"><img alt="Olympia Infoglobe with a clear blue dome displaying the scrolling message Hey Hackaday" class="addpic" fetchpriority="high" height="749" loading="eager" src="/static/igt1_hero.jpeg" style="aspect-ratio: auto 804 / 749;" width="804"/></figure>
 <p>If you've forgotten, here's the device we're hacking - the Olympia Infoglobe. I have described it too often, so we're gonna get right into the meat of this post. </p>
 <hr/>
 <h1 id="code">Code</h1>
 <p>We're using the Wemos D1 mini ESP8266/ESP32 breakout board to control our globe, it looks like this.</p>
-<p><img alt="Wemos D1 mini breakout board with its metal-shielded ESP8266 WiFi module" class="addpic" height="627" loading="lazy" src="/static/igt3_wemos.png" style="aspect-ratio: auto 885 / 627;" width="885"/></p>
+<figure class="addpic-figure"><img alt="Wemos D1 mini breakout board with its metal-shielded ESP8266 WiFi module" class="addpic" height="627" loading="lazy" src="/static/igt3_wemos.png" style="aspect-ratio: auto 885 / 627;" width="885"/></figure>
 <p>Boot up your Arduino IDE and download the "IRremoteESP8266" library from the Tools-&gt;Manage Libraries-&gt; then search for IRremoteESP8266. This library should be supported for ESP32s as well. Hit install, and twiddle your thumbs for a bit as it installs.</p>
-<p><img alt="Arduino IDE Library Manager showing the IRremoteESP8266 library installed" class="addpic" height="244" loading="lazy" src="/static/igt3_irlib.png" style="aspect-ratio: auto 283 / 244;" width="283"/></p>
+<figure class="addpic-figure"><img alt="Arduino IDE Library Manager showing the IRremoteESP8266 library installed" class="addpic" height="244" loading="lazy" src="/static/igt3_irlib.png" style="aspect-ratio: auto 283 / 244;" width="283"/></figure>
 <p>Now, copy past <a href="https://gist.github.com/kongmunist/a8bdadbacda4bcb129cd183f2f0fffc5">this gist</a> into a new Arduino file and upload it to your ESP board. </p>
 <script src="https://gist.github.com/kongmunist/a8bdadbacda4bcb129cd183f2f0fffc5.js"></script>
 <p>This script is a demo showing the usage of all the functions we have to make controlling the Infoglobe easier. If you read through the <code>loop()</code> function, then you'll begin to understand the code and become able to extend it to your own beneficial/nefarious purposes.</p>
 <p>If all went well and your ESP and Infoglobe are both powered up, you should see a "Hello World" message swirling around. You can change the default message on line 47, or you can open the Serial Monitor to upload a message to the Infoglobe immediately. </p>
 <h2 id="example-use-case">Example use case</h2>
 <p>I've personally written some code which lets the Infoglobe connect to my wifi and access <a href="https://aksuper7.pythonanywhere.com/">this website</a> I made for receiving notes from my friends. If you type a message and my globe is plugged in, I'll be able to see the message right on my Infoglobe. Pretty cool, right? </p>
-<p class="caption"> Website to connect digital friends to my physical environment </p>
-<p><img alt="Website to connect digital friends to my physical environment" class="addpic" height="664" loading="lazy" src="/static/igt3_example1.png" style="aspect-ratio: auto 616 / 664;" width="616"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> Website to connect digital friends to my physical environment </figcaption>
+<img alt="Website to connect digital friends to my physical environment" class="addpic" height="664" loading="lazy" src="/static/igt3_example1.png" style="aspect-ratio: auto 616 / 664;" width="616"/></figure>
 <p>I know of other people using their infoglobes as a weather/disaster reporting station, or a way to visualize Alexa messages. </p>
 <h2 id="alternatives-to-esp">Alternatives to ESP</h2>
 <p>It should be possible to substitute in any microcontroller which is supported by one of the IRremote libraries, since it should work as long as the function names are identical.</p>
@@ -428,7 +430,7 @@
 <p>There are some cool folks working on a more sophisticated platform for interacting with the Infoglobe, but I don't currently have the link for that. Hopefully I can update this soon with the link.</p>
 <h1 id="thats-all-folks">That's all folks!</h1>
 <p>What will you do with your Infoglobe? I'd love to see it! Please feel free to email me if you get it working :)</p>
-<p>Happy hacking!</p></body></html>
+<p>Happy hacking!</p>
 
 
 

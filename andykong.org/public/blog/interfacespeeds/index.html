@@ -8,7 +8,9 @@
 <title>Comparing the interface speed of a thermostat to a keyboard | Andy Kong</title>
 <meta name="description" content="Calculating the human-computer bandwidth of common and uncommon input devices using information transfer rate">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/interfacespeeds/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Comparing the interface speed of a thermostat to a keyboard">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/bpmITRCommon.png">
 <meta property="og:image:secure_url" content="https://andykong.org/static/bpmITRCommon.png">
 <meta property="og:image:type" content="image/png">
+
+<meta property="og:image:width" content="740">
+<meta property="og:image:height" content="655">
 
 <meta property="og:image:alt" content="Table of information transfer rates of all common devices">
 
@@ -45,8 +50,8 @@
           "description": "Calculating the human-computer bandwidth of common and uncommon input devices using information transfer rate",
           "datePublished": "2021-01-21",
           "url": "https://andykong.org/blog/interfacespeeds/",
-          "mainEntityOfPage": "https://andykong.org/blog/interfacespeeds/",
-          "image": "https://andykong.org/static/bpmITRCommon.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/interfacespeeds/"},
+          "image": [{"@type": "ImageObject", "caption": "Table of information transfer rates of all common devices", "height": 655, "url": "https://andykong.org/static/bpmITRCommon.png", "width": 740}, {"@type": "ImageObject", "caption": "Picture of a thermostat", "height": 388, "url": "https://andykong.org/static/bpmthermostat.jpg", "width": 500}, {"@type": "ImageObject", "caption": "Generic TV remote", "height": 301, "url": "https://andykong.org/static/bpmtvremote.png", "width": 376}, {"@type": "ImageObject", "caption": "Household Microwave", "height": 276, "url": "https://andykong.org/static/bpmmicrowave.png", "width": 441}, {"@type": "ImageObject", "caption": "They control nuclear submarines with these!", "height": 316, "url": "https://andykong.org/static/bpmgamecontroller.png", "width": 458}, {"@type": "ImageObject", "caption": "The Apple iPhone 11, most sold phone in 2019.", "height": 441, "url": "https://andykong.org/static/bpmiphone11.jpg", "width": 471}, {"@type": "ImageObject", "caption": "Icons from the navigation bar on Instagram. Green box is 100 by 75 pixels. Note how it\u0027s rectangular in the x-axis. It\u0027s much easier to press very wide, short buttons than very tall, skinny buttons on a smartphone, which I didn\u0027t realize before.", "height": 94, "url": "https://andykong.org/static/bpmphoneminsize10075.png", "width": 750}, {"@type": "ImageObject", "caption": "Picture of the iPhone keyboard, with diction key highlighted. I didn\u0027t want to find another picture so I reused this one", "height": 226, "url": "https://andykong.org/static/bpmdiction.jpg", "width": 375}, {"@type": "ImageObject", "caption": "MacBook Air 1440x900 screen and trackpad used as reference for human-computer input bandwidth calculations", "height": 287, "url": "https://andykong.org/static/bpmmacbookair.png", "width": 507}, {"@type": "ImageObject", "caption": "Smaller of the \"smallest reliable click size\" bounding boxes. This is from the Chrome toolbar, and has size 30x30 pixels.", "height": 81, "url": "https://andykong.org/static/bpmmouseminsize3030.png", "width": 110}, {"@type": "ImageObject", "caption": "Picture of the first mouse", "height": 285, "url": "https://andykong.org/static/bpmfirstmouse.jpg", "width": 480}, {"@type": "ImageObject", "caption": "Physical keyboard, reduced because it doesn\u0027t have the numpad on the right.", "height": 308, "url": "https://andykong.org/static/bpmkeyboard.jpg", "width": 596}, {"@type": "ImageObject", "caption": "Table of information transfer rates of all research devices", "height": 619, "url": "https://andykong.org/static/bpmITRResearch.png", "width": 892}, {"@type": "ImageObject", "caption": "Screenshot of someone using a Tobii Eye Tracker. The big blob is the predicted gaze location, which takes up about 10% of the screen", "height": 475, "url": "https://andykong.org/static/bpmtobii.png", "width": 850}, {"@type": "ImageObject", "caption": "A flowchart of SSVEP brain signal processing", "height": 384, "url": "https://andykong.org/static/bpmssvep.jpg", "width": 753}],
           "keywords": "bci, hci, interfaces",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -321,6 +326,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -396,14 +405,14 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Comparing the interface speed of a thermostat to a keyboard</h1>
             <p style="font-size:0.8em;"> Published January 21, 2021</p>
 <hr>
-            <html><body><p>A lot of brain-computer interface(BCI) researchers will express their results in terms of how much information the user can input in one minute, known as information transfer rate (ITR), measured in bits per minute.</p>
+            <p>A lot of brain-computer interface(BCI) researchers will express their results in terms of how much information the user can input in one minute, known as information transfer rate (ITR), measured in bits per minute.</p>
 <p>I haven't yet seen a compiled list of the ITR of common household interfaces, so I thought I'd make one. This list will only cover INPUT bits/min, so I'm not going to be calculating how much text you can read off a screen or a number readout since that's OUTPUT information.</p>
 <p>I'll list each device, explain its peculiarities and any choices I made regarding number of inputs, then give the stats. Here's a table of the results, read on for how I came to each number!</p>
 <h3>Definition of bits for ITR</h3>
 <p>Before we start, it may seem strange to quantify the mouse or touchscreen in terms of bits, since they're almost continuous input devices. Here, "bits" refers to the log2 of the number of options available. For example, if a user in a BCI trial is trying to select one button when there are two available to pick, then they transmit one "bit" of information per correct choice they make. If choosing a button takes the user 5 seconds, then they'll be able to make 12 choices in a minute. making 12 bits per minute the ITR.</p>
 <h2 id="compiled-tables-both-available-at-page-bottom">Compiled Tables (Both available at page bottom)</h2>
 <p class="caption">Table of information transfer rates of all common devices</p>
-<p><img alt="Table of information transfer rates of all common devices" height="655" loading="lazy" src="/static/bpmITRCommon.png" style="aspect-ratio: auto 740 / 655;" width="740"/></p>
+<p><img alt="Table of information transfer rates of all common devices" fetchpriority="high" height="655" loading="eager" src="/static/bpmITRCommon.png" style="aspect-ratio: auto 740 / 655;" width="740"/></p>
 <p>Let's get into it!</p>
 <h1 id="list-of-common-input-devices">List of Common Input Devices</h1>
 <hr/>
@@ -621,7 +630,7 @@
 <hr/>
 <h2 id="mousetrackpad--screen">Mouse/trackpad + Screen</h2>
 <p class="caption">Macbook Air</p>
-<p><img alt="Macbook Air" height="287" loading="lazy" src="/static/bpmmacbookair.png" style="aspect-ratio: auto 507 / 287;" width="507"/></p>
+<p><img alt="MacBook Air 1440x900 screen and trackpad used as reference for human-computer input bandwidth calculations" height="287" loading="lazy" src="/static/bpmmacbookair.png" style="aspect-ratio: auto 507 / 287;" width="507"/></p>
 <p>I'll be using my Macbook Air screen and touchpad as the reference for this one. With a screen resolution of 1440x900, it's worse than the smartphones we just saw, but I think the finger has a broader input area than the mouse pointer. For inputs, I'm counting clicks, double clicks, right clicks, drags, and swipes (scrolling included). </p>
 <p>For smallest reliable click size, I'm using the geometric mean of the icons from Google Chrome and the icons on the MacOS desktop. The green square shown is 30x30 and the desktop icons on MacOS are a slightly larger 70x70, for a combined 45x45. I spend more than half my time on Chrome, and the file icons in Finder are the same size as their icons, but dragging that small an icon is difficult. </p>
 <p class="caption">Smaller of the "smallest reliable click size" bounding boxes. This is from the Chrome toolbar, and has size 30x30 pixels.</p>
@@ -780,7 +789,7 @@
 <p class="caption">Table of information transfer rates of all common devices</p>
 <p><img alt="Table of information transfer rates of all common devices" height="655" loading="lazy" src="/static/bpmITRCommon.png" style="aspect-ratio: auto 740 / 655;" width="740"/></p>
 <p class="caption">Table of information transfer rates of all research devices</p>
-<p><img alt="Table of information transfer rates of all research devices" height="619" loading="lazy" src="/static/bpmITRResearch.png" style="aspect-ratio: auto 892 / 619;" width="892"/></p></body></html>
+<p><img alt="Table of information transfer rates of all research devices" height="619" loading="lazy" src="/static/bpmITRResearch.png" style="aspect-ratio: auto 892 / 619;" width="892"/></p>
 
 
 

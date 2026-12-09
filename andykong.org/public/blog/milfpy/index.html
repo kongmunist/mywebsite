@@ -8,7 +8,9 @@
 <title>Average clip duration in MILF Manor | Andy Kong</title>
 <meta name="description" content="Gauging the audience attention span from TLC dating shows">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/milfpy/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Average clip duration in MILF Manor">
@@ -18,6 +20,9 @@
 <meta property="og:image" content="https://andykong.org/static/milf_cutfeature.jpg">
 <meta property="og:image:secure_url" content="https://andykong.org/static/milf_cutfeature.jpg">
 <meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="1127">
+<meta property="og:image:height" content="882">
 
 <meta property="og:image:alt" content="The complicated feature I used for detecting jump cuts">
 
@@ -45,8 +50,8 @@
           "description": "Gauging the audience attention span from TLC dating shows",
           "datePublished": "2023-06-11",
           "url": "https://andykong.org/blog/milfpy/",
-          "mainEntityOfPage": "https://andykong.org/blog/milfpy/",
-          "image": "https://andykong.org/static/milf_cutfeature.jpg",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/milfpy/"},
+          "image": [{"@type": "ImageObject", "caption": "The complicated feature I used for detecting jump cuts", "height": 882, "url": "https://andykong.org/static/milf_cutfeature.jpg", "width": 1127}, {"@type": "ImageObject", "caption": "Avg clip length is 2.48 sec, with the median at 1.92 sec", "height": 226, "url": "https://andykong.org/static/milf_stats.png", "width": 417}, {"@type": "ImageObject", "caption": "Milf Manor clip duration histogram", "height": 1360, "url": "https://andykong.org/static/milf_cutdistro.jpg", "width": 1942}],
           "keywords": "python, clipduration, milf",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -321,6 +326,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -396,21 +405,21 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Average clip duration in MILF Manor</h1>
             <p style="font-size:0.8em;"> Published June 11, 2023</p>
 <hr>
-            <html><body><p>Whenever I'm watching unpretentious TV like sports or reality TV, I calculate the average clip length. I get my phone stopwatch out, and enter a lap whenever a cut happens. </p>
+            <p>Whenever I'm watching unpretentious TV like sports or reality TV, I calculate the average clip length. I get my phone stopwatch out, and enter a lap whenever a cut happens. </p>
 <p>Do this maybe 20 times, and you usually get some idea of the distribution. Usually the cuts happen so quickly and fluidly that you may notice yourself <em>missing</em> a few cuts, even though every pixel on the screen dramatically changes and it seems like something you'd notice. </p>
 <p>Recently I watched Milf Manor, a "reality" dating show where older women seeking younger men are paired with younger men seeking older women on a fancy island. The twist is that every young man is the child of one of the older women. Hilarity ensues (?). </p>
-<p class="caption"> The complicated feature I used for detecting jump cuts </p>
-<p><img alt="The complicated feature I used for detecting jump cuts" class="addpic" height="882" loading="lazy" src="/static/milf_cutfeature.jpg" style="aspect-ratio: auto 1127 / 882;" width="1127"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> The complicated feature I used for detecting jump cuts </figcaption>
+<img alt="The complicated feature I used for detecting jump cuts" class="addpic" fetchpriority="high" height="882" loading="eager" src="/static/milf_cutfeature.jpg" style="aspect-ratio: auto 1127 / 882;" width="1127"/></figure>
 <p>Common decency aside, this show jump-cuts like nothing else. I did my stopwatch thing but didn't want to stop there — I really wanted to know all about the cut length distribution. I downloaded an episode and used the change in standard deviation of the absolute color difference of two adjacent frames. When this number crossed ~30, I called it a cut and recorded the frame number.</p>
 <p>Then I calculated a few stats about it. Here they are:</p>
-<p class="caption"> Avg clip length is 2.48 sec, with the median at 1.92 sec </p>
-<p><img alt="Avg clip length is 2.48 sec, with the median at 1.92 sec" class="addpic" height="226" loading="lazy" src="/static/milf_stats.png" style="aspect-ratio: auto 417 / 226;" width="417"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> Avg clip length is 2.48 sec, with the median at 1.92 sec </figcaption>
+<img alt="Avg clip length is 2.48 sec, with the median at 1.92 sec" class="addpic" height="226" loading="lazy" src="/static/milf_stats.png" style="aspect-ratio: auto 417 / 226;" width="417"/></figure>
 <p>While the average clip length is 2.5 seconds, the median is only 2 seconds. I also find it interesting that the average human blink rate is 1 blink per 4-5 seconds, which means we can see around two clips between blinks. Since the average blink takes ~0.3 seconds, we also won't miss much of a clip while blinking.</p>
-<p class="caption"> Milf Manor clip duration histogram </p>
-<p><img alt="Milf Manor clip duration histogram" class="addpic" height="1360" loading="lazy" src="/static/milf_cutdistro.jpg" style="aspect-ratio: auto 1942 / 1360;" width="1942"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> Milf Manor clip duration histogram </figcaption>
+<img alt="Milf Manor clip duration histogram" class="addpic" height="1360" loading="lazy" src="/static/milf_cutdistro.jpg" style="aspect-ratio: auto 1942 / 1360;" width="1942"/></figure>
 <h1 id="conclusion">Conclusion</h1>
 <p>The difficulty of identifying a cut in a video surprised me, but it makes sense if you consider all the possible transitions (fade to black, fade to another clip, slo-mo transition to real-time, etc.). There is even a library in Python called <a href="https://pypi.org/project/scenedetect/">scenedetect</a> which identifies these for you. Next time I will definitely use that for cut detection instead of making my own feature. </p>
-<p>I have completely satisfied my curiousity about Milf Manor at this time. </p></body></html>
+<p>I have completely satisfied my curiousity about Milf Manor at this time. </p>
 
 
 

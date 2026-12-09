@@ -8,16 +8,21 @@
 <title>Remote Photoplethysmography (PPG) Tutorial | Andy Kong</title>
 <meta name="description" content="A guide on how to pronounce the word, and how to implement it in Python">
 <meta name="author" content="Andy Kong">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://andykong.org/blog/PPG_tutorial/">
+<link rel="alternate" type="application/rss+xml" title="Andy Kong's Blog" href="https://andykong.org/rss.xml">
 <meta property="og:site_name" content="Andy Kong">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Remote Photoplethysmography (PPG) Tutorial">
 <meta property="og:description" content="A guide on how to pronounce the word, and how to implement it in Python">
 <meta property="og:url" content="https://andykong.org/blog/PPG_tutorial/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://andykong.org/static/cardiolens_danielmcduff.png">
-<meta property="og:image:secure_url" content="https://andykong.org/static/cardiolens_danielmcduff.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://andykong.org/static/og/cardiolens_danielmcduff-f9bf9396.jpg">
+<meta property="og:image:secure_url" content="https://andykong.org/static/og/cardiolens_danielmcduff-f9bf9396.jpg">
+<meta property="og:image:type" content="image/jpeg">
+
+<meta property="og:image:width" content="717">
+<meta property="og:image:height" content="287">
 
 <meta property="og:image:alt" content="Cardiolens pulse signal">
 
@@ -33,7 +38,7 @@
 <meta name="twitter:creator" content="@oldestasian">
 <meta name="twitter:title" content="Remote Photoplethysmography (PPG) Tutorial">
 <meta name="twitter:description" content="A guide on how to pronounce the word, and how to implement it in Python">
-<meta name="twitter:image" content="https://andykong.org/static/cardiolens_danielmcduff.png">
+<meta name="twitter:image" content="https://andykong.org/static/og/cardiolens_danielmcduff-f9bf9396.jpg">
 <meta name="twitter:image:alt" content="Cardiolens pulse signal">
 
     
@@ -45,8 +50,8 @@
           "description": "A guide on how to pronounce the word, and how to implement it in Python",
           "datePublished": "2020-12-07",
           "url": "https://andykong.org/blog/PPG_tutorial/",
-          "mainEntityOfPage": "https://andykong.org/blog/PPG_tutorial/",
-          "image": "https://andykong.org/static/cardiolens_danielmcduff.png",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://andykong.org/blog/PPG_tutorial/"},
+          "image": [{"@type": "ImageObject", "caption": "Cardiolens pulse signal", "height": 287, "url": "https://andykong.org/static/cardiolens_danielmcduff.png", "width": 717}, {"@type": "ImageObject", "caption": "Face and eye detection using Haar Cascades", "height": 125, "url": "https://andykong.org/static/ppg.gif", "width": 131}, {"@type": "ImageObject", "caption": "PPG from a crop on my forehead", "height": 400, "url": "https://andykong.org/static/PPG_forehead.png", "width": 673}],
           "keywords": "tutorial, CV, heartrate",
           "author": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"},
           "publisher": {"@type": "Person", "name": "Andy Kong", "url": "https://andykong.org"}
@@ -321,6 +326,10 @@
             border-radius: 0;
         }
 
+        figure.addpic-figure {
+            margin: 0 0 1rem;
+        }
+
         :where(img[width][height]) {
             max-width: 100%;
             width: auto;
@@ -396,13 +405,13 @@
     <h1 class="title" style="margin-bottom:0px; margin-top:1em; font-size:2.5em;">Remote Photoplethysmography (PPG) Tutorial</h1>
             <p style="font-size:0.8em;"> Published December 7, 2020</p>
 <hr>
-            <html><body><p>Here's the code if you want to give it a shot yourself: <a href="https://gist.github.com/kongmunist/ba659019a483117a846dc2101e27f13d">gist</a>. You will need to download the Haar cascades yourself though.</p>
+            <p>Here's the code if you want to give it a shot yourself: <a href="https://gist.github.com/kongmunist/ba659019a483117a846dc2101e27f13d">gist</a>. You will need to download the Haar cascades yourself though.</p>
 <hr/>
 <p>Today I'm going to be telling you about this sick computer vision technique that requires only your webcam feed to get your heartrate. And no, I'm not talking about the phone flashlight trick. I'm talking photoplethysmography (PPG)!</p>
 <p>Existing cameras on phones and laptops are amazing, their resolution has allowed some really cool sensing techniques besides taking great photos of your Chipotle burrito. Even knowing this, I found this technique hard to believe. </p>
 <p>I was reading about a project from Microsoft Research called <a href="https://www.microsoft.com/en-us/research/project/cardiolens/">CardioLens</a>, which projected people's heartrates onto their faces using just the camera in a Hololens headset. When your heart beats, your blood vessels swell out a little from the sudden pump motion of the heart. According to this paper, we can see this cyclical pumping as the blood vessels swell and shrink just by averaging the intensity of the colors on someone's face. With a normal camera!</p>
-<p class="caption"> Cardiolens pulse signal </p>
-<p><img alt="Cardiolens pulse signal" class="addpic" height="287" loading="lazy" src="/static/cardiolens_danielmcduff.png" style="aspect-ratio: auto 717 / 287;" width="717"/></p>
+<figure class="addpic-figure"><figcaption class="caption"> Cardiolens pulse signal </figcaption>
+<img alt="Cardiolens pulse signal" class="addpic" fetchpriority="high" height="287" loading="eager" src="/static/cardiolens_danielmcduff.png" style="aspect-ratio: auto 717 / 287;" width="717"/></figure>
 <p>Nuts, right? I procrastinated trying this project despite how simple it was reported to be, but after reading about it on <a href="https://www.jimmynewland.com/wp/about-jimmy/presentations/remote-ppg-gui/">Jimmy Newland's website</a>, I felt I could give a decent crack at it. </p>
 <p><img alt="Face and eye detection using Haar Cascades" height="125" loading="lazy" src="/static/ppg.gif" style="aspect-ratio: auto 131 / 125;" width="131"/></p>
 <p class="caption">Face and eye detection using Haar Cascades</p>
@@ -415,7 +424,7 @@
 <p class="caption">PPG from a crop under my eyes, with better signal. You can see the fluctuation of my face intensity from the graph itself</p>
 <p>You also have to be holding incredibly still. Any movement changes the lighting on your forehead, which screws up your intensity chart massively. Even the back-and-forth movement caused by your heart beating screws it up, but if you hold super still it works very reliably. </p>
 <p>I want to use this for an art project, but the error arising from movement makes it impossible. Not sure how to fix either, since the error depends on your lighting environment. </p>
-<p>That's all for now. Cya next time!</p></body></html>
+<p>That's all for now. Cya next time!</p>
 
 
 
@@ -424,7 +433,7 @@
         <a class="btn btn-info" href="/tagged/tutorial/">tutorial</a>
 
         
-            <a class="btn btn-info" href="/tagged/CV/">CV</a>
+            <a class="btn btn-info" href="/tagged/cv/">CV</a>
         
             <a class="btn btn-info" href="/tagged/heartrate/">heartrate</a>
         
