@@ -102,7 +102,9 @@
             line-height: 1.6;
         }
 
-        .blogpage pre {
+        
+        .blogpage > pre,
+        .blogpage > .codehilite > pre {
             background-color: #151818;
             border: 1px solid #454949;
             border-left: 4px solid #00b4cc;
@@ -115,7 +117,8 @@
             white-space: pre;
         }
 
-        .blogpage pre code {
+        .blogpage > pre code,
+        .blogpage > .codehilite > pre code {
             background-color: transparent;
             color: inherit;
             display: block;
@@ -133,7 +136,7 @@
             padding: 0.05em 0.25em;
         }
 
-        .blogpage table {
+        .blogpage > table {
             border-collapse: collapse;
             font-size: 0.9rem;
             line-height: 1.45;
@@ -141,21 +144,21 @@
             width: 100%;
         }
 
-        .blogpage th,
-        .blogpage td {
+        .blogpage > table th,
+        .blogpage > table td {
             border-bottom: 1px solid #454949;
             padding: 0.45em 0.65em;
             text-align: left;
             vertical-align: top;
         }
 
-        .blogpage th {
+        .blogpage > table th {
             color: #E0B890;
             font-weight: 700;
         }
 
-        .blogpage td:not(:first-child),
-        .blogpage th:not(:first-child) {
+        .blogpage > table td:not(:first-child),
+        .blogpage > table th:not(:first-child) {
             text-align: right;
             white-space: nowrap;
         }
@@ -421,7 +424,8 @@
 <p>I solved this by calling <code>fig.set_visible(True)</code>, which conveniently turns <code>stale=True</code> and fixes the background. Tada! Now I'm at 50Hz update rate on the graph. Excellent. Now let's see how the filters do</p>
 <h3>Brainflow params</h3>
 <p>BrainFlow requires a <code>BrainFlowInputParams()</code> params object to accompany the board id when initializing the "BrainShim" object. This params doesn't need much, but it does need the name of your serial port that your Bluetooth dongle is connected to. This might be hard to find, but I found a one-liner you could run to get the serial port's names as strings. <a href="https://stackoverflow.com/questions/12090503/listing-available-com-ports-with-python">SO post here</a>, but the terminal one-liner is </p>
-<p><code>python3 -m "import serial.tools.list_ports; print([comport.device for comport in serial.tools.list_ports.comports()])"</code></p>
+<pre><code>python3 -m "import serial.tools.list_ports; print([comport.device for comport in serial.tools.list_ports.comports()])"
+</code></pre>
 <p>Works if your base Python has serial pip installed.</p>
 <h3>FFT fightoff: BrainFlow vs. Scipy</h3>
 <p>I started off just comparing the FFTs. I used a window of 256, an overlap of 128, and a Blackman Harris window (Scipy's was 256, but I feel like I used that wrong...). The results were.... complicated. </p>

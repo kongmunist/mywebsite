@@ -102,7 +102,9 @@
             line-height: 1.6;
         }
 
-        .blogpage pre {
+        
+        .blogpage > pre,
+        .blogpage > .codehilite > pre {
             background-color: #151818;
             border: 1px solid #454949;
             border-left: 4px solid #00b4cc;
@@ -115,7 +117,8 @@
             white-space: pre;
         }
 
-        .blogpage pre code {
+        .blogpage > pre code,
+        .blogpage > .codehilite > pre code {
             background-color: transparent;
             color: inherit;
             display: block;
@@ -133,7 +136,7 @@
             padding: 0.05em 0.25em;
         }
 
-        .blogpage table {
+        .blogpage > table {
             border-collapse: collapse;
             font-size: 0.9rem;
             line-height: 1.45;
@@ -141,21 +144,21 @@
             width: 100%;
         }
 
-        .blogpage th,
-        .blogpage td {
+        .blogpage > table th,
+        .blogpage > table td {
             border-bottom: 1px solid #454949;
             padding: 0.45em 0.65em;
             text-align: left;
             vertical-align: top;
         }
 
-        .blogpage th {
+        .blogpage > table th {
             color: #E0B890;
             font-weight: 700;
         }
 
-        .blogpage td:not(:first-child),
-        .blogpage th:not(:first-child) {
+        .blogpage > table td:not(:first-child),
+        .blogpage > table th:not(:first-child) {
             text-align: right;
             white-space: nowrap;
         }

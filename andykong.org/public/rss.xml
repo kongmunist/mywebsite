@@ -7,7 +7,7 @@
     <atom:link href="https://andykong.org/rss.xml" rel="self"/>
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
-    <lastBuildDate>Wed, 09 Dec 2026 12:38:06 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 08:40:34 +0000</lastBuildDate>
     <item>
       <title>hacking the shopify split flap display</title>
       <link>https://andykong.org/blog/stripeflap/</link>
@@ -4512,7 +4512,8 @@ data"</a>. This guy who used to be at Philips Research wrote it, he now works at
 <p>I solved this by calling <code>fig.set_visible(True)</code>, which conveniently turns <code>stale=True</code> and fixes the background. Tada! Now I'm at 50Hz update rate on the graph. Excellent. Now let's see how the filters do</p>
 <h3>Brainflow params</h3>
 <p>BrainFlow requires a <code>BrainFlowInputParams()</code> params object to accompany the board id when initializing the "BrainShim" object. This params doesn't need much, but it does need the name of your serial port that your Bluetooth dongle is connected to. This might be hard to find, but I found a one-liner you could run to get the serial port's names as strings. <a href="https://stackoverflow.com/questions/12090503/listing-available-com-ports-with-python">SO post here</a>, but the terminal one-liner is </p>
-<p><code>python3 -m "import serial.tools.list_ports; print([comport.device for comport in serial.tools.list_ports.comports()])"</code></p>
+<pre><code>python3 -m "import serial.tools.list_ports; print([comport.device for comport in serial.tools.list_ports.comports()])"
+</code></pre>
 <p>Works if your base Python has serial pip installed.</p>
 <h3>FFT fightoff: BrainFlow vs. Scipy</h3>
 <p>I started off just comparing the FFTs. I used a window of 256, an overlap of 128, and a Blackman Harris window (Scipy's was 256, but I feel like I used that wrong...). The results were.... complicated. </p>

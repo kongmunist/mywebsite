@@ -32,9 +32,7 @@ I solved this by calling `fig.set_visible(True)`, which conveniently turns `stal
 ### Brainflow params
 BrainFlow requires a `BrainFlowInputParams()` params object to accompany the board id when initializing the "BrainShim" object. This params doesn't need much, but it does need the name of your serial port that your Bluetooth dongle is connected to. This might be hard to find, but I found a one-liner you could run to get the serial port's names as strings. [SO post here](https://stackoverflow.com/questions/12090503/listing-available-com-ports-with-python), but the terminal one-liner is 
 
-```
-python3 -m "import serial.tools.list_ports; print([comport.device for comport in serial.tools.list_ports.comports()])"
-```
+    python3 -m "import serial.tools.list_ports; print([comport.device for comport in serial.tools.list_ports.comports()])"
 
 Works if your base Python has serial pip installed.
 
