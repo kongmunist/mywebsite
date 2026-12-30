@@ -103,39 +103,157 @@
             line-height: 1.6;
         }
 
+        /* ========================================
+           Code: one flat dark panel for every kind of block
+           ======================================== */
+        .blogpage {
+            --code-bg: #151818;
+            --code-text: #FAEADB;
+            --code-muted: #8f9995;
+            --code-keyword: #5CC9DB;
+            --code-name: #E0B890;
+            --code-string: #A9C78F;
+            --code-number: #E79A7B;
+            --code-font: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+
         
         .blogpage > pre,
-        .blogpage > .codehilite > pre {
-            background-color: #151818;
-            border: 1px solid #454949;
-            border-left: 4px solid #00b4cc;
-            color: #FAEADB;
-            font-size: 0.9rem;
-            line-height: 1.5;
-            margin: 1.4em 0;
+        .blogpage > .codehilite > pre,
+        .blogpage > div[style*="background: #ffffff"],
+        .blogpage .gist .gist-file {
+            background: var(--code-bg) !important;
+            border: 0 !important;
+            border-radius: 6px;
+            color: var(--code-text);
+            color-scheme: dark;
+            font-family: var(--code-font);
+            font-size: 0.85rem;
+            line-height: 1.55;
+            margin: 1.5em 0;
+            word-spacing: 0;
+        }
+
+        .blogpage > pre,
+        .blogpage > .codehilite > pre,
+        .blogpage > div[style*="background: #ffffff"] {
             overflow-x: auto;
-            padding: 1em 1.1em;
+            padding: 1.1em 1.3em !important;
             white-space: pre;
         }
 
-        .blogpage > pre code,
-        .blogpage > .codehilite > pre code {
+        .blogpage pre code {
             background-color: transparent;
             color: inherit;
             display: block;
-            font-size: inherit;
-            line-height: inherit;
+            font: inherit;
             padding: 0;
             white-space: pre;
         }
 
-        .blogpage :not(pre) > code {
-            background-color: #353939;
-            border: 1px solid #4c5353;
-            color: #FAEADB;
-            font-size: 0.95em;
-            padding: 0.05em 0.25em;
+        /* hilite.me snippets */
+        .blogpage > div[style*="background: #ffffff"] pre {
+            color: inherit;
+            font: inherit;
+            line-height: inherit !important;
+            overflow: visible;
         }
+
+        .blogpage > div[style*="background: #ffffff"] td {
+            padding: 0;
+            vertical-align: top;
+        }
+
+        .blogpage > div[style*="background: #ffffff"] td:first-child pre {
+            color: var(--code-muted);
+            padding-right: 1.3em;
+            text-align: right;
+            user-select: none;
+        }
+
+        .blogpage > div[style*="background: #ffffff"] span {
+            background-color: transparent !important;
+            color: inherit !important;
+            font-weight: inherit !important;
+        }
+
+        .blogpage > div[style*="background: #ffffff"] :is([style*="#008800"], [style*="#000000"], [style*="#333399"], [style*="#003366"]) {
+            color: var(--code-keyword) !important;
+        }
+
+        .blogpage > div[style*="background: #ffffff"] :is([style*="#0066BB"], [style*="#007020"], [style*="#0e84b5"], [style*="#BB0066"], [style*="#0000CC"]) {
+            color: var(--code-name) !important;
+        }
+
+        .blogpage > div[style*="background: #ffffff"] [style*="#fff0f0"] {
+            color: var(--code-string) !important;
+        }
+
+        .blogpage > div[style*="background: #ffffff"] :is([style*="#0000DD"], [style*="#6600EE"]) {
+            color: var(--code-number) !important;
+        }
+
+        .blogpage > div[style*="background: #ffffff"] :is([style*="#888888"], [style*="#557799"]) {
+            color: var(--code-muted) !important;
+        }
+
+        /* GitHub Gist embeds */
+        .blogpage .gist .gist-file {
+            overflow: hidden;
+        }
+
+        .blogpage .gist .gist-data {
+            background: transparent;
+            border: 0;
+            border-radius: 0;
+        }
+
+        .blogpage .gist .blob-wrapper {
+            padding: 1.1em 0;
+        }
+
+        .blogpage .gist .blob-wrapper table,
+        .blogpage .gist .blob-wrapper tr {
+            background: transparent;
+        }
+
+        .blogpage .gist .blob-num,
+        .blogpage .gist .blob-code {
+            background: transparent;
+            border: 0;
+            color: var(--code-text);
+            font-family: var(--code-font);
+            font-size: 0.85rem;
+            line-height: 1.55;
+            padding: 0 1.3em 0 0;
+        }
+
+        .blogpage .gist .blob-num {
+            color: var(--code-muted);
+            min-width: 0;
+            padding-left: 1.3em;
+        }
+
+        .blogpage .gist .gist-meta {
+            background: transparent;
+            color: var(--code-muted);
+            font-family: inherit;
+            font-size: 0.75rem;
+            padding: 0 1.5em 1.2em;
+        }
+
+        .blogpage .gist .gist-meta a {
+            color: var(--code-muted);
+            font-weight: 400;
+            text-decoration: underline;
+        }
+
+        .blogpage .gist :is(.pl-c, .pl-c span) { color: var(--code-muted); }
+        .blogpage .gist .pl-k { color: var(--code-keyword); }
+        .blogpage .gist :is(.pl-en, .pl-v, .pl-e) { color: var(--code-name); }
+        .blogpage .gist :is(.pl-s, .pl-pds, .pl-s .pl-pds, .pl-s .pl-s1) { color: var(--code-string); }
+        .blogpage .gist :is(.pl-c1, .pl-cce, .pl-s .pl-cce) { color: var(--code-number); }
+        .blogpage .gist :is(.pl-smi, .pl-s1) { color: var(--code-text); }
 
         .blogpage > table {
             border-collapse: collapse;
@@ -314,11 +432,13 @@
         }
 
         code {
-          font-family: Consolas,"courier new";
-          color: #110000;
-          background-color: #FAEADB;
-          padding: 2px;
-          font-size: 105%;
+          font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+          color: #FAEADB;
+          background-color: rgba(255, 255, 255, 0.08);
+          border-radius: 3px;
+          padding: 0.15em 0.4em;
+          font-size: 0.86em;
+          word-spacing: 0;
         }
 
 
